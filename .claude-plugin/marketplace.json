@@ -1,0 +1,11 @@
+{
+  "name": "econome",
+  "owner": { "name": "econome" },
+  "plugins": [
+    {
+      "name": "econome",
+      "source": "./plugins/econome",
+      "description": "Règles de travail en français pour coder avec Claude Code : vérifier avant de dire « fini », notes de projet, passation, sans gaspiller de tokens."
+    }
+  ]
+}

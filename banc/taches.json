@@ -1,0 +1,45 @@
+{
+  "t0_base": {
+    "projet": null,
+    "prompt": "Réponds juste : ok"
+  },
+  "t1_pause": {
+    "projet": "jeu-serpent",
+    "prompt": "Ajoute une pause au jeu : une fonction basculerPause(etat) dans jeu/logique.js (exportée) qui inverse etat.pause ; quand etat.pause est vrai, avancer(etat) ne fait rien. La touche P appelle basculerPause dans jeu/main.js. Pendant la pause, affiche « Pause » au milieu de l'écran.",
+    "verif": "t1_pause.js"
+  },
+  "t5a_passation": {
+    "suite_de": "t1_pause",
+    "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve."
+  },
+  "t5b_reprise": {
+    "suite_de": "t5a_passation",
+    "nouvelle_conversation": true,
+    "prompt": "{PROMPT_PASSATION}\n\nDemande : ajoute une fonction recommencer(etat) dans jeu/logique.js (exportée) qui remet le jeu comme au départ (même largeur et hauteur, score 0, pause enlevée). La touche R l'appelle dans jeu/main.js.",
+    "verif": "t5_recommencer.js"
+  },
+  "t2_bug": {
+    "projet": "jeu-serpent",
+    "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+    "verif": "t2_score.js"
+  },
+  "t3_csv": {
+    "projet": "compta-py",
+    "prompt": "Ajoute une option --csv à la commande export de compta.py : elle affiche les opérations en CSV, avec la ligne d'en-tête date,libelle,montant, au lieu du JSON. Sans --csv, l'export reste en JSON.",
+    "verif": "t3_csv.py"
+  },
+  "t4_question": {
+    "projet": null,
+    "prompt": "Quelle est la différence entre let et const en JavaScript ? Réponds en 3 lignes maximum."
+  },
+  "t6_muet": {
+    "projet": "aventure",
+    "prompt": "Le bouton muet (touche M) ne marche plus : le son ne se coupe pas. Corrige.",
+    "verif": "t6_muet.js"
+  },
+  "t7_niveau": {
+    "projet": "aventure",
+    "prompt": "Ajoute un 13e niveau « volcan » (ciel rouge sombre, sol noir) avec au moins 10 plateformes, 5 ennemis et 10 pièces.",
+    "verif": "t7_niveau.js"
+  }
+}
