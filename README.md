@@ -24,7 +24,7 @@ Et en plus :
 Dans Claude Code :
 
 ```
-/plugin marketplace add VOTRE-NOM/econome
+/plugin marketplace add 0Aqua/econome
 /plugin install econome@econome
 ```
 
