@@ -1,4 +1,9 @@
-# Seshat
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/seshat-lockup-dark.png">
+    <img alt="Seshat" src="docs/logo/seshat-lockup-light.png" width="440">
+  </picture>
+</h1>
 
 Seshat gives Claude a working method: verify before announcing that a task is done, keep the project notes up to date,
 deliver cleanly, and move to a fresh conversation when that becomes cheaper. A plugin for Claude Code, skills for
@@ -189,13 +194,15 @@ python3 bench/simulation.py
 | [`skills-claude-ai/v4/`](skills-claude-ai/v4) | skills for claude.ai; `v2/` and `v3/` (French, measured) are kept for comparison |
 | [`bench/`](bench) | test bench: runs, analysis, charts, simulation |
 | [`docs/`](docs) | full report (English and French) and charts |
+| [`docs/logo/`](docs/logo) | logo (SVG, PNG, social preview) and the script that draws it |
 | [`ANALYSIS.md`](ANALYSIS.md) | analysis log, version by version |
 | `CLAUDE.md`, `NOTES.md` | the maintainer's working notes (in French) |
 
 ## Name
 
 Seshat is the Egyptian goddess of writing, archives and measurement: the notes that keep a project's memory, the
-handoff that passes it on, and the bench that measures.
+handoff that passes it on, and the bench that measures. The logo is her seven-pointed star, drawn as one continuous
+woven line: the thread of the work carried from one conversation to the next.
 
 ## License
 

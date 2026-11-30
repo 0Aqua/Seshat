@@ -19,6 +19,7 @@
 - Utilisateur : laptop et fixe via navigateur (claude.ai/code = cloud, chat = skills) ; rien à installer sur les PC.
   Script de démarrage cloud (env Default) installe Seshat pour tous les dépôts. Licence MIT gardée (comme caveman, superpowers).
   Description et topics GitHub mis par l'utilisateur (vérifiés). Je n'ai pas le droit de modifier les réglages du dépôt.
+- Logo (déc. 2026, choisi par l'utilisateur) : étoile à 7 branches d'un seul trait tressé (hypotrochoïde 7/2), dégradé or-corail-bleu, police Sora. docs/logo/ : make_logo.py (SVG) puis node render.js (PNG, social-preview.png à mettre à la main dans Settings du dépôt). Pistes refusées : diaphragme (trop proche d'Aperture), S-règle.
 - Seshat : plugin plugins/seshat, installation `seshat@seshat`, dépôt 0Aqua/seshat (public). (L'ancien en-tête français, « Règles de travail Seshat (plugin) », vaut pour 0.3.0 / v3 ; revérifié : series-mixed-seshat.)
 - Mesuré (108 conversations, Opus 5.5) : skills d'origine / nettoyés / légers contre « sans ». Voir README, ANALYSIS.md, results/.
 - Mesuré aussi (nov. 2026) : v2 et plugin (bench/results/series-v2, 81 conv.) + test long (bench/results/long-v2). Chiffres dans README et ANALYSIS.md.
