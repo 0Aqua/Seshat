@@ -1,4 +1,4 @@
-"""Fabrique docs/RAPPORT.pdf à partir de docs/RAPPORT.md (besoin : pip install markdown ; Node + Playwright).
+"""Fabrique docs/RAPPORT.pdf (anglais) et docs/RAPPORT_FR.pdf (français) à partir des .md (besoin : pip install markdown ; Node + Playwright).
 Usage : python3 docs/faire_pdf.py
 """
 import json, os, subprocess
@@ -24,10 +24,10 @@ ul { padding-left: 18px; } li { margin: 3px 0; }
 """
 
 
-def main():
-    texte = open(os.path.join(ICI, "RAPPORT.md"), encoding="utf-8").read()
+def faire(nom, langue):
+    texte = open(os.path.join(ICI, nom + ".md"), encoding="utf-8").read()
     corps = markdown.markdown(texte, extensions=["tables", "fenced_code"])
-    html = f"<!doctype html><html lang='en'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{corps}</body></html>"
+    html = f"<!doctype html><html lang='{langue}'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{corps}</body></html>"
     chemin_html = os.path.join(ICI, "_rapport.html")
     open(chemin_html, "w", encoding="utf-8").write(html)
     pied = ("<div style='font-size:7pt;color:#888;width:100%;text-align:center'>Seshat - "
@@ -37,13 +37,18 @@ def main():
   const nav = await chromium.launch();
   const page = await nav.newPage();
   await page.goto({json.dumps("file://" + chemin_html)}, {{ waitUntil: 'networkidle' }});
-  await page.pdf({{ path: {json.dumps(os.path.join(ICI, "RAPPORT.pdf"))}, format: 'A4', printBackground: true,
+  await page.pdf({{ path: {json.dumps(os.path.join(ICI, nom + ".pdf"))}, format: 'A4', printBackground: true,
     displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: {json.dumps(pied)},
     margin: {{ top: '16mm', bottom: '16mm', left: '15mm', right: '15mm' }} }});
   await nav.close();
 }})();"""
     subprocess.run(["node", "-e", js], check=True)
     os.remove(chemin_html)
+
+
+def main():
+    faire("RAPPORT", "en")
+    faire("RAPPORT_FR", "fr")
 
 
 if __name__ == "__main__":

@@ -1,34 +1,38 @@
 # Seshat
 
-Seshat donne à Claude une méthode de travail en français : vérifier avant d'annoncer qu'une tâche est finie, tenir les
-notes du projet à jour, livrer proprement, et passer à une conversation neuve au moment où elle coûte moins cher. Un
-plugin pour Claude Code, des skills pour claude.ai, et un banc de test qui mesure chaque effet annoncé, coûts compris.
+Seshat gives Claude a working method: verify before announcing that a task is done, keep the project notes up to date,
+deliver cleanly, and move to a fresh conversation when that becomes cheaper. A plugin for Claude Code, skills for
+claude.ai, and a test bench that measures every claimed effect, costs included. Claude replies in your language.
 
-[![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
-![Version](https://img.shields.io/badge/plugin-0.3.0-257de0)
-![Langue](https://img.shields.io/badge/langue-fran%C3%A7ais-f47230)
-![Mesures](https://img.shields.io/badge/mesur%C3%A9-295%20conversations-6b6b6b)
+[![MIT license](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+![Version](https://img.shields.io/badge/plugin-0.4.0-257de0)
+![Language](https://img.shields.io/badge/replies-in%20your%20language-f47230)
+![Measured](https://img.shields.io/badge/measured-295%20conversations-6b6b6b)
 
-| Notes du projet à jour | Commit et push faits | Surcoût d'une tâche courte |
+| Project notes up to date | Commit and push done | Extra cost of one short task |
 |---|---|---|
-| **14/14** avec Seshat, 4/14 sans | **14/14** avec Seshat, 12/14 sans | **+8 %** (plugin), +20 % (skills) |
+| **14/14** with Seshat, 4/14 without | **14/14** with Seshat, 12/14 without | **+8 %** (plugin), +20 % (skills) |
+
+> **Measured version.** The figures on this page were measured with plugin 0.3.0 and skills v3, whose rules were
+> written in French. Plugin 0.4.0 and skills v4 carry the same rules in English; a check series is planned and its
+> results will be added here, favorable or not.
 
 ## Installation
 
-**Claude Code**, une fois par ordinateur :
+**Claude Code**, once per computer:
 
 ```
 /plugin marketplace add 0Aqua/seshat
 /plugin install seshat@seshat
 ```
 
-Le plugin reste actif dans toutes les conversations. Pour vérifier, demander dans une conversation neuve : « quelles
-règles as-tu reçues au démarrage ? » La réponse doit citer les « Règles de travail Seshat ».
+The plugin stays active in every conversation. To check, ask in a new conversation: "which rules did you receive at
+startup?" The answer should quote the "Seshat work rules".
 
 <details>
-<summary>Sessions cloud (claude.ai/code)</summary>
+<summary>Cloud sessions (claude.ai/code)</summary>
 
-Chaque session démarre sur une machine neuve. Pour un projet, ajouter au dépôt un fichier `.claude/settings.json` :
+Each session starts on a fresh machine. For one project, add a `.claude/settings.json` file to the repository:
 
 ```json
 {
@@ -37,7 +41,7 @@ Chaque session démarre sur une machine neuve. Pour un projet, ajouter au dépô
 }
 ```
 
-Pour toutes les sessions d'un environnement, placer plutôt ces deux lignes dans son script de démarrage :
+For every session of an environment, put these two lines in its setup script instead:
 
 ```
 claude plugin marketplace add 0Aqua/seshat
@@ -47,126 +51,140 @@ claude plugin install seshat@seshat
 </details>
 
 <details>
-<summary>Chat claude.ai (skills)</summary>
+<summary>claude.ai chat (skills)</summary>
 
-Le chat n'accepte pas les plugins. Compresser séparément les trois dossiers de
-[`skills-claude-ai/v3/`](skills-claude-ai/v3) (`regles-de-travail`, `passation`, `architecture-projet`) et les importer
-dans la partie Skills des réglages de claude.ai.
+The chat does not accept plugins. Zip each of the three folders of [`skills-claude-ai/v4/`](skills-claude-ai/v4)
+separately (`work-rules`, `handoff`, `project-structure`) and upload them in the Skills section of the claude.ai
+settings. Remove older Seshat skills first, so the rules are not loaded twice.
 
-Les skills sont synchronisés dans Claude Code. Avec le plugin installé, le skill de règles reste fermé : les règles
-sont déjà données (vérifié : jamais ouvert sur 8 conversations avec le plugin, toujours ouvert sans).
+Skills are synced into Claude Code. With the plugin installed, the rules skill stays closed: the rules are already
+given (checked: never opened over 8 conversations with the plugin, always opened without it).
 
 </details>
 
-## Fonctionnement
+## How it works
 
-Au démarrage de chaque conversation, le plugin donne à Claude un texte de règles d'environ 1 800 tokens, sans étape
-de lecture supplémentaire.
+At the start of every conversation, the plugin gives Claude a rules text of about 1,800 tokens, without any extra
+reading step.
 
-| Domaine | Règles |
+| Area | Rules |
 |---|---|
-| Communication | français simple et court, pas d'emoji, une question seulement en cas de vrai blocage |
-| Économie | recherche ciblée dans les gros fichiers, pas de sous-agent, captures seulement pour un changement visuel |
-| Avant de coder | lecture de `CLAUDE.md`, parties terminées intouchables, référence suivie à l'identique |
-| Vérification | tests lancés, cause réelle d'un bug, compte rendu exact de ce qui est testé ou non |
-| Livraison | commit et push, notes du projet à jour, jamais de force-push |
+| Communication | the user's language, plain and short, no emoji, a question only when truly blocked |
+| Saving | targeted search in big files, no subagents, screenshots only for a visual change |
+| Before coding | read `CLAUDE.md`, finished parts untouchable, references followed exactly |
+| Verification | tests run, real cause of a bug, exact account of what is tested or not |
+| Delivery | commit and push, project notes up to date, never force-push |
 
-La **passation** clôt une conversation proprement (tests, notes, commit, push) et prépare la suivante :
+The **handoff** closes a conversation cleanly (tests, notes, commit, push) and prepares the next one:
 
-| Commande | Effet |
+| Command | Effect |
 |---|---|
-| `/passation` | clôture, puis message de reprise pour la conversation suivante |
-| `/npassation` | clôture, puis message complet pour une conversation qui ne connaît pas le projet |
-| « passation en 2 » | clôture unique, puis un message par tâche quand le travail se sépare en deux |
+| `/handoff` (or `/passation`) | close, then a resume message for the next conversation |
+| `/nhandoff` (or `/npassation`) | close, then a complete message for a conversation that knows nothing about the project |
+| "handoff in 2" ("passation en 2") | a single close, then one message per task when the work splits in two |
 
-Claude propose la passation de lui-même, en une ligne et une seule fois, lorsque la conversation est devenue lourde et
-que la tâche en cours est livrée. Un « ok » suffit pour la lancer. Sur une série de petites tâches, il ne la propose
-pas : elle coûterait plus qu'elle ne rapporte.
+Claude proposes the handoff by itself, in one line and only once, when the conversation has become heavy and the
+current task is delivered. An "ok" is enough to start it. On a series of small tasks it does not propose one: it would
+cost more than it saves.
 
-Le skill `architecture-projet` complète l'ensemble : il décrit comment ranger un projet pour qu'une conversation neuve
-le comprenne en lisant peu.
+The `project-structure` skill completes the set: it describes how to organize a project so that a fresh conversation
+understands it while reading little.
 
-## Résultats
+## Results
 
-Chaque version est comparée à Claude sans règles, sur les mêmes tâches et le même jour (Claude Code, Opus 5.5, coût
-calculé au prix public).
+Each version is compared with Claude without rules, on the same tasks and the same day (Claude Code, Opus 5.5, cost
+computed at public pricing).
 
-| Mesure | Sans règles | Plugin 0.3.0 | Skills v3 |
+| Measure | No rules | Plugin 0.3.0 | Skills v3 |
 |---|---|---|---|
-| Tâches réussies (tests cachés) | 12/12 | 12/12 | 12/12 |
-| Notes du projet tenues à jour | 4/14 | 14/14 | 14/14 |
-| Tests lancés avant de conclure | 14/14 | 14/14 | 14/14 |
-| Commit et push | 12/14 | 14/14 | 14/14 |
-| Passation en deux tâches réussie | 0/2 | 2/2 | 2/2 |
-| Coût moyen d'une tâche courte | 0,159 $ | 0,171 $ (+8 %) | 0,190 $ (+20 %) |
-| Simple question | 0,082 $ | 0,097 $ | 0,086 $ |
+| Tasks passed (hidden tests) | 12/12 | 12/12 | 12/12 |
+| Project notes kept up to date | 4/14 | 14/14 | 14/14 |
+| Tests run before concluding | 14/14 | 14/14 | 14/14 |
+| Commit and push | 12/14 | 14/14 | 14/14 |
+| Handoff split into two tasks | 0/2 | 2/2 | 2/2 |
+| Average cost of one short task | $0.159 | $0.171 (+8 %) | $0.190 (+20 %) |
+| Simple question | $0.082 | $0.097 | $0.086 |
 
-![Surcoût de chaque version](docs/graphiques/surcout.png)
+![Extra cost of each version](docs/graphiques/surcout.png)
 
-**Sur une tâche courte, Seshat coûte plus cher.** Claude vérifie et note davantage. Le plugin limite ce surcoût à 8 %
-parce qu'il évite l'étape d'ouverture d'un skill ; chaque étape relit l'ensemble de la conversation.
+### Two different figures: cost per task, and cost per day
 
-**Sur une journée de travail, il fait économiser.** Le coût d'une conversation grandit avec son historique, relu à
-chaque étape. Une passation au bon moment repart d'un contexte léger :
+| Figure | What it compares | Result |
+|---|---|---|
+| **Extra cost per task** | one short task, with Seshat vs. without rules | +8 % (plugin), +20 % (skills), paid on every task |
+| **Cost per day** | a whole day: Seshat with handoffs vs. one single conversation without rules | from break-even (short day) to -75 % (long day) |
 
-| Journée simulée | Sans règles, une seule conversation | Plugin 0.3.0 | Skills v3 |
+**On a short task, Seshat costs more.** Claude verifies and takes notes, which adds a few steps, and each step
+re-reads the whole conversation. The plugin keeps the extra cost at 8 % because it avoids the step of opening a skill.
+
+**On a short day, it costs about the same.** With few tasks, the conversation stays small and cheap to re-read, so a
+handoff would not pay off; Seshat does not propose one. What you get is better work (notes, commits, tests).
+
+**On a long day, it saves money.** The cost of a conversation grows with its history, re-read at every step. A
+handoff at the right moment restarts from a light context:
+
+| Simulated day | No rules, one single conversation | Plugin 0.3.0 | Skills v3 |
 |---|---|---|---|
-| 8 petites tâches | 0,86 $ | 0,82 $ (-4 %) | 0,86 $ (+1 %) |
-| 30 petites tâches | 3,85 $ | 3,18 $ (-17 %) | 3,31 $ (-14 %) |
-| 30 tâches, contexte +15 000 tokens chacune | 7,30 $ | 3,93 $ (-46 %) | 4,08 $ (-44 %) |
-| idem, avec 2 pauses de plus d'une heure | 10,99 $ | 4,42 $ (-60 %) | 4,56 $ (-58 %) |
-| 60 tâches, 3 pauses | 35,03 $ | 8,76 $ (-75 %) | 9,07 $ (-74 %) |
+| 8 small tasks | $0.86 | $0.82 (-4 %) | $0.86 (+1 %) |
+| 30 small tasks | $3.85 | $3.18 (-17 %) | $3.31 (-14 %) |
+| 30 tasks, context +15,000 tokens each | $7.30 | $3.93 (-46 %) | $4.08 (-44 %) |
+| same, with 2 breaks of more than an hour | $10.99 | $4.42 (-60 %) | $4.56 (-58 %) |
+| 60 tasks, 3 breaks | $35.03 | $8.76 (-75 %) | $9.07 (-74 %) |
 
-Ces journées sont simulées par [`banc/simulation.py`](banc/simulation.py), calé sur des chaînes réelles de 8 tâches
-(écart de 2 % au plus). Elles supposent une passation faite au bon moment.
+These days are simulated by [`banc/simulation.py`](banc/simulation.py), fitted on real chains of 8 tasks
+(gap of 2 % at most). They assume the handoff is done at the right moment.
 
-Le [rapport complet](docs/RAPPORT.md) ([PDF](docs/RAPPORT.pdf)) détaille toutes les versions mesurées, la méthode et
-les résultats par tâche.
+The full report details every measured version, the method and the results per task:
+[English](docs/RAPPORT.md) ([PDF](docs/RAPPORT.pdf)) · [Français](docs/RAPPORT_FR.md) ([PDF](docs/RAPPORT_FR.pdf)).
 
-## Limites
+## Limits
 
-- Deux essais par tâche pour les versions actuelles, un seul par cas pour les chaînes longues. Un écart de deux ou
-  trois points n'est pas significatif.
-- Un seul modèle mesuré, Opus 5.5.
-- Les gains sur une journée sont simulés, non mesurés de bout en bout. Claude juge le moment de la passation sans voir
-  le compteur de tokens ; la simulation suppose qu'il le juge bien.
-- Le plugin ajoute environ 0,015 $ à une simple question : ses règles sont chargées même quand rien n'est codé.
-- Le plugin lit ses règles avec `cat`, disponible sous Windows via Git Bash. Non testé sous Windows.
+- Two runs per task for the current versions, one per case for the long chains. A gap of two or three points is
+  not significant.
+- A single model measured, Opus 5.5.
+- The English version (plugin 0.4.0, skills v4) is not measured yet (see the note at the top).
+- Daily gains are simulated, not measured end to end. Claude judges the handoff moment without seeing the token
+  counter; the simulation assumes it judges well.
+- The plugin adds about $0.015 to a simple question: its rules are loaded even when nothing is coded.
+- The plugin reads its rules with `cat`, available on Windows through Git Bash. Not tested on Windows.
 
-## Méthode
+## Method
 
-[`banc/`](banc) lance de vraies conversations Claude Code, chacune dans une copie neuve d'un projet : un petit jeu, un
-outil Python et un jeu de 5 600 lignes. Dix tâches précises couvrent l'ajout d'une fonction, la correction d'un bug,
-une simple question, la passation, la reprise et la passation en deux. Des tests cachés et des scripts vérifient chaque
-résultat (fonctionnement, notes, commit, push, langue, emoji). Aucun connecteur externe n'est actif pendant les tests.
-Les données brutes sont publiées dans [`banc/resultats/`](banc/resultats) et [`resultats/`](resultats).
+[`banc/`](banc) runs real Claude Code conversations, each in a fresh copy of a project: a small game, a Python tool
+and a 5,600-line game. Ten precise tasks cover adding a function, fixing a bug, a simple question, the handoff,
+resuming, and the split handoff. Hidden tests and scripts check every result (working code, notes, commit, push,
+reply language, emoji). No external connector is active during the tests. The task prompts are in French, as written
+by the user the rules were first made for. Raw data is published in [`banc/resultats/`](banc/resultats) and
+[`resultats/`](resultats). The bench code and its variable names are in French.
 
-Reproduire une mesure (chaque conversation consomme de l'usage Claude, environ 0,10 à 0,40 $) :
+Reproduce a measurement (each conversation uses Claude usage, about $0.10 to $0.40):
 
 ```
-python3 banc/lancer.py --variantes sans,v3,plugB --rep 1 --nom ma-serie
-python3 banc/analyser.py banc/resultats/ma-serie
-python3 banc/long.py --variantes sans,plugB --modes continu,passation --rep 1 --nom mon-long
-python3 banc/analyser_long.py banc/resultats/mon-long
+python3 banc/lancer.py --variantes sans,v4,plugB --rep 1 --nom my-series
+python3 banc/analyser.py banc/resultats/my-series
+python3 banc/long.py --variantes sans,plugB --modes continu,passation --rep 1 --nom my-long
+python3 banc/analyser_long.py banc/resultats/my-long
 python3 banc/rapport.py
 python3 banc/simulation.py
 ```
 
-## Structure du dépôt
+(`sans` = no rules, `plugB` = the plugin, `continu` = single conversation, `passation` = handoff.)
 
-| Chemin | Contenu |
+## Repository layout
+
+| Path | Content |
 |---|---|
-| [`plugins/seshat/`](plugins/seshat) | plugin Claude Code : règles, hook de démarrage, commandes, skills |
-| [`skills-claude-ai/v3/`](skills-claude-ai/v3) | skills pour claude.ai ; `v2/` est conservée pour comparaison |
-| [`banc/`](banc) | banc de test : lancement, analyse, graphiques, simulation |
-| [`docs/`](docs) | rapport complet et graphiques |
-| [`ANALYSE.md`](ANALYSE.md) | journal des analyses, version par version |
+| [`plugins/seshat/`](plugins/seshat) | Claude Code plugin: rules, startup hook, commands, skills |
+| [`skills-claude-ai/v4/`](skills-claude-ai/v4) | skills for claude.ai; `v2/` and `v3/` (French, measured) are kept for comparison |
+| [`banc/`](banc) | test bench: runs, analysis, charts, simulation |
+| [`docs/`](docs) | full report (English and French) and charts |
+| [`ANALYSE.md`](ANALYSE.md) | analysis log, version by version |
 
-## Nom
+## Name
 
-Seshat est la déesse égyptienne de l'écriture, des archives et de la mesure : les notes qui gardent la mémoire d'un
-projet, la passation qui la transmet, et le banc qui mesure.
+Seshat is the Egyptian goddess of writing, archives and measurement: the notes that keep a project's memory, the
+handoff that passes it on, and the bench that measures.
 
-## Licence
+## License
 
 [MIT](LICENSE).

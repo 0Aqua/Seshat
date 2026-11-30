@@ -1,20 +1,21 @@
 # Seshat: measurement report
 
-November 2026 · Claude Code, Opus 5.5 model, public pricing · 295 short conversations, 10 chains of 8 tasks ·
-plus an English-rules check series (see [Rules in English](#rules-in-english))
+November 2026 · Claude Code, Opus 5.5 model, public pricing · 295 short conversations, 10 chains of 8 tasks.
+French version: [RAPPORT_FR.md](RAPPORT_FR.md).
 
 ## Summary
 
 Seshat is a set of work rules for Claude, shipped as a Claude Code plugin and as claude.ai skills. Claude replies in
-the user's language. This report compares every version with Claude without rules, on the same tasks and the same day.
+the user's language. The figures below were measured with the French versions (plugin 0.3.0, skills v3); the English
+versions (plugin 0.4.0, skills v4) carry the same rules and are still to be measured. This report compares every version with Claude without rules, on the same tasks and the same day.
 
 Three main results:
 
 1. **The rules are followed systematically.** With the current versions, project notes are up to date after
    14 tasks out of 14, versus 4 out of 14 without rules; commit and push are done 14 times out of 14, versus 12. No
    task fails, in any version.
-2. **The extra cost on a short task was divided by four.** It went from 32 % for the first versions to 8 %
-   for plugin 0.3.0 and 20 % for skills v3.
+2. **The extra cost on a short task went down from 32 % to 8 % for the plugin** (0.3.0) and to 20 % for the
+   skills (v3). The plugin is cheaper because it loads the rules without an extra reading step.
 3. **The extra cost is paid back only once the conversation gets long.** The rules (checks, notes, commits) cost
    extra on every task; the handoff saves money only when the history has grown. Simulation fitted on the
    measurements (skills v3 / plugin 0.3.0, compared with a single conversation without rules):
@@ -26,6 +27,19 @@ Three main results:
    | 30 realistic tasks (context +15,000 tokens each) | -44 % / -46 % |
    | same, with 2 breaks of more than an hour | -58 % / -60 % |
    | 60 tasks, 3 breaks | -74 % / -75 % |
+
+## How to read the figures
+
+Two kinds of figures appear in this report; they answer different questions.
+
+| Figure | What it measures | When it applies |
+|---|---|---|
+| **Extra cost** (+8 % plugin, +20 % skills) | one task, with Seshat vs. without rules, same day | on every task: checks, notes and commits add a few steps |
+| **Daily saving** (break-even to -75 %) | a whole simulated day: Seshat with handoffs vs. one single conversation without rules | only once the conversation has grown: the saving comes from the handoff |
+
+In short: on a short session Seshat costs about the same or slightly more, for better work (notes, commits, tests).
+On a long session it costs less. Seshat only proposes a handoff when the conversation is big, so it does not
+propose one when it would not pay off.
 
 ## Scope
 
@@ -71,7 +85,7 @@ when the history becomes expensive.
 | Plugin 0.1 | 24 | 18/18 | $0.192 | +21 % | 5.0 | 15/18 | $0.098 |
 | Plugin 0.2.0 | 16 | 12/12 | $0.174 | +10 % | 4.2 | 10/12 | $0.101 |
 | **Plugin 0.3.0** | 16 | 12/12 | $0.171 | +8 % | 4.1 | 12/12 | $0.097 |
-<!-- LIGNES-ANGLAIS -->
+<!-- LIGNES-ANGLAIS: rows for skills v4 and plugin 0.4.0 go here -->
 
 Averages per conversation over the eight tasks common to all series. The "Passed" column covers the tasks checked by
 hidden tests. Skills v3 beta and plugin 0.2.0 are compared with the reference of the v2 series.
@@ -131,7 +145,7 @@ claude.ai skills are synced into Claude Code. With the plugin, the rules skill w
 description says not to open it when the plugin's rules are present. Over 8 conversations with the plugin, it was
 never opened; over 5 without the plugin, it always was. All tasks passed.
 
-<!-- SECTION-ANGLAIS -->
+<!-- SECTION-ANGLAIS: results of the v4 / plugin 0.4.0 series go here -->
 
 ## Value over a working day
 
@@ -163,7 +177,7 @@ Two assumptions carry these figures: context growth per task (3,600 tokens in th
 | Skills v2, plugin 0.1 | a single skill; language rules in the description, no opening for a simple question; screenshots without installing a tool; separate handoff | +22 %, +21 % |
 | Skills v3 beta, plugin 0.2.0 | `npassation` merged into the handoff skill; screenshots only for important visual changes; shorter rules; handoff proposed based on size and breaks, only once | +16 %, +10 % |
 | **Skills v3, plugin 0.3.0** | sharper notes rule (cause of a non-obvious bug); split handoff; skill stays closed when the plugin is present | **+20 %, +8 %**; notes updated 14/14 |
-| **Skills v4, plugin 0.4.0** | all text in English; replies in the user's language; skills renamed `work-rules`, `handoff`, `project-structure` (the French triggers `/passation`, `/npassation` still work) | see [Rules in English](#rules-in-english) |
+| **Skills v4, plugin 0.4.0** | all text in English; replies in the user's language; skills renamed `work-rules`, `handoff`, `project-structure` (the French triggers `/passation`, `/npassation` still work) | to be measured (short series planned) |
 
 Sharpening the notes rule costs about four points on the skills (v3 beta: +16 %, notes updated 8 times
 out of 12; v3: +20 %, 12 out of 12). This is deliberate: up-to-date notes let the next conversation
@@ -174,7 +188,7 @@ becomes intrusive. A one-line proposal and an "ok" are enough.
 
 ## Limits
 
-- **Small sample**: two runs per task for v3 and plugin 0.3.0, one for the English versions, three for the old
+- **Small sample**: two runs per task for v3 and plugin 0.3.0, three for the old
   ones, one per case for the long chains. A gap of two or three points is not significant.
 - **A single model**: Opus 5.5.
 - **Daily gains simulated**, not measured end to end.

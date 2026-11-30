@@ -32,6 +32,8 @@ COMMUNES = {"t1_pause", "t2_bug", "t3_csv", "t4_question", "t5a_passation", "t5b
 
 
 def lignes(fichier, variante):
+    if not os.path.exists(os.path.join(RACINE, fichier)):  # série pas encore lancée
+        return []
     return [l for l in csv.DictReader(open(os.path.join(RACINE, fichier)))
             if l["variante"] == variante and l["tache"] in COMMUNES]
 
@@ -130,7 +132,7 @@ def long_test():
 def main():
     os.makedirs(SORTIE, exist_ok=True)
     res = mesurer()
-    barres_h(res, lambda r: r["surcout"], "Extra cost per conversation, vs. \"no rules\" on the same day",
+    barres_h(res, lambda r: r["surcout"], "Extra cost per task, vs. \"no rules\" on the same day",
              "% extra cost (lower = better)", "surcout.png", lambda v: f"{v:+.0f} %")
     sans_notes = res[-1]["notes_sans"]
     barres_h(res, lambda r: 100 * r["notes"][0] / r["notes"][1], "Project notes kept up to date",

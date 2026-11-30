@@ -1,13 +1,18 @@
 # Notes du projet Seshat
 
 ## État
-- PROCHAINE ÉTAPE (décidée) : tout passer en anglais sans rien perdre. Règle de langue -> « reply in the user's language »
-  (l'utilisateur écrit en français). Noms : regles-de-travail -> work-rules, passation -> handoff, architecture-projet ->
-  project-structure ; garder « passation », /passation, /npassation comme déclencheurs. En anglais : README, docs/RAPPORT
-  (+ PDF), graphiques (banc/rapport.py), plugin (regles.md, commandes, skills, manifestes), skills-claude-ai (nouvelle v4).
-  En-tête du hook et description du skill de règles à garder identiques (le skill reste fermé si le plugin est là).
-  Le code interne du banc reste en français. Puis refaire une série courte --rep 1 (sans,v4,plugB, ~30 conv., demander
-  avant) et comparer à serie-finale ; publier les chiffres ; donner les zip v4 (l'utilisateur supprime les anciens skills).
+- EN COURS, branche `anglais` (pas encore fusionnée dans main) : tout traduit en anglais (skills v4 work-rules/handoff/
+  project-structure, plugin 0.4.0 avec rules/rules.md, README, ANALYSE, docs/RAPPORT.md + RAPPORT_FR.md et leurs PDF,
+  graphiques). Règle de langue : « reply in the user's language ». /passation et /npassation gardés comme déclencheurs.
+  En-tête du hook « Seshat work rules (plugin) » = cité dans la description de work-rules (ne pas changer l'un sans l'autre).
+  Rapport et README : toujours distinguer « surcoût par tâche » (payé à chaque tâche) et « coût par journée » (gain
+  seulement quand la conversation grossit ; journée courte = à peu près pareil, pas de passation proposée).
+  CLAUDE.md, notes et code du banc restent en français. L'ancien nom du projet n'est plus cité nulle part (demande).
+- RESTE : série courte `python3 banc/lancer.py --variantes sans,v4,plugB --rep 1 --nom serie-anglais` (~30 conv., ~5 $
+  au prix public, environ 1 h ; à lancer seulement quand la limite est remise à zéro ET avec l'accord de l'utilisateur ;
+  une 1re tentative a été arrêtée car trop gourmande). Puis analyser.py, rapport.py (lignes v4/0.4.0 déjà prévues),
+  remplir les marqueurs SECTION-ANGLAIS et LIGNES-ANGLAIS de RAPPORT.md (et les mêmes ajouts dans RAPPORT_FR.md), retirer l'encadré
+  « Measured version » du README si les chiffres tiennent, faire_pdf.py, fusionner anglais -> main, push.
 - Utilisateur : laptop et fixe via navigateur (claude.ai/code = cloud, chat = skills) ; rien à installer sur les PC.
   Script de démarrage cloud (env Default) installe Seshat pour tous les dépôts. Licence MIT gardée (comme caveman, superpowers).
   Reste à faire par l'utilisateur sur GitHub : description et topics (je n'ai pas le droit de modifier les réglages du dépôt).

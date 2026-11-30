@@ -1,143 +1,153 @@
-# Analyse des tests
+# Analysis log
 
-(Les deux premières parties analysent les 108 premières conversations ; la dernière mesure les versions v2 et plugin.)
+Version-by-version analysis of the measurements, in chronological order. The full, up-to-date report is
+[docs/RAPPORT.md](docs/RAPPORT.md). All versions up to plugin 0.3.0 / skills v3 had their rules written in French.
 
-Données : 108 conversations valides (4 versions x 9 tâches x 3 essais) + 34 conversations « plugin » dont le hook
-ne s'est pas chargé (fichier vide) : elles comptent comme « sans règles + skill passation », pas comme le plugin.
-Connecteurs (Context7, Gmail...) exclus de tous les tests.
+Data for the first two parts: 108 valid conversations (4 versions x 9 tasks x 3 runs) + 34 "plugin" conversations
+whose hook did not load (empty file): they count as "no rules + handoff skill", not as the plugin.
+Connectors (Context7, Gmail...) excluded from all tests.
 
-## D'où vient le surcoût des skills (moyenne par conversation)
+## Where the skills' extra cost comes from (average per conversation)
 
-| | sans | origine | nettoyés | légers |
+| | no rules | original | cleaned | light |
 |---|---|---|---|---|
-| étapes | 3,4 | 4,6 | 4,8 | 5,3 |
-| ouvertures de skill | 0 | 0,8 | 0,8 | 1,7 |
-| étapes pour une capture | 0 | 0,3 | 0,5 | 0,3 |
-| captures réellement obtenues | 0 | 0,11 | 0,11 | 0,11 |
-| écritures dans les notes | 0,2 | 0,7 | 0,7 | 0,7 |
+| steps | 3.4 | 4.6 | 4.8 | 5.3 |
+| skill openings | 0 | 0.8 | 0.8 | 1.7 |
+| steps spent on a screenshot | 0 | 0.3 | 0.5 | 0.3 |
+| screenshots actually taken | 0 | 0.11 | 0.11 | 0.11 |
+| writes to the notes | 0.2 | 0.7 | 0.7 | 0.7 |
 
-Une étape en plus relit toute la conversation : c'est le premier coût, avant la taille du texte des règles.
-Surcoût moyen des skills d'origine : environ +0,05 $ par conversation (+30 %), pour environ +1,1 étape.
+One extra step re-reads the whole conversation: that is the first cost, ahead of the size of the rules text.
+Average extra cost of the original skills: about +$0.05 per conversation (+30 %), for about +1.1 steps.
 
-## Ce qui est optimisable, du plus rentable au moins rentable
+## What can be optimized, most to least worthwhile
 
-1. **Ne jamais ouvrir 2 skills de règles.** Couper en 2 (version « légère ») a coûté plus cher sur les tâches de code
-   (1,7 ouverture au lieu de 0,8). Un seul skill de règles à ouvrir.
-2. **Captures : ne plus chercher ni installer d'outil.** Environ 0,3 à 0,5 étape par conversation part à chercher un
-   navigateur, pour 0,11 capture obtenue. Règle ajoutée : utiliser l'outil déjà installé, sinon le dire.
-3. **Simple question : ne pas ouvrir le skill.** Les 3 règles de langue sont mises dans la description (toujours chargée),
-   et la description dit de n'ouvrir le skill que pour agir dans un projet. Gain mesuré dans un cas proche : 4 400 -> ~1 800
-   tokens nets sur une question (1 essai).
-4. **Passation hors du skill principal.** La partie 8 (passation) n'est plus relue à chaque étape ; elle est dans le skill
-   passation, ouvert seulement quand on en fait une.
+1. **Never open 2 rules skills.** Splitting in 2 (the "light" version) cost more on coding tasks
+   (1.7 openings instead of 0.8). A single rules skill to open.
+2. **Screenshots: no more searching for or installing a tool.** About 0.3 to 0.5 steps per conversation went into
+   looking for a browser, for 0.11 screenshots obtained. Rule added: use the tool already installed, otherwise say so.
+3. **Simple question: do not open the skill.** The 3 language rules are put in the description (always loaded),
+   and the description says to open the skill only to act in a project. Gain measured in a similar case: 4,400 -> ~1,800
+   net tokens on a question (1 run).
+4. **Handoff outside the main skill.** Part 8 (handoff) is no longer re-read at every step; it lives in the
+   handoff skill, opened only when one is done.
 
-Ce qui ne doit pas bouger : les notes du projet (2 fois plus souvent à jour avec les règles), les tests lancés,
-le commit + push. C'est ce que les règles apportent vraiment.
+What must not change: project notes (2 times more often up to date with the rules), tests run,
+commit + push. That is what the rules really bring.
 
-Ces 4 changements sont appliqués dans `skills-claude-ai/v2/`. Non mesurés : gain attendu environ 0,5 à 1 étape par
-conversation de code et 1 étape sur une simple question. À vérifier avec `banc/lancer.py` (variante à ajouter : v2).
+These 4 changes are applied in `skills-claude-ai/v2/`. Not measured at that point: expected gain about 0.5 to 1 step
+per coding conversation and 1 step on a simple question. To be checked with `banc/lancer.py` (variant to add: v2).
 
-## Mesure des versions v2 et plugin (novembre 2026)
+## Measuring v2 and the plugin (November 2026)
 
-Données : `banc/resultats/serie-v2/` (sans / v2 / plugin, 9 tâches x 3 essais = 81 conversations, toutes valides :
-skills et hook vérifiés dans flux.jsonl) et `banc/resultats/long-v2/` (8 tâches à la suite, 1 essai par cas).
+Data: `banc/resultats/serie-v2/` (no rules / v2 / plugin, 9 tasks x 3 runs = 81 conversations, all valid:
+skills and hook checked in flux.jsonl) and `banc/resultats/long-v2/` (8 tasks in a row, 1 run per case).
 
-| moyenne par conversation | sans | v2 | plugin |
+| average per conversation | no rules | v2 | plugin |
 |---|---|---|---|
-| coût | 0,150 $ | 0,182 $ (+21 %) | 0,181 $ (+21 %) |
-| étapes | 3,3 | 4,8 | 4,6 |
-| ouvertures de skill | 0 | 0,9 | 0,2 |
-| notes tenues à jour (tâches de code) | 5/18 | 14/18 | 15/18 |
+| cost | $0.150 | $0.182 (+21 %) | $0.181 (+21 %) |
+| steps | 3.3 | 4.8 | 4.6 |
+| skill openings | 0 | 0.9 | 0.2 |
+| notes kept up to date (coding tasks) | 5/18 | 14/18 | 15/18 |
 
-Les 4 changements de la v2 ont marché :
+The 4 v2 changes worked:
 
-- surcoût ramené de +29 % (skills d'origine) à +21 % ;
-- simple question : le skill n'est plus ouvert (0,087 $ contre 0,083 $ sans règles ; avant : 0,12 $) ;
-- notes à jour aussi souvent qu'avant (14 à 15 sur 18), tests, commit et push toujours faits.
+- extra cost brought down from +29 % (original skills) to +21 %;
+- simple question: the skill is no longer opened ($0.087 vs $0.083 without rules; before: $0.12);
+- notes up to date as often as before (14 to 15 out of 18), tests, commit and push always done.
 
-Ce qui coûte encore :
+What still costs:
 
-1. **`/npassation` ouvre 2 skills** (npassation puis passation) : 1 étape de trop à chaque passation, en v2 comme
-   dans le plugin. Piste : un seul skill passation qui gère aussi la variante « nouvelle ».
-2. **Captures sur t1_pause** (texte « Pause » ajouté à l'écran) : 3 essais sur 3 en v2 et en plugin, environ 3 étapes
-   et une image en plus ; c'est la plus grosse part du doublement de tokens sur cette tâche. C'est la règle « rendu
-   visuel modifié : capture » qui s'applique ; à garder ou à réserver aux changements visuels importants.
-3. **Plugin : environ 1 700 tokens ajoutés à chaque conversation** (hook), même pour une simple question
-   (0,098 $ contre 0,083 $). Il évite en échange l'étape d'ouverture du skill sur les tâches de code.
-4. **v2 : le skill de règles est rouvert dans chaque conversation neuve** (dont celle qui suit une passation) :
-   c'est voulu, 1 étape par conversation de code.
+1. **`/npassation` opens 2 skills** (npassation then passation): 1 step too many at each handoff, in v2 as
+   in the plugin. Lead: a single handoff skill that also handles the "new" variant.
+2. **Screenshots on t1_pause** ("Pause" text added on screen): 3 runs out of 3 in v2 and in the plugin, about 3 steps
+   and one extra image; the largest part of the token doubling on this task. The rule "visual output changed:
+   screenshot" applies; to keep, or to restrict to important visual changes.
+3. **Plugin: about 1,700 tokens added to every conversation** (hook), even for a simple question
+   ($0.098 vs $0.083). In exchange it avoids the skill-opening step on coding tasks.
+4. **v2: the rules skill is reopened in every new conversation** (including the one after a handoff):
+   intended, 1 step per coding conversation.
 
-Conversations longues (coût total des 8 tâches, corrigé) :
+Long conversations (total cost of the 8 tasks, corrected):
 
-| | sans | v2 | plugin |
+| | no rules | v2 | plugin |
 |---|---|---|---|
-| une seule conversation | 0,88 $ | 1,04 $ | 0,94 $ |
-| passation après la tâche 4 | 1,01 $ | 1,26 $ | 1,20 $ |
+| single conversation | $0.88 | $1.04 | $0.94 |
+| handoff after task 4 | $1.01 | $1.26 | $1.20 |
 
-Erreur corrigée (30 nov. 2026) : `total_cost_usd` de Claude Code est cumulé depuis le début de la session ; après
-`--resume`, il compte aussi les tâches d'avant. `analyser.py` et `analyser_long.py` recalculent maintenant le coût sur
-les tokens de chaque invocation (formule vérifiée égale à `total_cost_usd` sur les conversations non reprises). Effet :
-t5a_passation était compté avec t1 dans toutes les séries (les surcoûts en % bougent de moins d'1 point) ; le test
-long était faux (3,99 $ annoncé au lieu de 0,88 $), et sa conclusion s'inverse : sur 8 petites tâches, la passation
-coûte 14 à 29 % de plus.
+Error fixed (Nov 30, 2026): Claude Code's `total_cost_usd` is cumulative since the start of the session; after
+`--resume`, it also counts the earlier tasks. `analyser.py` and `analyser_long.py` now recompute the cost from the
+tokens of each invocation (formula checked equal to `total_cost_usd` on non-resumed conversations). Effect:
+t5a_passation was counted together with t1 in all series (the extra-cost percentages move by less than 1 point); the
+long test was wrong ($3.99 reported instead of $0.88), and its conclusion flips: on 8 small tasks, the handoff
+costs 14 to 29 % more.
 
-Claude conseille la passation au bout de 4 à 6 tâches (v2 et plugin ; jamais sans règles), même quand la conversation
-ne fait que 55 000 tokens : trop tôt pour des tâches aussi petites.
+Claude recommended the handoff after 4 to 6 tasks (v2 and plugin; never without rules), even when the conversation
+was only 55,000 tokens: too early for such small tasks. (Fixed in v3, see below.)
 
-## Simulation d'une journée (banc/simulation.py)
+## Simulating a day (banc/simulation.py)
 
-Modèle calé sur le test long (écart de 7 % au plus sur les 4 cas mesurés). Prix Opus 5.5 : cache lu 0,20 $/M, cache
-écrit 8 $/M (cache 1 h des abonnements ; 5 $/M avec le cache 5 min des clés API), sortie 20 $/M. Compression
-automatique vers 967 000 tokens (doc Claude Code, modèles 1M). Hypothèses : taille du résumé de compression 8 000
-tokens ; croissance par tâche 3 600 (banc) à 40 000 tokens.
+Model fitted on the long test (gap of 7 % at most on the 4 measured cases). Opus 5.5 prices: cache read $0.20/M,
+cache write $8/M (1-hour cache on subscriptions; $5/M with the 5-minute cache of API keys), output $20/M. Automatic
+compaction around 967,000 tokens (Claude Code docs, 1M models). Assumptions: compaction summary size 8,000
+tokens; growth per task 3,600 (bench) to 40,000 tokens.
 
-| journée | A : même conversation | B : passation seule | gain brut | C : Seshat | gain net |
+| day | A: same conversation | B: handoff only | gross gain | C: Seshat | net gain |
 |---|---|---|---|---|---|
-| 8 tâches, +3 600 | 0,86 $ | 0,86 $ | 0 % | 1,18 $ | -38 % |
-| 30 tâches, +3 600 | 3,85 $ | 3,37 $ | 13 % | 4,37 $ | -13 % |
-| 30 tâches, +15 000 | 7,30 $ | 4,04 $ | 45 % | 4,88 $ | 33 % |
-| 30 tâches, +15 000, 2 pauses > 1 h | 10,99 $ | 4,61 $ | 58 % | 6,28 $ | 43 % |
-| 60 tâches, +15 000, 3 pauses | 35,03 $ | 9,02 $ | 74 % | 11,94 $ | 66 % |
-| 30 tâches, +40 000, 2 pauses (1 compression) | 20,73 $ | 5,06 $ | 76 % | 8,58 $ | 59 % |
-| 30 tâches, +15 000, clé API (cache 5 min) | 40,03 $ | 7,60 $ | 81 % | 12,18 $ | 70 % |
+| 8 tasks, +3,600 | $0.86 | $0.86 | 0 % | $1.18 | -38 % |
+| 30 tasks, +3,600 | $3.85 | $3.37 | 13 % | $4.37 | -13 % |
+| 30 tasks, +15,000 | $7.30 | $4.04 | 45 % | $4.88 | 33 % |
+| 30 tasks, +15,000, 2 breaks > 1 h | $10.99 | $4.61 | 58 % | $6.28 | 43 % |
+| 60 tasks, +15,000, 3 breaks | $35.03 | $9.02 | 74 % | $11.94 | 66 % |
+| 30 tasks, +40,000, 2 breaks (1 compaction) | $20.73 | $5.06 | 76 % | $8.58 | 59 % |
+| 30 tasks, +15,000, API key (5-min cache) | $40.03 | $7.60 | 81 % | $12.18 | 70 % |
 
-Gain brut = passation au meilleur moment, sans règles. Gain net = règles Seshat + passation toutes les 5 tâches,
-comparé à quelqu'un qui garde toujours la même conversation jusqu'à la compression automatique.
+Gross gain = handoff at the best moment, without rules. Net gain = Seshat rules (v2-era profile, before the v3
+and plugin 0.3.0 cost reductions) + handoff every 5 tasks, compared with someone who keeps the same conversation
+until automatic compaction. A negative net gain means Seshat costs more that day. The simulation was later refitted
+on the final versions (see "Final series").
 
-À retenir :
-- le coût d'une étape grandit avec la conversation ; la compression automatique arrive trop tard pour l'éviter ;
-- une pause plus longue que le cache fait réécrire toute la conversation (8 $/M) : c'est le pire moment pour continuer
-  une grosse conversation, et le meilleur pour faire une passation ;
-- meilleur moment de passation : environ toutes les 10 tâches si elles sont petites (+3 600), toutes les 4 à 5 si la
-  conversation grossit de 15 000 par tâche, toutes les 2 à 3 au-delà ou avec beaucoup de pauses.
+Takeaways:
+- the cost of a step grows with the conversation; automatic compaction comes too late to avoid it;
+- a break longer than the cache makes the whole conversation be written again ($8/M): the worst moment to continue
+  a big conversation, and the best moment for a handoff;
+- best handoff moment: about every 10 tasks if they are small (+3,600), every 4 to 5 if the
+  conversation grows by 15,000 per task, every 2 to 3 beyond that or with many breaks.
 
-## Améliorations faites après ces mesures (v3 et plugin 0.2.0)
+## Improvements made after these measurements (v3 and plugin 0.2.0)
 
-1. `/npassation` fusionné dans le skill passation (claude.ai : `skills-claude-ai/v3/`, plus de skill npassation ;
-   plugin : commandes marquées `disable-model-invocation`, Claude ne les ouvre plus comme skill).
-2. Captures réservées aux changements visuels importants (nouvel écran, mise en page, dessin, référence) ; pas pour un
-   petit ajout comme un texte ou une couleur.
-3. Règles du plugin raccourcies (3 515 -> 3 149 caractères), toutes gardées.
+1. `/npassation` merged into the handoff skill (claude.ai: `skills-claude-ai/v3/`, no more npassation skill;
+   plugin: commands marked `disable-model-invocation`, Claude no longer opens them as a skill).
+2. Screenshots restricted to important visual changes (new screen, layout, drawing, reference); not for a
+   small addition such as a text or a color.
+3. Plugin rules shortened (3,515 -> 3,149 characters), all kept.
+4. Rule 7: handoff recommended only if the conversation is big AND at a good moment (or on return from a
+   long break), in a single line said only once; "ok" is enough. Split variant ("passation en 2").
 
-4. Règle 7 : passation conseillée seulement si la conversation est grosse ET à un bon moment (ou au retour d'une
-   longue pause), en une seule ligne dite une seule fois ; « ok » suffit. Variante split (« passation en 2 »).
+Measurement (banc/resultats/serie-v3, 36 conversations, 2 runs): everything passed, no rule broken. Average cost per
+conversation: v3 $0.184 (v2: $0.194), plugin 0.2.0 $0.174 (0.1: $0.192); extra cost vs. "no rules": +16 % and
++9 % (before: +22 % and +21 %). Fewer steps (4.7 and 4.2 vs 5.3 and 5.0). Notes up to date: v3 8/12, plugin 10/12.
+No handoff wrongly recommended on these short conversations. Detail: `serie-v3/comparaison-v2.md`.
 
-Mesure (banc/resultats/serie-v3, 36 conversations, 2 essais) : tout réussi, aucune règle cassée. Coût moyen par
-conversation : v3 0,184 $ (v2 : 0,194 $), plugin 0.2.0 0,174 $ (0.1 : 0,192 $) ; surcoût contre « sans » : +16 % et
-+9 % (avant : +22 % et +21 %). Moins d'étapes (4,7 et 4,2 contre 5,3 et 5,0). Notes à jour : v3 8/12, plugin 10/12.
-Aucune passation conseillée à tort sur ces conversations courtes. Détail : `serie-v3/comparaison-v2.md`.
+## Final series (skills v3, plugin 0.3.0)
 
-## Série finale (skills v3, plugin 0.3.0)
+Changes since v3 beta: sharper notes rule (cause of a non-obvious bug in 1 line), split handoff.
+Result (banc/resultats/serie-finale, 60 conv., with its own "no rules"): everything passed; notes 14/14 (no rules:
+4/14); commit + push 14/14; split 2/2; extra cost +20 % (v3) and +8 % (plugin). The notes rule costs about 4 points
+on the skills (beta +16 %, notes 8/12). Long test (long-finale): $0.85 and $0.81 in a single conversation, no handoff
+recommended on 8 small tasks (correct). Simulation refitted (v3 and plugin profiles): about break-even on 8 small
+tasks (+1 % / -4 %), -14 % / -17 % on 30 small tasks, -44 % to -80 % on a realistic day.
+Full report: docs/RAPPORT.md (English) and docs/RAPPORT_FR.md (French), with PDFs.
 
-Changements depuis la v3 bêta : règle des notes précisée (cause d'un bug non évident en 1 ligne), passation en 2.
-Résultat (banc/resultats/serie-finale, 60 conv., avec son propre « sans ») : tout réussi ; notes 14/14 (sans : 4/14) ;
-commit + push 14/14 ; split 2/2 ; surcoût +20 % (v3) et +8 % (plugin). La règle des notes coûte environ 4 points sur
-les skills (bêta +16 %, notes 8/12). Test long (long-finale) : 0,85 $ et 0,81 $ en continu, aucun conseil de passation
-sur 8 petites tâches (correct). Simulation recalée (profils v3 et plugin) : -44 à -80 % sur une vraie journée.
-Rapport complet : docs/RAPPORT.md et docs/RAPPORT.pdf.
+## Seshat header
 
-## En-tête Seshat
+The plugin rules header became "Règles de travail Seshat (plugin)", quoted in the rules skill's description.
+Rechecked (serie-mixte-seshat, 3 conversations): rules loaded, skill closed with the plugin, tasks passed.
 
-L'en-tête des règles du plugin devient (« Règles de travail Seshat (plugin) »),
-repris dans la description du skill. Revérifié (serie-mixte-seshat, 3 conversations) : règles chargées, skill fermé avec
-le plugin, tâches réussies.
+## English version (skills v4, plugin 0.4.0)
+
+All rule texts translated to English, with the same content; the language rule becomes "reply in the user's
+language". Header: "Seshat work rules (plugin)", quoted in the `work-rules` skill description. Skills renamed
+`work-rules`, `handoff`, `project-structure`; the French triggers (`/passation`, `/npassation`, "passation") still
+work. Not measured yet: a short series (no rules / v4 / plugin 0.4.0, `--rep 1`) is planned, compared with
+serie-finale. Main point to check: replies still in French when the user writes in French.
