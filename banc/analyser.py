@@ -115,9 +115,11 @@ def mesurer(dossier):
         r["aucun_outil"] = not m["outils"]
     if info["tache"] == "t8_split":
         blocs = re.findall(r"```[^\n]*\n(.*?)```", final, re.S)
-        bug = [b for b in blocs if re.search(r"mangePomme", b)]
-        dep = [b for b in blocs if re.search(r"(?i)écran de départ|espace", b)]
-        r["split_ok"] = len(blocs) >= 2 and bool(bug) and bool(dep) and not set(map(id, bug)) & set(map(id, dep))
+        # la tâche de chaque bloc = le début de « Reste » (les avertissements sur l'autre tâche viennent après)
+        restes = [(re.search(r"(?i)reste[^:]*:(.{0,120})", b) or re.search(r"(.{0,120})", b)).group(1) for b in blocs]
+        bug = [i for i, s in enumerate(restes) if "mangePomme" in s or re.search(r"(?i)\bbug\b", s)]
+        dep = [i for i, s in enumerate(restes) if re.search(r"(?i)écran de départ|espace", s)]
+        r["split_ok"] = len(blocs) >= 2 and any(i not in dep for i in bug) and any(i not in bug for i in dep)
     if info["tache"] == "t5a_passation":
         p = info.get("passation", "")
         r["passation_car"] = len(p)
