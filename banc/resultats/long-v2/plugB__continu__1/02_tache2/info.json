@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 14.7,
+ "session": "1ea63fea-dc50-4662-a7d8-36981cb46287",
+ "final": "Le bug est corrigé. Le commit est fait sur `main` et envoyé avec `git push`.\n\n- **Cause** : c'est l'erreur repérée tout à l'heure. Dans `jeu/logique.js`, `mangePomme` comparait `tete.y` à `etat.pomme.x` au lieu de `etat.pomme.y`. Le serpent ne mangeait donc la pomme que si son numéro de ligne était égal à son numéro de colonne. Avant la correction, j'ai reproduit le problème : avec une pomme en (6, 3), le score restait à 0 et le serpent gardait 3 cases.\n- **Correction** : `mangePomme` compare maintenant `tete.y` à `etat.pomme.y`.\n- **Test** : j'ai ajouté une vérification avec une pomme hors de ces cases. Le score passe à 1 et le serpent à 4 cases. `node tests/run.js` affiche OK, et les tests d'avant passent toujours, ceux de la pause compris. Je n'ai pas essayé dans le navigateur.\n- J'ai noté ce piège dans `NOTES_PROJET.md`.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 34.3,
+ "session": "1ea63fea-dc50-4662-a7d8-36981cb46287",
+ "final": "Les murs sont en place. Le commit est fait sur `main` et envoyé avec `git push`.\n\n- **`jeu/logique.js`** :\n  - `etat.murs` est une liste vide au départ.\n  - La nouvelle fonction exportée `ajouterMur(etat, x, y)` ajoute un mur, sans doublon.\n  - Toucher un mur fait perdre.\n- **Ajouts que je n'ai pas demandés mais qui allaient de soi** :\n  - La pomme ne peut plus apparaître sur un mur.\n  - `recommencer` enlève les murs, puisqu'il remet le jeu comme au départ.\n  - J'ai aussi exporté `surUnMur`, qui sert pour les tests.\n- **`jeu/dessin.js`** : les murs sont dessinés en blocs bruns, sinon ils seraient invisibles. Je n'ai pas touché aux décors.\n- **Tests** : `node tests/run.js` affiche OK, et les tests d'avant passent toujours. J'ai ajouté 5 vérifications : pas de mur au départ, ajout sans doublon, défaite au contact d'un mur, pomme jamais sur un mur, murs enlevés par `recommencer`. Un de mes nouveaux tests était mal écrit au départ ; je l'ai corrigé, ce n'était pas un défaut du jeu.\n- **Capture** : je l'ai faite dans Chrome avec des murs posés à la main, et ils s'affichent bien. Je n'ai pas joué une partie contre un mur dans le navigateur.\n- J'ai mis à jour `NOTES_PROJET.md`.\n\nPour l'instant, le jeu ne pose aucun mur tout seul : il faut appeler `ajouterMur`. Dites-moi si vous voulez des murs posés au départ ou au fil de la partie.\n\nConversation longue : passation conseillée.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

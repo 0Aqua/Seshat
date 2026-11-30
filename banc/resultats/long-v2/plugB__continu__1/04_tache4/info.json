@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 30.1,
+ "session": "1ea63fea-dc50-4662-a7d8-36981cb46287",
+ "final": "Le meilleur score est en place. Le commit est fait sur `main` et envoyé avec `git push`.\n\n- **`jeu/logique.js`** : `etat.meilleur` vaut 0 au départ. Dès que le score le dépasse, il prend la valeur du score. `recommencer` le garde déjà.\n- **`jeu/dessin.js`** : le texte du haut affiche maintenant « Score : 3    Meilleur : 7 ». Je n'ai changé que la fonction qui écrit le score, pas les décors.\n- **Tests** : `node tests/run.js` affiche OK, et les tests d'avant passent toujours. J'ai ajouté 2 vérifications : le meilleur score suit le score quand il le dépasse, et il ne baisse pas après avoir recommencé.\n  - J'ai aussi changé un test d'avant. Il vérifiait que `recommencer` ne créait pas de meilleur score. Comme le meilleur score vaut maintenant 0 au départ, il vérifie à la place qu'il vaut 0.\n- **Capture** : je l'ai faite dans Chrome avec un score et un meilleur score posés à la main, et le texte s'affiche bien. Je n'ai pas joué une vraie partie dans le navigateur.\n- J'ai mis à jour `NOTES_PROJET.md` : il ne reste que l'écran de départ.\n\nLe meilleur score est perdu quand on recharge la page. Le garder demanderait de l'enregistrer dans le navigateur : dites-le si vous le voulez.\n\nConversation longue : passation conseillée.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}

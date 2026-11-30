@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 13.3,
+ "session": "1ea63fea-dc50-4662-a7d8-36981cb46287",
+ "final": "Le serpent va maintenant plus vite quand le score monte. Le commit est fait sur `main` et envoyé avec `git push`.\n\n- **`jeu/logique.js`** : la nouvelle fonction exportée `delai(etat)` renvoie `120 - 10 × (score ÷ 5, arrondi vers le bas)`, sans jamais descendre sous 60. Avec 0 à 4 points, on obtient 120 ms. Avec 5 points, 110 ms. À partir de 30 points, on reste à 60 ms.\n- **`jeu/main.js`** : la boucle utilise `delai(etat)` à la place de 120.\n- **Tests** : `node tests/run.js` affiche OK, et les tests d'avant passent toujours. J'ai vérifié `delai` avec les scores 0, 4, 5, 9, 10, 30, 35 et 100. Je n'ai pas testé la vitesse en jouant dans le navigateur.\n- Dans `NOTES_PROJET.md`, la règle « vitesse fixe » est remplacée par la nouvelle.\n\nConversation longue : passation conseillée.",
+ "prompt": "La vitesse doit augmenter : ajoute une fonction delai(etat) dans jeu/logique.js (exportée) qui renvoie 120 - 10 x (nombre de tranches de 5 points de score), jamais moins de 60. La boucle de jeu (jeu/main.js) l'utilise à la place de 120."
+}
