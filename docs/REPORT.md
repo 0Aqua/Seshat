@@ -1,47 +1,65 @@
 # Seshat: measurement report
 
-November 2026 · Claude Code, Opus 5.5 model, public pricing · 295 short conversations, 10 chains of 8 tasks.
-French version: [REPORT.fr.md](REPORT.fr.md).
+November 2026 · Claude Code, Opus 5.5 model, public pricing · 295 short conversations, 10 chains of 8 tasks ·
+[Version française](REPORT.fr.md) · PDF: [English](REPORT.pdf), [français](REPORT.fr.pdf)
 
-## Summary
+Seshat is a set of work rules for Claude, shipped as a Claude Code plugin and as claude.ai skills; Claude replies in
+the user's language. Every figure below compares Seshat with Claude without rules, on the same tasks and the same day.
+The report starts with the main results and gets more detailed further down.
 
-Seshat is a set of work rules for Claude, shipped as a Claude Code plugin and as claude.ai skills. Claude replies in
-the user's language. The figures below were measured with the French versions (plugin 0.3.0, skills v3); the English
-versions (plugin 0.4.0, skills v4) carry the same rules and are still to be measured. This report compares every version with Claude without rules, on the same tasks and the same day.
+## 1. What Seshat brings
 
-Three main results:
+### Better work, on every task
 
-1. **The rules are followed systematically.** With the current versions, project notes are up to date after
-   14 tasks out of 14, versus 4 out of 14 without rules; commit and push are done 14 times out of 14, versus 12. No
-   task fails, in any version.
-2. **The extra cost on a short task went down from 32 % to 8 % for the plugin** (0.3.0) and to 20 % for the
-   skills (v3). The plugin is cheaper because it loads the rules without an extra reading step.
-3. **The extra cost is paid back only once the conversation gets long.** The rules (checks, notes, commits) cost
-   extra on every task; the handoff saves money only when the history has grown. Simulation fitted on the
-   measurements (skills v3 / plugin 0.3.0, compared with a single conversation without rules):
+| Check (final series, 2 runs per task) | No rules | Skills v3 | Plugin 0.3.0 |
+|---|---|---|---|
+| Project notes up to date after the task | 4/14 | 14/14 | 14/14 |
+| Commit and push done | 12/14 | 14/14 | 14/14 |
+| Handoff split into two tasks done correctly | 0/2 | 2/2 | 2/2 |
+| Big file read in full without need (fewer is better) | 3/20 | 1/20 | 0/20 |
+| Tasks passed (hidden tests) | 12/12 | 12/12 | 12/12 |
 
-   | Day | Result |
-   |---|---|
-   | 8 small tasks | about break-even: +1 % / -4 %; no handoff is proposed, correctly |
-   | 30 small tasks | -14 % / -17 % |
-   | 30 realistic tasks (context +15,000 tokens each) | -44 % / -46 % |
-   | same, with 2 breaks of more than an hour | -58 % / -60 % |
-   | 60 tasks, 3 breaks | -74 % / -75 % |
+Up-to-date notes are what let the next conversation pick up the project without re-reading it.
 
-## How to read the figures
+### Lower cost over a working day
 
-Two kinds of figures appear in this report; they answer different questions.
+The cost of a conversation grows with its history, which is re-read at every step. Seshat proposes a **handoff** at
+the right moment: the work is closed cleanly (tests, notes, commit, push) and continues in a fresh, light
+conversation. Simulation fitted on the measurements, compared with one single conversation without rules:
 
-| Figure | What it measures | When it applies |
+| Working day | No rules, one conversation | Skills v3 | Plugin 0.3.0 |
+|---|---|---|---|
+| 30 tasks, API key (5-minute cache) | $40.03 | $8.45 (-79 %) | $8.11 (-80 %) |
+| 60 tasks, 3 breaks | $35.03 | $9.07 (-74 %) | $8.76 (-75 %) |
+| 30 tasks, 2 breaks of more than an hour | $10.99 | $4.56 (-58 %) | $4.42 (-60 %) |
+| 30 realistic tasks (context +15,000 tokens each) | $7.30 | $4.08 (-44 %) | $3.93 (-46 %) |
+| 30 small tasks | $3.85 | $3.31 (-14 %) | $3.18 (-17 %) |
+| 8 small tasks | $0.86 | $0.86 (+1 %) | $0.82 (-4 %) |
+
+The longer the day and the more breaks it has, the larger the saving.
+
+## 2. What it costs
+
+- **Each task costs a little more**: +8 % with the plugin, +20 % with the skills. Claude verifies and takes notes,
+  which adds a few steps. The plugin is cheaper because it loads the rules without an extra reading step.
+- **A short day costs about the same** (last row above). The conversation stays small and cheap to re-read, so a
+  handoff would not pay off, and Seshat does not propose one. What you get on a short day is the better work above.
+- **A simple question** costs $0.097 with the plugin and $0.086 with the skills, against $0.082 without rules.
+
+| Figure | What it compares | When it applies |
 |---|---|---|
-| **Extra cost** (+8 % plugin, +20 % skills) | one task, with Seshat vs. without rules, same day | on every task: checks, notes and commits add a few steps |
-| **Daily saving** (break-even to -75 %) | a whole simulated day: Seshat with handoffs vs. one single conversation without rules | only once the conversation has grown: the saving comes from the handoff |
+| **Extra cost per task** (+8 %, +20 %) | one task, with Seshat vs. without rules | on every task |
+| **Cost per day** (break-even to -80 %) | a whole day: Seshat with handoffs vs. one conversation without rules | grows with the length of the day |
 
-In short: on a short session Seshat costs about the same or slightly more, for better work (notes, commits, tests).
-On a long session it costs less. Seshat only proposes a handoff when the conversation is big, so it does not
-propose one when it would not pay off.
+## 3. Status of the English version
 
-## Scope
+These figures were measured with plugin 0.3.0 and skills v3, whose rules were written in French. Plugin 0.4.0 and
+skills v4 carry the same rules in English, with replies in the user's language. A check series is planned; its
+results will be added to this report, favorable or not.
+
+The rest of the report gives the details: scope, method, all measured versions, then the assumptions and limits.
+
+## 4. Scope
 
 Seshat asks Claude to communicate simply, to avoid useless reads, to verify before announcing that a task is done,
 to deliver cleanly (notes, commit, push) and to propose a **handoff**: close the conversation and open a fresh one
@@ -54,7 +72,7 @@ when the history becomes expensive.
 | Extra cost on a short task | +8 % | +20 % |
 | Source of the gap | no reading step | opening adds a step, which re-reads the whole conversation |
 
-## Method
+## 5. Method
 
 - **Real conversations.** `bench/run.py` starts fresh Claude Code conversations, each in a fresh copy of the
   project, without any external connector.
@@ -68,7 +86,7 @@ when the history becomes expensive.
 - **Cost** computed from tokens at Opus 5.5 public pricing: cache read $0.20, cache write $8, output $20
   per million tokens.
 
-## Results
+## 6. Detailed results
 
 ### Cost and compliance, all versions
 
@@ -147,20 +165,13 @@ never opened; over 5 without the plugin, it always was. All tasks passed.
 
 <!-- SECTION-ANGLAIS: results of the v4 / plugin 0.4.0 series go here -->
 
-## Value over a working day
+## 7. Value over a working day: assumptions
 
 `bench/simulation.py` extends the measurements to full days. The model reproduces the real chains within 2 %.
 It includes Claude Code's automatic compaction (around 967,000 tokens) and cache expiry during breaks
 (one hour with a subscription, five minutes with an API key).
 
-| Day | No rules, one conversation | Skills v3 | Diff. | Plugin 0.3.0 | Diff. |
-|---|---|---|---|---|---|
-| 8 small tasks | $0.86 | $0.86 | +1 % | $0.82 | -4 % |
-| 30 small tasks | $3.85 | $3.31 | -14 % | $3.18 | -17 % |
-| 30 tasks, +15,000 tokens each | $7.30 | $4.08 | -44 % | $3.93 | -46 % |
-| same, 2 breaks of more than an hour | $10.99 | $4.56 | -58 % | $4.42 | -60 % |
-| 60 tasks, 3 breaks | $35.03 | $9.07 | -74 % | $8.76 | -75 % |
-| 30 tasks, API key (5-minute cache) | $40.03 | $8.45 | -79 % | $8.11 | -80 % |
+Results: table in section 1.
 
 Automatic compaction comes too late to limit the cost: between 100,000 and 967,000 tokens, each step
 re-reads the full history. The handoff is the main lever.
@@ -168,7 +179,7 @@ re-reads the full history. The handoff is the main lever.
 Two assumptions carry these figures: context growth per task (3,600 tokens in the bench, closer to
 15,000 in real use) and a well-chosen handoff moment, which Claude picks without seeing the token counter.
 
-## Version history
+## 8. Version history
 
 | Version | Changes | Effect |
 |---|---|---|
@@ -186,7 +197,7 @@ resume without re-reading the project.
 A checkbox to accept the handoff was rejected: a click costs as much as a message and a recurring pop-up
 becomes intrusive. A one-line proposal and an "ok" are enough.
 
-## Limits
+## 9. Limits
 
 - **Small sample**: two runs per task for v3 and plugin 0.3.0, three for the old
   ones, one per case for the long chains. A gap of two or three points is not significant.
@@ -195,7 +206,7 @@ becomes intrusive. A one-line proposal and an "ok" are enough.
 - **Series from different dates** for part of the comparisons (stated each time).
 - **Windows not tested**: the plugin reads its rules with `cat`, available through Git Bash.
 
-## Reproduce
+## 10. Reproduce
 
 ```
 python3 bench/run.py --variants sans,v4,plugB --rep 2 --name my-series

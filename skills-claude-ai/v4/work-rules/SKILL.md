@@ -1,6 +1,6 @@
 ---
 name: work-rules
-description: Seshat, the user's work rules. Always: reply in the user's language, plain and short, never emoji, no questions unless truly blocked. Simple question without a project: these 3 rules are enough, do not open this skill. Before any action in a project (read, code, test, deliver): read this skill in full, once per conversation, unless "Seshat work rules (plugin)" is already in context (same rules: do not open this skill). Handoff (passation): handoff skill.
+description: 'Seshat, the user''s work rules. Always: reply in the user''s language, plain and short, never emoji, no questions unless truly blocked. Simple question without a project: these 3 rules are enough, do not open this skill. Before any action in a project (read, code, test, deliver): read this skill in full, once per conversation, unless "Seshat work rules (plugin)" is already in context (same rules: do not open this skill). Handoff (passation): handoff skill.'
 ---
 
 # Seshat: work rules (all projects)

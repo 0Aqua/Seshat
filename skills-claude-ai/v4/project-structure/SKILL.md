@@ -1,6 +1,6 @@
 ---
 name: project-structure
-description: Seshat, how to organize the files of a code project (game, website, tool) so it is clear to re-read and costs as few tokens as possible in each new conversation. Read only when creating a new code project, when the user asks to tidy, structure or reorganize a project, or asks how to organize a project to save tokens. Does not replace the work-rules skill (still read at the start of the conversation).
+description: 'Seshat, how to organize the files of a code project (game, website, tool) so it is clear to re-read and costs as few tokens as possible in each new conversation. Read only when creating a new code project, when the user asks to tidy, structure or reorganize a project, or asks how to organize a project to save tokens. Does not replace the work-rules skill (still read at the start of the conversation).'
 ---
 
 # Project structure (code projects)

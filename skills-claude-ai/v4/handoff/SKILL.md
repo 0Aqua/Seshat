@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Seshat, handoff to a new conversation. Use when the user types /handoff, /passation, /npassation or a close typo (/pasation, /passassion, /passtion, /pass, /npass, /nhandoff) or says "handoff", "passation", "nouvelle passation", "fais la passation", "new handoff", or accepts a recommended handoff. Also "passation en 2" / "handoff in 2" / "split X and Y" (split).
+description: 'Seshat, handoff to a new conversation. Use when the user types /handoff, /passation, /npassation or a close typo (/pasation, /passassion, /passtion, /pass, /npass, /nhandoff) or says "handoff", "passation", "nouvelle passation", "fais la passation", "new handoff", or accepts a recommended handoff. Also "passation en 2" / "handoff in 2" / "split X and Y" (split).'
 ---
 
 # Handoff

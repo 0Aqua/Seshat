@@ -1,12 +1,15 @@
 # Notes du projet Seshat
 
 ## État
-- EN COURS, branche `anglais` (pas encore fusionnée dans main) : tout traduit en anglais (skills v4 work-rules/handoff/
+- PRÊT, branche `anglais` (fusion dans main en attente de l'accord de l'utilisateur) : tout traduit en anglais (skills v4 work-rules/handoff/
   project-structure, plugin 0.4.0 avec rules/rules.md, README, ANALYSE, docs/REPORT.md + REPORT.fr.md et leurs PDF,
   graphiques). Règle de langue : « reply in the user's language ». /passation et /npassation gardés comme déclencheurs.
   En-tête du hook « Seshat work rules (plugin) » = cité dans la description de work-rules (ne pas changer l'un sans l'autre).
   Rapport et README : toujours distinguer « surcoût par tâche » (payé à chaque tâche) et « coût par journée » (gain
   seulement quand la conversation grossit ; journée courte = à peu près pareil, pas de passation proposée).
+  Rapports et README : d'abord ce que Seshat apporte (chiffres), puis ce qu'il coûte, puis le détail (demande).
+  PDF : make_pdf.py colore chaque ligne (ou colonne si 1re colonne « Version ») : vert foncé = meilleur, rouge = pire.
+  L'utilisateur a déjà importé les skills v4 sur claude.ai (ils attendent l'en-tête anglais du plugin 0.4.0).
   CLAUDE.md, notes et contenu du code du banc restent en français ; noms de dossiers, fichiers, séries et options en anglais (bench/, results/, run.py, --variants, --name...). Identifiants dans les données gardés (variantes sans/plugB, tâches t1_pause..., colonnes des CSV, projets de test). L'ancien nom du projet n'est plus cité nulle part (demande).
 - RESTE : série courte `python3 bench/run.py --variants sans,v4,plugB --rep 1 --name series-english` (~30 conv., ~5 $
   au prix public, environ 1 h ; à lancer seulement quand la limite est remise à zéro ET avec l'accord de l'utilisateur ;
@@ -41,7 +44,7 @@
 - Résultats honnêtes dans le README, même défavorables (skills = +30 % de coût, notes 2x plus à jour).
 
 ## Pièges
-- Relancer analyze.py sur series-final/series-mixed* donne car_resultats -1 sur quelques lignes : l'ancien nom (7 lettres) a été remplacé par seshat (6) dans les flux.jsonl. Garder les measurements.csv d'origine (colonne non publiée).
+- Relancer analyze.py sur series-final, series-v3, series-mixed* donne car_resultats -1 sur quelques lignes : l'ancien nom (7 lettres) a été remplacé par seshat (6) dans les flux.jsonl. Garder les measurements.csv d'origine (colonne non publiée).
 - Données brutes (info.json, flux.jsonl) : ne jamais les modifier par un remplacement global (chemins et texte de passation sont mesurés).
 - Script de démarrage cloud (environnement Default) : installe Seshat à chaque session, vérifié dans une session neuve (règles chargées, seshat@seshat activé). Il installe Seshat pour l'utilisateur : run.py retire enabledPlugins de la config copiée (sinon « sans » aurait le plugin). Vérifier dans flux.jsonl (init, plugins) après avoir recréé CFG_BASE.
 - total_cost_usd est CUMULÉ depuis le début de la session : après --resume il compte les tâches d'avant. Coût recalculé sur les tokens (analyze.py, PRIX).

@@ -9,9 +9,12 @@ claude.ai, and a test bench that measures every claimed effect, costs included. 
 ![Language](https://img.shields.io/badge/replies-in%20your%20language-f47230)
 ![Measured](https://img.shields.io/badge/measured-295%20conversations-6b6b6b)
 
-| Project notes up to date | Commit and push done | Extra cost of one short task |
+| Project notes up to date | Commit and push done | Cost of a long working day |
 |---|---|---|
-| **14/14** with Seshat, 4/14 without | **14/14** with Seshat, 12/14 without | **+8 %** (plugin), +20 % (skills) |
+| **14/14** with Seshat, 4/14 without | **14/14** with Seshat, 12/14 without | **-46 % to -80 %** with handoffs |
+
+Each task costs a little more (+8 % with the plugin); a long day costs much less. Details in [Results](#results) and in
+the full report: [English](docs/REPORT.md) ([PDF](docs/REPORT.pdf)) · [Français](docs/REPORT.fr.md) ([PDF](docs/REPORT.fr.pdf)).
 
 > **Measured version.** The figures on this page were measured with plugin 0.3.0 and skills v3, whose rules were
 > written in French. Plugin 0.4.0 and skills v4 carry the same rules in English; a check series is planned and its
@@ -64,8 +67,8 @@ given (checked: never opened over 8 conversations with the plugin, always opened
 
 ## How it works
 
-At the start of every conversation, the plugin gives Claude a rules text of about 1,800 tokens, without any extra
-reading step.
+At the start of every conversation, the plugin gives Claude a short rules text (about 3,300 characters), without any
+extra reading step.
 
 | Area | Rules |
 |---|---|
@@ -92,54 +95,59 @@ understands it while reading little.
 
 ## Results
 
-Each version is compared with Claude without rules, on the same tasks and the same day (Claude Code, Opus 5.5, cost
-computed at public pricing).
+Every version is compared with Claude without rules, on the same tasks and the same day (Claude Code, Opus 5.5, cost
+computed at public pricing). Full details: [report](docs/REPORT.md).
 
-| Measure | No rules | Plugin 0.3.0 | Skills v3 |
+### Better work, on every task
+
+| Check (2 runs per task) | No rules | Plugin 0.3.0 | Skills v3 |
 |---|---|---|---|
+| Project notes up to date after the task | 4/14 | **14/14** | **14/14** |
+| Commit and push done | 12/14 | **14/14** | **14/14** |
+| Handoff split into two tasks done correctly | 0/2 | **2/2** | **2/2** |
+| Big file read in full without need (fewer is better) | 3/20 | **0/20** | 1/20 |
 | Tasks passed (hidden tests) | 12/12 | 12/12 | 12/12 |
-| Project notes kept up to date | 4/14 | 14/14 | 14/14 |
-| Tests run before concluding | 14/14 | 14/14 | 14/14 |
-| Commit and push | 12/14 | 14/14 | 14/14 |
-| Handoff split into two tasks | 0/2 | 2/2 | 2/2 |
+
+Up-to-date notes are what let the next conversation pick up the project without re-reading it.
+
+### Lower cost over a working day
+
+The cost of a conversation grows with its history, re-read at every step. A handoff at the right moment restarts
+from a light context:
+
+| Working day (simulated) | No rules, one conversation | Plugin 0.3.0 | Skills v3 |
+|---|---|---|---|
+| 30 tasks, API key (5-minute cache) | $40.03 | **$8.11 (-80 %)** | $8.45 (-79 %) |
+| 60 tasks, 3 breaks | $35.03 | **$8.76 (-75 %)** | $9.07 (-74 %) |
+| 30 tasks, 2 breaks of more than an hour | $10.99 | **$4.42 (-60 %)** | $4.56 (-58 %) |
+| 30 realistic tasks (context +15,000 tokens each) | $7.30 | **$3.93 (-46 %)** | $4.08 (-44 %) |
+| 30 small tasks | $3.85 | **$3.18 (-17 %)** | $3.31 (-14 %) |
+| 8 small tasks | $0.86 | **$0.82 (-4 %)** | $0.86 (+1 %) |
+
+These days are simulated by [`bench/simulation.py`](bench/simulation.py), fitted on real chains of 8 tasks (gap of
+2 % at most). They assume the handoff is done at the right moment.
+
+### What it costs
+
+| | No rules | Plugin 0.3.0 | Skills v3 |
+|---|---|---|---|
 | Average cost of one short task | $0.159 | $0.171 (+8 %) | $0.190 (+20 %) |
 | Simple question | $0.082 | $0.097 | $0.086 |
 
+- **Each task costs a little more.** Claude verifies and takes notes, which adds a few steps, and each step re-reads
+  the whole conversation. The plugin keeps this at 8 % because it loads the rules without an extra reading step.
+- **A short day costs about the same** (last row of the day table). The conversation stays small and cheap to
+  re-read, so a handoff would not pay off, and Seshat does not propose one.
+- **A long day costs much less**: that is where the handoff pays off.
+
 ![Extra cost of each version](docs/charts/extra-cost.png)
-
-### Two different figures: cost per task, and cost per day
-
-| Figure | What it compares | Result |
-|---|---|---|
-| **Extra cost per task** | one short task, with Seshat vs. without rules | +8 % (plugin), +20 % (skills), paid on every task |
-| **Cost per day** | a whole day: Seshat with handoffs vs. one single conversation without rules | from break-even (short day) to -75 % (long day) |
-
-**On a short task, Seshat costs more.** Claude verifies and takes notes, which adds a few steps, and each step
-re-reads the whole conversation. The plugin keeps the extra cost at 8 % because it avoids the step of opening a skill.
-
-**On a short day, it costs about the same.** With few tasks, the conversation stays small and cheap to re-read, so a
-handoff would not pay off; Seshat does not propose one. What you get is better work (notes, commits, tests).
-
-**On a long day, it saves money.** The cost of a conversation grows with its history, re-read at every step. A
-handoff at the right moment restarts from a light context:
-
-| Simulated day | No rules, one single conversation | Plugin 0.3.0 | Skills v3 |
-|---|---|---|---|
-| 8 small tasks | $0.86 | $0.82 (-4 %) | $0.86 (+1 %) |
-| 30 small tasks | $3.85 | $3.18 (-17 %) | $3.31 (-14 %) |
-| 30 tasks, context +15,000 tokens each | $7.30 | $3.93 (-46 %) | $4.08 (-44 %) |
-| same, with 2 breaks of more than an hour | $10.99 | $4.42 (-60 %) | $4.56 (-58 %) |
-| 60 tasks, 3 breaks | $35.03 | $8.76 (-75 %) | $9.07 (-74 %) |
-
-These days are simulated by [`bench/simulation.py`](bench/simulation.py), fitted on real chains of 8 tasks
-(gap of 2 % at most). They assume the handoff is done at the right moment.
 
 The full report details every measured version, the method and the results per task:
 [English](docs/REPORT.md) ([PDF](docs/REPORT.pdf)) · [Français](docs/REPORT.fr.md) ([PDF](docs/REPORT.fr.pdf)).
 
 ## Limits
 
-- Two runs per task for the current versions, one per case for the long chains. A gap of two or three points is
+- Two runs per task for the measured versions (plugin 0.3.0, skills v3), one per case for the long chains. A gap of two or three points is
   not significant.
 - A single model measured, Opus 5.5.
 - The English version (plugin 0.4.0, skills v4) is not measured yet (see the note at the top).
@@ -180,6 +188,7 @@ python3 bench/simulation.py
 | [`bench/`](bench) | test bench: runs, analysis, charts, simulation |
 | [`docs/`](docs) | full report (English and French) and charts |
 | [`ANALYSIS.md`](ANALYSIS.md) | analysis log, version by version |
+| `CLAUDE.md`, `NOTES.md` | the maintainer's working notes (in French) |
 
 ## Name
 

@@ -14,7 +14,7 @@ VARIANTES = {  # dossier contenant les 4 skills perso, ou None = sans
     "v2": os.path.join(ICI, "..", "skills-claude-ai", "v2"),
     "v3": os.path.join(ICI, "..", "skills-claude-ai", "v3"),
     "v4": os.path.join(ICI, "..", "skills-claude-ai", "v4"),  # v3 en anglais (réponses dans la langue de l'utilisateur)
-    "mixte": os.path.join(ICI, "..", "skills-claude-ai", "v3"),  # skills v3 + plugin (cas réel : skills synchronisés)
+    "mixte": os.path.join(ICI, "..", "skills-claude-ai", "v4"),  # skills + plugin (cas réel : skills synchronisés) ; series-mixed* = v3 + 0.3.0
 }
 PLUGINS = {  # variantes chargées comme plugin (--plugin-dir) par-dessus une config « sans »
     "plugB": os.path.join(ICI, "..", "plugins", "seshat"),

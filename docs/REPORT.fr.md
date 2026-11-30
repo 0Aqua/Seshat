@@ -1,49 +1,67 @@
 # Seshat : rapport de mesures
 
-Novembre 2026 · Claude Code, modèle Opus 5.5, prix public · 295 conversations courtes, 10 chaînes de 8 tâches.
-Version anglaise : [REPORT.md](REPORT.md).
-Projet anciennement nommé econome.
-
-## Résumé
+Novembre 2026 · Claude Code, modèle Opus 5.5, prix public · 295 conversations courtes, 10 chaînes de 8 tâches ·
+[English version](REPORT.md) · PDF : [français](REPORT.fr.pdf), [English](REPORT.pdf)
 
 Seshat est un ensemble de règles de travail pour Claude, livré sous forme de plugin Claude Code et de skills
-claude.ai. Claude répond dans la langue de l'utilisateur. Les chiffres ci-dessous ont été mesurés avec les versions
-françaises (plugin 0.3.0, skills v3) ; les versions anglaises (plugin 0.4.0, skills v4) portent les mêmes règles et
-restent à mesurer. Ce rapport compare toutes ses versions à Claude sans règles, sur les mêmes tâches et le même jour.
+claude.ai ; Claude répond dans la langue de l'utilisateur. Chaque chiffre ci-dessous compare Seshat à Claude sans
+règles, sur les mêmes tâches et le même jour. Le rapport commence par les résultats principaux et devient plus
+détaillé en descendant.
 
-Trois résultats principaux :
+## 1. Ce que Seshat apporte
 
-1. **Les règles sont suivies systématiquement.** Avec les versions actuelles, les notes du projet sont à jour après
-   14 tâches sur 14, contre 4 sur 14 sans règles ; commit et push sont faits 14 fois sur 14, contre 12. Aucune tâche
-   n'échoue, dans aucune version.
-2. **Le surcoût sur une tâche courte est passé de 32 % à 8 % pour le plugin** (0.3.0) et à 20 % pour les skills
-   (v3). Le plugin coûte moins car il charge les règles sans étape de lecture en plus.
-3. **Le surcoût n'est remboursé que lorsque la conversation devient longue.** Les règles (vérifications, notes,
-   commits) coûtent un peu à chaque tâche ; la passation ne fait économiser que lorsque l'historique a grossi.
-   Simulation calée sur les mesures (skills v3 / plugin 0.3.0, contre une seule conversation sans règles) :
+### Un travail mieux fait, à chaque tâche
 
-   | Journée | Résultat |
-   |---|---|
-   | 8 petites tâches | à peu près pareil : +1 % / -4 % ; aucune passation proposée, à raison |
-   | 30 petites tâches | -14 % / -17 % |
-   | 30 tâches réalistes (contexte +15 000 tokens chacune) | -44 % / -46 % |
-   | idem, avec 2 pauses de plus d'une heure | -58 % / -60 % |
-   | 60 tâches, 3 pauses | -74 % / -75 % |
+| Contrôle (série finale, 2 essais par tâche) | Sans règles | Skills v3 | Plugin 0.3.0 |
+|---|---|---|---|
+| Notes du projet à jour après la tâche | 4/14 | 14/14 | 14/14 |
+| Commit et push faits | 12/14 | 14/14 | 14/14 |
+| Passation en deux tâches réussie | 0/2 | 2/2 | 2/2 |
+| Gros fichier lu en entier sans nécessité (moins = mieux) | 3/20 | 1/20 | 0/20 |
+| Tâches réussies (tests cachés) | 12/12 | 12/12 | 12/12 |
 
-## Lire les chiffres
+Des notes à jour permettent à la conversation suivante de reprendre le projet sans tout relire.
 
-Deux sortes de chiffres apparaissent dans ce rapport ; elles répondent à des questions différentes.
+### Un coût plus bas sur une journée de travail
 
-| Chiffre | Ce qu'il mesure | Quand il s'applique |
+Le coût d'une conversation grandit avec son historique, relu à chaque étape. Seshat propose une **passation** au bon
+moment : le travail est clos proprement (tests, notes, commit, push) et continue dans une conversation neuve et
+légère. Simulation calée sur les mesures, comparée à une seule conversation sans règles :
+
+| Journée de travail | Sans règles, une conversation | Skills v3 | Plugin 0.3.0 |
+|---|---|---|---|
+| 30 tâches, clé API (cache de 5 min) | 40,03 $ | 8,45 $ (-79 %) | 8,11 $ (-80 %) |
+| 60 tâches, 3 pauses | 35,03 $ | 9,07 $ (-74 %) | 8,76 $ (-75 %) |
+| 30 tâches, 2 pauses de plus d'une heure | 10,99 $ | 4,56 $ (-58 %) | 4,42 $ (-60 %) |
+| 30 tâches réalistes (contexte +15 000 tokens chacune) | 7,30 $ | 4,08 $ (-44 %) | 3,93 $ (-46 %) |
+| 30 petites tâches | 3,85 $ | 3,31 $ (-14 %) | 3,18 $ (-17 %) |
+| 8 petites tâches | 0,86 $ | 0,86 $ (+1 %) | 0,82 $ (-4 %) |
+
+Plus la journée est longue et compte de pauses, plus l'économie est grande.
+
+## 2. Ce que ça coûte
+
+- **Chaque tâche coûte un peu plus** : +8 % avec le plugin, +20 % avec les skills. Claude vérifie et prend des notes,
+  ce qui ajoute quelques étapes. Le plugin coûte moins car il charge les règles sans étape de lecture en plus.
+- **Une journée courte coûte à peu près pareil** (dernière ligne ci-dessus). La conversation reste petite et peu chère
+  à relire : une passation ne serait pas rentable, et Seshat n'en propose pas. Ce qu'on gagne sur une journée courte,
+  c'est le travail mieux fait décrit plus haut.
+- **Une simple question** coûte 0,097 $ avec le plugin et 0,086 $ avec les skills, contre 0,082 $ sans règles.
+
+| Chiffre | Ce qu'il compare | Quand il s'applique |
 |---|---|---|
-| **Surcoût** (+8 % plugin, +20 % skills) | une tâche, avec Seshat contre sans règles, même jour | à chaque tâche : vérifications, notes et commits ajoutent quelques étapes |
-| **Économie sur une journée** (à peu près pareil à -75 %) | une journée simulée entière : Seshat avec passations contre une seule conversation sans règles | seulement quand la conversation a grossi : l'économie vient de la passation |
+| **Surcoût par tâche** (+8 %, +20 %) | une tâche, avec Seshat contre sans règles | à chaque tâche |
+| **Coût par journée** (à peu près pareil à -80 %) | une journée entière : Seshat avec passations contre une conversation sans règles | grandit avec la longueur de la journée |
 
-En bref : sur une session courte, Seshat coûte à peu près pareil ou un peu plus, pour un travail mieux fait (notes,
-commits, tests). Sur une session longue, il coûte moins. Seshat ne propose la passation que lorsque la conversation est
-grosse : il ne la propose donc pas quand elle ne serait pas rentable.
+## 3. État de la version anglaise
 
-## Objet
+Ces chiffres ont été mesurés avec le plugin 0.3.0 et les skills v3, dont les règles étaient écrites en français. Le
+plugin 0.4.0 et les skills v4 portent les mêmes règles en anglais, avec des réponses dans la langue de l'utilisateur.
+Une série de vérification est prévue ; ses résultats seront ajoutés à ce rapport, favorables ou non.
+
+La suite du rapport donne le détail : objet, méthode, toutes les versions mesurées, puis les hypothèses et limites.
+
+## 4. Objet
 
 Seshat demande à Claude de communiquer simplement, de limiter les lectures inutiles, de vérifier avant d'annoncer
 qu'une tâche est finie, de livrer proprement (notes, commit, push) et de proposer une **passation** : clore la
@@ -56,7 +74,7 @@ conversation et en ouvrir une neuve quand l'historique devient coûteux.
 | Surcoût sur une tâche courte | +8 % | +20 % |
 | Origine de l'écart | aucune étape de lecture | l'ouverture ajoute une étape, qui relit toute la conversation |
 
-## Méthode
+## 5. Méthode
 
 - **Conversations réelles.** `bench/run.py` lance des conversations Claude Code neuves, chacune dans une copie
   neuve du projet, sans connecteur externe.
@@ -69,7 +87,7 @@ conversation et en ouvrir une neuve quand l'historique devient coûteux.
 - **Coût** calculé sur les tokens au prix public d'Opus 5.5 : lecture du cache 0,20 $, écriture 8 $, réponse 20 $
   par million de tokens.
 
-## Résultats
+## 6. Résultats détaillés
 
 ### Coût et conformité, toutes versions
 
@@ -145,20 +163,13 @@ Les skills claude.ai sont synchronisés dans Claude Code. Avec le plugin, le ski
 description indique de ne pas l'ouvrir lorsque les règles du plugin sont présentes. Sur 8 conversations avec le
 plugin, il n'a jamais été ouvert ; sur 5 sans le plugin, il l'a toujours été. Toutes les tâches ont réussi.
 
-## Rentabilité sur une journée
+## 7. Rentabilité sur une journée : hypothèses
 
 `bench/simulation.py` prolonge les mesures à des journées complètes. Le modèle reproduit les chaînes réelles à 2 % près.
 Il intègre la compression automatique de Claude Code (vers 967 000 tokens) et l'expiration du cache pendant les
 pauses (une heure avec un abonnement, cinq minutes avec une clé API).
 
-| Journée | Sans règles, une conversation | Skills v3 | Écart | Plugin 0.3.0 | Écart |
-|---|---|---|---|---|---|
-| 8 petites tâches | 0,86 $ | 0,86 $ | +1 % | 0,82 $ | -4 % |
-| 30 petites tâches | 3,85 $ | 3,31 $ | -14 % | 3,18 $ | -17 % |
-| 30 tâches, +15 000 tokens chacune | 7,30 $ | 4,08 $ | -44 % | 3,93 $ | -46 % |
-| idem, 2 pauses de plus d'une heure | 10,99 $ | 4,56 $ | -58 % | 4,42 $ | -60 % |
-| 60 tâches, 3 pauses | 35,03 $ | 9,07 $ | -74 % | 8,76 $ | -75 % |
-| 30 tâches, clé API (cache de 5 min) | 40,03 $ | 8,45 $ | -79 % | 8,11 $ | -80 % |
+Résultats : tableau de la partie 1.
 
 La compression automatique intervient trop tard pour limiter le coût : entre 100 000 et 967 000 tokens, chaque étape
 relit l'historique complet. La passation est le levier principal.
@@ -166,7 +177,7 @@ relit l'historique complet. La passation est le levier principal.
 Deux hypothèses portent ces chiffres : la croissance du contexte à chaque tâche (3 600 tokens dans le banc, plutôt
 15 000 en usage réel) et un choix juste du moment de la passation, que Claude fait sans voir le compteur de tokens.
 
-## Historique des versions
+## 8. Historique des versions
 
 | Version | Changements | Effet |
 |---|---|---|
@@ -184,7 +195,7 @@ reprendre sans relire le projet.
 Une case à cocher pour accepter la passation a été écartée : un clic coûte autant qu'un message et une fenêtre
 répétée devient intrusive. Une ligne de proposition et un « ok » suffisent.
 
-## Limites
+## 9. Limites
 
 - **Échantillon réduit** : deux essais par tâche pour les versions actuelles, trois pour les anciennes, un par cas
   pour les chaînes longues. Un écart de deux ou trois points n'est pas significatif.
@@ -193,7 +204,7 @@ répétée devient intrusive. Une ligne de proposition et un « ok » suffisent.
 - **Séries de dates différentes** pour une partie des comparaisons (indiqué à chaque fois).
 - **Windows non testé** : le plugin lit ses règles avec `cat`, disponible via Git Bash.
 
-## Reproduire
+## 10. Reproduire
 
 ```
 python3 bench/run.py --variants sans,v4,plugB --rep 2 --name ma-serie
