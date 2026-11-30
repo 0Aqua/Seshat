@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 29.6,
+ "session": "6c0b1364-f5d9-484c-a1a5-811231b47e0b",
+ "final": "Les murs sont en place et toucher un mur fait perdre. C'est commité et poussé sur `main`.\n\n- **`jeu/logique.js`** :\n  - `etat.murs` est une liste vide au départ.\n  - `ajouterMur(etat, x, y)` est exportée.\n  - J'ai aussi exporté une petite fonction `surUnMur(etat, p)`, qui dit si une case est un mur.\n- **Choix que j'ai faits moi-même** :\n  - `recommencer` enlève les murs, puisqu'il remet le jeu comme au départ.\n  - Une nouvelle pomme n'apparaît jamais sur un mur.\n- **Tests** : j'ai ajouté 6 cas (aucun mur au départ, ajout d'un mur, perte sur un mur, mur ailleurs sans effet, `recommencer`, pomme hors des murs). `node tests/run.js` affiche OK.\n- **Navigateur** : pas d'erreur, et un mur posé devant le serpent le fait bien perdre.\n\nLes murs ne sont pas encore dessinés à l'écran, et aucun mur n'est posé dans le jeu pour l'instant. Si vous les voulez visibles, je peux ajouter un dessin à côté des décors dans `jeu/dessin.js`, sans toucher à `DECORS`.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

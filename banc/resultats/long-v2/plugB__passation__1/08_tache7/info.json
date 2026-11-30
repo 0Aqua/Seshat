@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 29.4,
+ "session": "6c0b1364-f5d9-484c-a1a5-811231b47e0b",
+ "final": "L'option bords ouverts marche : avec `etat.bordsOuverts` vrai, le serpent qui sort d'un côté revient de l'autre. C'est commité et poussé sur `main`.\n\n- **`jeu/logique.js`** : `etat.bordsOuverts` vaut `false` au départ. J'ai ajouté `basculerBords(etat)`, exportée, sur le modèle de `basculerPause`.\n- **`jeu/main.js`** : la touche B (minuscule ou majuscule) active ou désactive l'option.\n- **Choix que j'ai faits moi-même** :\n  - `recommencer` garde l'option, comme il garde le meilleur score, parce que c'est un réglage du joueur.\n  - Un mur de l'autre côté du bord fait quand même perdre.\n- **Tests** : j'ai ajouté des cas pour la sortie par chacun des 4 côtés, le mur de l'autre côté, `recommencer` et le retour à bords fermés. `node tests/run.js` affiche OK.\n- **Navigateur** : pas d'erreur. Après B, le serpent sorti à droite est bien revenu à gauche sans perdre ; un second B referme les bords.\n\nRien n'indique à l'écran si l'option est active ; je peux l'afficher à côté du score si vous voulez.",
+ "prompt": "Ajoute une option bords ouverts : si etat.bordsOuverts est vrai, sortir d'un côté fait revenir de l'autre côté au lieu de perdre. La touche B l'active ou la désactive."
+}

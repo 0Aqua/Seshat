@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 13.6,
+ "session": "c5c72045-1c6a-4a10-9431-53c337252ee4",
+ "final": "C'est corrigé, enregistré (commit) et envoyé (push) sur `main`.\n\n**Cause :** c'était le bug signalé tout à l'heure. Dans `mangePomme` (`jeu/logique.js`), le code comparait la ligne de la tête (`tete.y`) à la colonne de la pomme (`etat.pomme.x`). Le jeu ne voyait donc presque jamais le serpent toucher la pomme : pas de point, et le serpent ne grandissait pas. Il compare maintenant `tete.y` à `etat.pomme.y`.\n\n**Vérifié :** j'ai ajouté un test où le serpent avance jusqu'à la pomme. Il doit gagner 1 point et passer à 4 cases. Sans la correction, ce test échoue ; avec elle, `node tests/run.js` affiche OK. Je n'ai pas joué dans le navigateur.\n\nJ'ai aussi ajouté une ligne sur ce piège dans `NOTES_PROJET.md`.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

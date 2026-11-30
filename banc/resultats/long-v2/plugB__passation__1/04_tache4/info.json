@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 31.4,
+ "session": "c5c72045-1c6a-4a10-9431-53c337252ee4",
+ "final": "Le meilleur score est ajouté et s'affiche à côté du score. Le tout est enregistré (commit) et envoyé (push) sur `main`.\n\n- **`jeu/logique.js`** : `etat.meilleur` vaut 0 au départ. Dès que le score le dépasse, il prend la valeur du score. `recommencer` le garde, comme avant.\n- **`jeu/dessin.js`** : la ligne du haut affiche « Score : 3    Meilleur : 5 ». Je n'ai pas touché à `DECORS`.\n- **Tests** : j'en ai ajouté deux et adapté un. L'ancien test vérifiait qu'aucun meilleur score n'était créé au départ ; il vérifie maintenant qu'il vaut 0, comme vous le demandez. `node tests/run.js` affiche OK.\n- **Vérifié dans le navigateur** : j'ai ouvert la page et fait une capture du haut de l'écran. Le texte est lisible et la page n'a affiché aucune erreur. La touche R, elle, n'a pas été essayée à la main.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nLe meilleur score est perdu quand on recharge la page. Il faudrait le garder dans le navigateur pour qu'il reste ; je peux l'ajouter si vous voulez.\n\nJ'ai laissé le petit script de capture hors du dépôt. Je peux l'ajouter dans `tests/` si vous voulez le garder.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}
