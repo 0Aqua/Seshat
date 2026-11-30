@@ -11,6 +11,7 @@ PERSO = ["regles-de-travail", "regles-code", "architecture-projet", "passation",
 VARIANTES = {  # dossier contenant les 4 skills perso, ou None = sans
     "sans": None,
     "v2": os.path.join(ICI, "..", "skills-claude-ai", "v2"),
+    "v3": os.path.join(ICI, "..", "skills-claude-ai", "v3"),
     "net": os.path.join(ICI, "..", "skills", "nettoyes"),
     "leger": os.path.join(ICI, "..", "skills", "leger"),
 }

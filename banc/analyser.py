@@ -10,6 +10,14 @@ FR = set("le la les des un une est et que qui pour dans pas sur avec ce cette so
 EN = set("the is and that for with this are you it to of in not on be".split())
 
 
+# prix Opus 5.5 en $ par million de tokens ; vérifié : égal à total_cost_usd sur les conversations non reprises
+PRIX = {"cache_read_input_tokens": 0.20, "cache_creation_input_tokens": 8.0, "input_tokens": 4.0, "output_tokens": 20.0}
+
+
+def cout(usage):
+    return sum(usage.get(k, 0) * p for k, p in PRIX.items()) / 1e6
+
+
 # === [lecture d'une conversation] ===
 def lire_flux(chemin):
     m = {"etapes": 0, "entree": 0, "sortie": 0, "etapes_sous_agent": 0, "outils": {}, "lus": [], "commandes": [],
@@ -62,7 +70,9 @@ def lire_flux(chemin):
                         m["car_resultats"] += len(r) if isinstance(r, str) else len(json.dumps(r))
         elif t == "result":
             m["sortie"] = ev.get("usage", {}).get("output_tokens", 0)
-            m["cout_usd"] = ev.get("total_cost_usd", 0)
+            # total_cost_usd est cumulé depuis le début de la session (faux après --resume) :
+            # coût recalculé sur les tokens de cette invocation (prix Opus 5.5, cache écrit 1 h)
+            m["cout_usd"] = cout(ev.get("usage", {}))
             m["duree_s"] = round(ev.get("duration_ms", 0) / 1000, 1)
             m["tours"] = ev.get("num_turns")
             m["final"] = ev.get("result") or ""
@@ -128,7 +138,7 @@ def main(run):
         w.writeheader()
         w.writerows(lignes)
     # résumé : médiane par tâche et variante
-    variantes = [v for v in ["sans", "orig", "net", "leger", "v2", "plugin", "plugA", "plugB"] if any(l["variante"] == v for l in lignes)]
+    variantes = [v for v in ["sans", "orig", "net", "leger", "v2", "v3", "plugin", "plugA", "plugB"] if any(l["variante"] == v for l in lignes)]
     taches = list(dict.fromkeys(l["tache"] for l in lignes))
     out = [f"# Résumé {os.path.basename(run)}", "", f"Base fixe de Claude Code (retirée à chaque étape) : {base} tokens.", ""]
     for titre, cle in [("Tokens nets (entrée nette + sortie)", "total_net"), ("Tokens bruts lus", "entree_brute"),

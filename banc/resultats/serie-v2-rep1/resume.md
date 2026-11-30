@@ -67,7 +67,7 @@ Base fixe de Claude Code (retirée à chaque étape) : 37709 tokens.
 | t2_bug | 0.1539 | 0.206 | 0.191 |
 | t3_csv | 0.1652 | 0.2195 | 0.1973 |
 | t4_question | 0.0879 | 0.087 | 0.0979 |
-| t5a_passation | 0.2776 | 0.3711 | 0.4169 |
+| t5a_passation | 0.0401 | 0.0741 | 0.1107 |
 | t5b_reprise | 0.1896 | 0.2426 | 0.2619 |
 | t6_muet | 0.1655 | 0.2079 | 0.1737 |
 | t7_niveau | 0.2124 | 0.2525 | 0.2159 |

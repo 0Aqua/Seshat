@@ -44,14 +44,14 @@ skills et hook vérifiés dans flux.jsonl) et `banc/resultats/long-v2/` (8 tâch
 
 | moyenne par conversation | sans | v2 | plugin |
 |---|---|---|---|
-| coût | 0,177 $ | 0,216 $ (+21,5 %) | 0,216 $ (+21,5 %) |
+| coût | 0,150 $ | 0,182 $ (+21 %) | 0,181 $ (+21 %) |
 | étapes | 3,3 | 4,8 | 4,6 |
 | ouvertures de skill | 0 | 0,9 | 0,2 |
 | notes tenues à jour (tâches de code) | 5/18 | 14/18 | 15/18 |
 
 Les 4 changements de la v2 ont marché :
 
-- surcoût ramené de +30 % (skills d'origine) à +21,5 % ;
+- surcoût ramené de +29 % (skills d'origine) à +21 % ;
 - simple question : le skill n'est plus ouvert (0,087 $ contre 0,083 $ sans règles ; avant : 0,12 $) ;
 - notes à jour aussi souvent qu'avant (14 à 15 sur 18), tests, commit et push toujours faits.
 
@@ -67,13 +67,57 @@ Ce qui coûte encore :
 4. **v2 : le skill de règles est rouvert dans chaque conversation neuve** (dont celle qui suit une passation) :
    c'est voulu, 1 étape par conversation de code.
 
-Conversations longues (coût total des 8 tâches) :
+Conversations longues (coût total des 8 tâches, corrigé) :
 
 | | sans | v2 | plugin |
 |---|---|---|---|
-| une seule conversation | 3,99 $ | 4,93 $ | 4,45 $ |
-| passation après la tâche 4 | 3,10 $ | 3,80 $ | 3,64 $ |
+| une seule conversation | 0,88 $ | 1,04 $ | 0,94 $ |
+| passation après la tâche 4 | 1,01 $ | 1,26 $ | 1,20 $ |
 
-La passation fait gagner 18 à 23 % dans tous les cas, et les règles la font conseiller par Claude (au bout de 4 à
-6 tâches ; jamais sans règles). Avec la passation conseillée et suivie, v2 (3,80 $) et plugin (3,64 $) coûtent moins
-qu'une conversation continue sans règles (3,99 $). Limite : 1 seul essai par cas, à confirmer.
+Erreur corrigée (30 nov. 2026) : `total_cost_usd` de Claude Code est cumulé depuis le début de la session ; après
+`--resume`, il compte aussi les tâches d'avant. `analyser.py` et `analyser_long.py` recalculent maintenant le coût sur
+les tokens de chaque invocation (formule vérifiée égale à `total_cost_usd` sur les conversations non reprises). Effet :
+t5a_passation était compté avec t1 dans toutes les séries (les surcoûts en % bougent de moins d'1 point) ; le test
+long était faux (3,99 $ annoncé au lieu de 0,88 $), et sa conclusion s'inverse : sur 8 petites tâches, la passation
+coûte 14 à 29 % de plus.
+
+Claude conseille la passation au bout de 4 à 6 tâches (v2 et plugin ; jamais sans règles), même quand la conversation
+ne fait que 55 000 tokens : trop tôt pour des tâches aussi petites.
+
+## Simulation d'une journée (banc/simulation.py)
+
+Modèle calé sur le test long (écart de 7 % au plus sur les 4 cas mesurés). Prix Opus 5.5 : cache lu 0,20 $/M, cache
+écrit 8 $/M (cache 1 h des abonnements ; 5 $/M avec le cache 5 min des clés API), sortie 20 $/M. Compression
+automatique vers 967 000 tokens (doc Claude Code, modèles 1M). Hypothèses : taille du résumé de compression 8 000
+tokens ; croissance par tâche 3 600 (banc) à 40 000 tokens.
+
+| journée | A : même conversation | B : passation seule | gain brut | C : econome | gain net |
+|---|---|---|---|---|---|
+| 8 tâches, +3 600 | 0,86 $ | 0,86 $ | 0 % | 1,18 $ | -38 % |
+| 30 tâches, +3 600 | 3,85 $ | 3,37 $ | 13 % | 4,37 $ | -13 % |
+| 30 tâches, +15 000 | 7,30 $ | 4,04 $ | 45 % | 4,88 $ | 33 % |
+| 30 tâches, +15 000, 2 pauses > 1 h | 10,99 $ | 4,61 $ | 58 % | 6,28 $ | 43 % |
+| 60 tâches, +15 000, 3 pauses | 35,03 $ | 9,02 $ | 74 % | 11,94 $ | 66 % |
+| 30 tâches, +40 000, 2 pauses (1 compression) | 20,73 $ | 5,06 $ | 76 % | 8,58 $ | 59 % |
+| 30 tâches, +15 000, clé API (cache 5 min) | 40,03 $ | 7,60 $ | 81 % | 12,18 $ | 70 % |
+
+Gain brut = passation au meilleur moment, sans règles. Gain net = règles econome + passation toutes les 5 tâches,
+comparé à quelqu'un qui garde toujours la même conversation jusqu'à la compression automatique.
+
+À retenir :
+- le coût d'une étape grandit avec la conversation ; la compression automatique arrive trop tard pour l'éviter ;
+- une pause plus longue que le cache fait réécrire toute la conversation (8 $/M) : c'est le pire moment pour continuer
+  une grosse conversation, et le meilleur pour faire une passation ;
+- meilleur moment de passation : environ toutes les 10 tâches si elles sont petites (+3 600), toutes les 4 à 5 si la
+  conversation grossit de 15 000 par tâche, toutes les 2 à 3 au-delà ou avec beaucoup de pauses.
+
+## Améliorations faites après ces mesures (v3 et plugin 0.2.0, non mesurées)
+
+1. `/npassation` fusionné dans le skill passation (claude.ai : `skills-claude-ai/v3/`, plus de skill npassation ;
+   plugin : commandes marquées `disable-model-invocation`, Claude ne les ouvre plus comme skill).
+2. Captures réservées aux changements visuels importants (nouvel écran, mise en page, dessin, référence) ; pas pour un
+   petit ajout comme un texte ou une couleur.
+3. Règles du plugin raccourcies (3 515 -> 3 149 caractères), toutes gardées.
+
+À vérifier : `python3 lancer.py --variantes v3,plugB --rep 2 --nom serie-v3`. Piste suivante (pas faite) : conseiller
+la passation selon la taille de la conversation et les pauses, pas après quelques petites tâches.
