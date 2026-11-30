@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 21.8,
+ "session": "e2e28f11-b35a-4ddb-bf96-fa96d090aff2",
+ "final": "Le meilleur score est en place, et c'est commité et poussé sur `main`.\n\n- **`jeu/logique.js`** : `etat.meilleur` vaut 0 au départ. Dans `avancer`, il prend la valeur du score dès que le score le dépasse. Avec R, il est gardé.\n- **Affichage** : en haut à gauche, on voit maintenant « Score : 3    Meilleur : 5 ». La ligne tient dans le plateau, qui fait 480 pixels de large. Je n'ai pas touché aux décors.\n- **Tests** : `node tests/run.js` affiche OK. Deux tests sont ajoutés : le meilleur score suit le score, et il ne baisse pas.\n- J'ai changé un ancien test, qui vérifiait qu'aucun meilleur score n'existait au départ. Il vérifie maintenant qu'il vaut 0.\n- Je n'ai pas ouvert le jeu dans le navigateur pour voir l'affichage.\n- J'ai mis à jour `NOTES_PROJET.md`.\n\nLe meilleur score repart à 0 si on recharge la page. Je peux le garder dans le navigateur (`localStorage`) si tu veux.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}

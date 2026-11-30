@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 14.8,
+ "session": "c2d539dd-f1ec-46e7-b6f8-cac472c231e3",
+ "final": "Les deux fonctions sont dans `jeu/logique.js`, exportées, et c'est poussé sur `main`.\n\n- **`exporterMeilleur(etat)`** renvoie un texte comme `{\"meilleur\":12}`.\n- **`importerMeilleur(etat, texte)`** remet ce meilleur score dans l'état et renvoie vrai.\n- **Si le texte est mauvais** (pas du JSON, `null`, un score qui n'est pas un entier positif), la fonction ne change rien, ne plante pas, et renvoie faux.\n\nJ'ai ajouté 5 tests, et `node tests/run.js` affiche OK. Les notes du projet sont à jour.\n\nRien ne les appelle encore. Pour garder le meilleur score après un rechargement de la page, il faudrait les brancher dans `jeu/main.js`, ce qui n'était pas encore décidé. Je peux le faire si vous voulez.",
+ "prompt": "Ajoute exporterMeilleur(etat) qui renvoie un texte JSON contenant le meilleur score, et importerMeilleur(etat, texte) qui le remet. Les deux exportées depuis jeu/logique.js."
+}

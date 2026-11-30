@@ -68,8 +68,8 @@ def style(ax, titre, unite):
 def legende(ax, familles):
     noms = {"sans": "Sans règles", "skills": "Skills claude.ai", "plugin": "Plugin Claude Code"}
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=COULEURS[f], label=noms[f]) for f in familles], frameon=False,
-              loc="lower right", labelcolor=ENCRE2)
+    ax.legend(handles=[Patch(color=COULEURS[f], label=noms[f]) for f in familles], frameon=False, ncol=len(familles),
+              loc="upper center", bbox_to_anchor=(0.5, -0.16), labelcolor=ENCRE2)
 
 
 def barres_h(res, cle, titre, unite, fichier, fmt, ref=None):
@@ -100,8 +100,8 @@ def long_test():
             lignes_l += [dict(l, serie=nom) for l in csv.DictReader(open(f))]
     if not lignes_l:
         return []
-    noms = {("long-v2", "sans"): "Sans règles", ("long-v2", "v2"): "Skills v2", ("long-v2", "plugB"): "Plugin 0.1",
-            ("long-finale", "v3"): "Skills v3", ("long-finale", "plugB"): "Plugin 0.3.0"}
+    noms = {("long-v2", "sans"): "Sans règles", ("long-v2", "v2"): "Skills v2", ("long-finale", "v3"): "Skills v3",
+            ("long-v2", "plugB"): "Plugin 0.1", ("long-finale", "plugB"): "Plugin 0.3.0"}
     fam = {"sans": "sans", "v2": "skills", "v3": "skills", "plugB": "plugin"}
     groupes = {}
     for l in lignes_l:
@@ -109,7 +109,7 @@ def long_test():
         if cle in noms:
             groupes.setdefault(cle, {}).setdefault(l["mode"], []).append(float(l["cout_usd"]))
     res = [(noms[c], fam[c[1]], statistics.median(m.get("continu", [0])), statistics.median(m.get("passation", [0])))
-           for c, m in groupes.items()]
+           for c, m in sorted(groupes.items(), key=lambda x: list(noms).index(x[0]))]
     fig, ax = plt.subplots(figsize=(8, 0.8 * len(res) + 1.4), dpi=150)
     for i, (nom, f, c, p) in enumerate(res[::-1]):
         ax.barh(i + 0.19, c, height=0.36, color=COULEURS[f], edgecolor="white", linewidth=2)

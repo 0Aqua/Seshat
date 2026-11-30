@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 26.3,
+ "session": "e2e28f11-b35a-4ddb-bf96-fa96d090aff2",
+ "final": "Les murs sont en place, et c'est commité et poussé sur `main`.\n\n- **`jeu/logique.js`** :\n  - `etat.murs` est une liste vide au départ, et R la vide aussi.\n  - `ajouterMur(etat, x, y)` est exportée et n'ajoute pas deux fois le même mur.\n  - Toucher un mur fait perdre, comme toucher un bord.\n  - J'ai aussi exporté `surUnMur(etat, p)`, qui dit si une case est un mur.\n  - Choix évident ajouté : une nouvelle pomme n'apparaît jamais sur un mur.\n- **Dessin** : sans dessin, les murs seraient invisibles, donc ils s'affichent en carrés gris sous la pomme et le serpent. Je n'ai pas touché aux décors. Je n'ai pas regardé le rendu dans le navigateur.\n- **Tests** : `node tests/run.js` affiche OK. Ils vérifient qu'il n'y a pas de mur au départ, que les doublons sont refusés, que toucher un mur fait perdre et que la pomme évite les murs. Le dernier test était faux au premier essai : il ne donnait pas assez de nombres au hasard. Je l'ai corrigé, et il passe.\n- J'ai mis à jour `NOTES_PROJET.md`.\n\nPour l'instant, aucun mur n'est ajouté pendant une partie : il faut appeler `ajouterMur` pour en voir. Je peux en placer au démarrage ou à chaque pomme mangée si tu veux.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

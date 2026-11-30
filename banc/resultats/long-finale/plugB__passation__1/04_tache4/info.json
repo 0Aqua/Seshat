@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 20.9,
+ "session": "7c8709db-b86a-4e91-b9e1-0c2056cbae91",
+ "final": "Le meilleur score est ajouté et le travail est envoyé sur `main`.\n\n- **Logique** (`jeu/logique.js`) : `etat.meilleur` vaut 0 au départ. Quand le serpent mange une pomme et que le score dépasse le meilleur, le meilleur prend la valeur du score. La touche R le garde.\n- **Affichage** (`jeu/dessin.js`, partie textes, pas les décors) : on lit maintenant « Score : 3   Meilleur : 5 » sur la même ligne, en haut à gauche.\n- **Tests :** le test de `recommencer` qui vérifiait qu'aucun meilleur score n'était créé ne tenait plus, puisque le meilleur existe maintenant toujours (0 au départ). Je l'ai remplacé par trois tests : le meilleur commence à 0, il suit le score quand celui-ci le dépasse, et un score plus petit ne le change pas. `node tests/run.js` affiche OK.\n- **Notes :** `NOTES_PROJET.md` est à jour ; il ne reste plus que l'écran de départ.\n\nJe n'ai pas regardé l'affichage dans le navigateur, puisque c'est juste du texte ajouté sur une ligne qui existe déjà. Le meilleur score est perdu quand on recharge la page. Si tu veux qu'il reste, je peux le sauvegarder dans le navigateur.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}

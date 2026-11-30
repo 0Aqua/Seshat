@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 14.6,
+ "session": "e2e28f11-b35a-4ddb-bf96-fa96d090aff2",
+ "final": "C'est corrigé, commité et poussé sur `main`.\n\n**Cause :** c'est le bug de `mangePomme` que j'avais signalé. Dans `jeu/logique.js`, la fonction comparait `tete.y` à `etat.pomme.x` au lieu de `etat.pomme.y`. Le serpent ne mangeait donc que les pommes placées sur la diagonale (même valeur pour x et y). Je l'ai vérifié avant de corriger : avec une pomme en (6,5), le score restait à 0 et le serpent à 3 cases.\n\n**Correction :** la comparaison utilise maintenant `etat.pomme.y`.\n\n**Tests :** `node tests/run.js` affiche OK. J'ai ajouté un test : une pomme hors de la diagonale fait passer le score à 1 et le serpent à 4 cases. Je n'ai pas joué une partie dans le navigateur.\n\nJ'ai aussi noté la cause du bug dans `NOTES_PROJET.md`.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

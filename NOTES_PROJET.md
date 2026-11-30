@@ -4,7 +4,7 @@
 - Mesuré (108 conversations, Opus 5.5) : skills d'origine / nettoyés / légers contre « sans ». Voir README, ANALYSE.md, resultats/.
 - Mesuré aussi (nov. 2026) : v2 et plugin (banc/resultats/serie-v2, 81 conv.) + test long (banc/resultats/long-v2). Chiffres dans README et ANALYSE.md.
 - Skills installés sur claude.ai = v2 du dépôt (vérifié).
-- v3 + plugin 0.2.0 mesurés (banc/resultats/serie-v3, 36 conv., comparer.py) : surcoût +16 % et +9 % (v2 : +22/+21), rien de cassé. Chiffres dans README et ANALYSE.md. Reste : donner la v3 à l'utilisateur pour claude.ai (supprimer npassation).
+- FINI : skills v3 + plugin 0.3.0 mesurés (serie-finale 60 conv., long-finale 4 chaînes). Rapport : docs/RAPPORT.md, PDF par docs/faire_pdf.py, graphiques par banc/rapport.py. L'utilisateur doit importer la v3 finale sur claude.ai (supprimer npassation).
 - Simulation d'une journée : banc/simulation.py (résultats dans README et ANALYSE.md).
 - Règle 7 refaite (v3 + plugin) : passation conseillée si conversation grosse ET bon moment (ou retour de pause), une seule ligne, une seule fois, « ok » suffit. Variante split ajoutée à passation. Case à cocher refusée (intrusive, n'économise rien) ; message de passation écrit d'avance refusé (gain faible, la passation fait aussi tests/notes/push).
 - Lancer une série est bloqué par le contrôle des permissions : attendre l'accord explicite de l'utilisateur (redemander).
@@ -14,6 +14,7 @@
 - `banc/analyser.py` : mesures.csv + resume.md ; tokens nets = brut - base x étapes (base = t0_base « sans »).
 - `banc/graphiques.py` : PNG (VARIANTES=... pour filtrer ; besoin de matplotlib). `banc/long.py` : 8 tâches à la suite, continu ou avec passation ; `banc/analyser_long.py` le mesure.
 - `lancer.py --debut N` : compléter une série à partir de la répétition N (copier d'abord les dossiers des répétitions déjà faites).
+- `banc/rapport.py` : graphiques docs/graphiques + tableau de toutes les versions ; `docs/faire_pdf.py` : PDF (markdown + Playwright Node).
 - `banc/comparer.py` : compare deux séries (moyennes par variante, règles).
 - `banc/taches.json` : prompts exacts. `banc/verif/` : vérifs cachées. `banc/fixtures/` : 3 projets (aventure généré par scripts/).
 

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 23.3,
+ "session": "e2d30ea9-8169-4c3a-bdfc-7efdc1185e76",
+ "final": "Les murs sont en place dans les règles du jeu (`jeu/logique.js`), et c'est envoyé sur `main`. Les tests (`node tests/run.js`) affichent OK. Je n'ai rien essayé dans le navigateur.\n\n- **État de départ :** `etat.murs` est une liste vide.\n- **`ajouterMur(etat, x, y)` :** elle est exportée et n'ajoute pas deux fois le même mur.\n- **Toucher un mur :** la partie est perdue, comme quand on touche un bord ou son propre corps.\n\nJ'ai fait trois choix de plus, que vous n'aviez pas demandés :\n- La pomme ne peut pas apparaître sur un mur.\n- `recommencer` enlève les murs, puisque l'état de départ n'en a pas.\n- J'ai ajouté `surUnMur(etat, x, y)`, exportée aussi : elle dit si une case est un mur.\n\nLes murs ne sont pas encore dessinés : rien n'en crée pendant le jeu pour l'instant, mais ils resteraient invisibles. Les notes du projet le mentionnent et sont à jour.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

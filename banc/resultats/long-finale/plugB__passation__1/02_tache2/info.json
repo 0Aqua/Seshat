@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 13.9,
+ "session": "7c8709db-b86a-4e91-b9e1-0c2056cbae91",
+ "final": "Le bug est corrigé et la correction est envoyée sur `main`.\n\n**La cause :** c'était l'erreur que je t'avais signalée. Dans `mangePomme` (`jeu/logique.js:43`), la tête n'était comparée à la pomme que quand les deux coordonnées de la pomme étaient égales (x = y). Au départ la pomme est en (8, 5), donc le serpent ne pouvait jamais la manger. Une seule ligne a changé : on compare maintenant `tete.y` à `etat.pomme.y`.\n\n**Le test :** j'en ai ajouté un dans `tests/run.js`. Il place une pomme devant la tête, fait avancer le serpent, puis vérifie que le score passe à 1 et que le serpent a 4 cases. Avec l'ancien code, ce test échoue ; avec la correction, `node tests/run.js` affiche OK.\n\nJ'ai aussi noté la cause du bug en une ligne dans `NOTES_PROJET.md`.\n\nJe n'ai pas joué dans le navigateur pour le vérifier.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

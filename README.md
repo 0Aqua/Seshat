@@ -17,6 +17,7 @@ Et en plus :
 
 - `/passation` : finit proprement (tests, notes, commit) et prépare la conversation suivante.
 - `/npassation` : pareil, mais donne un prompt à coller dans une conversation toute neuve.
+- « passation en 2 » : une seule fin propre, puis un message par tâche pour séparer deux travaux.
 - skill `architecture-projet` : comment ranger un projet pour qu'une nouvelle conversation s'y retrouve en lisant peu.
 
 ## Installer
@@ -39,7 +40,7 @@ Banc de test dans `banc/` : conversations neuves de Claude Code (modèle Opus 5.
 (un petit jeu, un outil Python, un gros jeu de 5 600 lignes), 3 essais par tâche. Chaque résultat est vérifié par des
 tests cachés et des scripts. Aucun connecteur (Context7, Gmail...) dans les tests.
 
-### Versions finales (81 conversations)
+### Versions v2 et plugin 0.1 (81 conversations)
 
 Tableau complet : `banc/resultats/serie-v2/resume.md` et `mesures.csv`.
 
@@ -55,22 +56,22 @@ Tableau complet : `banc/resultats/serie-v2/resume.md` et `mesures.csv`.
 
 ![Coût par conversation](banc/resultats/serie-v2/graphiques/cout.png)
 
-### Versions actuelles : skills v3 et plugin 0.2.0 (36 conversations, 2 essais par tâche)
+### Versions actuelles : skills v3 et plugin 0.3.0
 
-Comparaison : `banc/resultats/serie-v3/comparaison-v2.md` (fait avec `banc/comparer.py`). Moyenne par conversation,
-hors démarrage à vide. « Sans règles » vient de la série v2 (même banc, même modèle).
+**Rapport complet avec graphiques : [docs/RAPPORT.md](docs/RAPPORT.md) (aussi en [PDF](docs/RAPPORT.pdf)).**
+Série finale : `banc/resultats/serie-finale` (60 conversations, même jour que leur « sans règles ») et
+`banc/resultats/long-finale`.
 
-| | Sans règles | Skills v2 | Skills v3 | Plugin 0.1 | Plugin 0.2.0 |
-|---|---|---|---|---|---|
-| Tâches réussies | 18/18 | 18/18 | 12/12 | 18/18 | 12/12 |
-| Notes tenues à jour | 5/18 | 14/18 | 8/12 | 15/18 | 10/12 |
-| Coût moyen par conversation | 0,159 $ | 0,194 $ | 0,184 $ | 0,192 $ | 0,174 $ |
-| Surcoût contre « sans » | - | +22 % | +16 % | +21 % | +9 % |
-| Étapes par conversation | 3,6 | 5,3 | 4,7 | 5,0 | 4,2 |
-| Simple question | 0,085 $ | 0,087 $ | 0,085 $ | 0,098 $ | 0,101 $ |
+| | Sans règles | Skills v3 | Plugin 0.3.0 |
+|---|---|---|---|
+| Tâches réussies | 12/12 | 12/12 | 12/12 |
+| Notes du projet tenues à jour | 4/14 | 14/14 | 14/14 |
+| Commit + push | 12/14 | 14/14 | 14/14 |
+| Passation en 2 (split) réussie | - | 2/2 | 2/2 |
+| Surcoût par conversation | - | +20 % | +8 % |
+| 8 tâches à la suite, une conversation | 0,88 $ (nov.) | 0,85 $ | 0,81 $ |
 
-Le surcoût baisse nettement (plugin : de +21 % à +9 %), sans rien casser. Notes un peu moins souvent à jour avec la v3
-(8/12 contre 14/18) : sur 12 cas, l'écart peut être dû au hasard.
+![Surcoût de toutes les versions](docs/graphiques/surcout.png)
 
 ### Conversations longues (8 tâches à la suite, 1 essai par cas)
 
@@ -83,8 +84,8 @@ Tableau : `banc/resultats/long-v2/resume_long.md`. Les 6 cas finissent avec 8 fo
 
 Sur 8 petites tâches, **la passation coûte plus cher** (+14 à +29 %) : la conversation reste petite (60 000 tokens) et
 relire depuis le cache coûte très peu (0,20 $ par million de tokens), alors qu'une conversation neuve doit tout
-redécouvrir. Avec les règles, Claude conseille la passation au bout de 4 à 6 tâches ; sur des tâches aussi petites,
-c'est trop tôt.
+redécouvrir. Depuis la v3, Claude ne conseille la passation que si la conversation est grosse : aucun conseil sur ces
+8 petites tâches (vérifié).
 
 ### Simulation : une vraie journée de travail
 
@@ -111,8 +112,8 @@ banc ; plutôt 15 000 avec des fichiers et des sorties de commandes plus gros).
 
 ### Ce qu'on a appris, honnêtement
 
-- **Des règles ne rendent pas Claude moins cher sur des tâches courtes et bien expliquées.** Elles coûtent environ 21 %
-  de plus (29 % pour les premières versions), parce qu'elles font faire plus de vérifications (notes, captures, tests).
+- **Des règles ne rendent pas Claude moins cher sur des tâches courtes et bien expliquées.** Elles coûtent 8 % (plugin 0.3.0) à 20 %
+  (skills v3) de plus, contre 32 % pour les premières versions, parce qu'elles font faire plus de vérifications (notes, captures, tests).
 - **Elles rendent le travail plus suivi** : les notes du projet sont tenues à jour 3 fois plus souvent, ce qui aide la
   conversation suivante à repartir vite.
 - **La passation ne rapporte que sur les longues journées** : rien sur quelques petites tâches, mais 45 à 80 % de moins

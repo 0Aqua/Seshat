@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 20.5,
+ "session": "c2d539dd-f1ec-46e7-b6f8-cac472c231e3",
+ "final": "L'option bords ouverts est en place et poussée sur `main`.\n\n- **Au départ**, `etat.bordsOuverts` vaut faux : toucher le bord fait perdre, comme avant.\n- **Quand l'option est active**, sortir d'un côté fait revenir de l'autre côté. Les murs et le corps du serpent font toujours perdre.\n- **La touche B** active ou désactive l'option. Elle passe par une nouvelle fonction exportée, `basculerBordsOuverts(etat)`.\n- **Choix de ma part** : la touche R garde l'option, comme le meilleur score, pour ne pas devoir la réactiver à chaque partie. Dites-moi si vous préférez qu'elle revienne à « fermé ».\n\nJ'ai ajouté 7 tests, et `node tests/run.js` affiche OK. Les notes du projet sont à jour.\n\nRien n'indique à l'écran si l'option est active, et je n'ai rien essayé dans le navigateur.",
+ "prompt": "Ajoute une option bords ouverts : si etat.bordsOuverts est vrai, sortir d'un côté fait revenir de l'autre côté au lieu de perdre. La touche B l'active ou la désactive."
+}

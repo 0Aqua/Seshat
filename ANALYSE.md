@@ -126,3 +126,12 @@ Mesure (banc/resultats/serie-v3, 36 conversations, 2 essais) : tout réussi, auc
 conversation : v3 0,184 $ (v2 : 0,194 $), plugin 0.2.0 0,174 $ (0.1 : 0,192 $) ; surcoût contre « sans » : +16 % et
 +9 % (avant : +22 % et +21 %). Moins d'étapes (4,7 et 4,2 contre 5,3 et 5,0). Notes à jour : v3 8/12, plugin 10/12.
 Aucune passation conseillée à tort sur ces conversations courtes. Détail : `serie-v3/comparaison-v2.md`.
+
+## Série finale (skills v3, plugin 0.3.0)
+
+Changements depuis la v3 bêta : règle des notes précisée (cause d'un bug non évident en 1 ligne), passation en 2.
+Résultat (banc/resultats/serie-finale, 60 conv., avec son propre « sans ») : tout réussi ; notes 14/14 (sans : 4/14) ;
+commit + push 14/14 ; split 2/2 ; surcoût +20 % (v3) et +8 % (plugin). La règle des notes coûte environ 4 points sur
+les skills (bêta +16 %, notes 8/12). Test long (long-finale) : 0,85 $ et 0,81 $ en continu, aucun conseil de passation
+sur 8 petites tâches (correct). Simulation recalée (profils v3 et plugin) : -44 à -80 % sur une vraie journée.
+Rapport complet : docs/RAPPORT.md et docs/RAPPORT.pdf.

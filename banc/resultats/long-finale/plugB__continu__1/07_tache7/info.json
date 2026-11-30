@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 19.5,
+ "session": "e2e28f11-b35a-4ddb-bf96-fa96d090aff2",
+ "final": "L'option bords ouverts est en place, et c'est commité et poussé sur `main`.\n\n- **`jeu/logique.js`** :\n  - `etat.bordsOuverts` est faux au départ.\n  - Quand il est vrai, sortir d'un côté fait revenir de l'autre, dans les quatre directions. Les murs et le corps du serpent font toujours perdre.\n  - La nouvelle fonction `basculerBords(etat)`, exportée, active ou désactive l'option, comme `basculerPause` pour la pause.\n- **`jeu/main.js`** : la touche B l'appelle, en minuscule comme en majuscule.\n- **Choix à confirmer** : comme c'est un réglage, R le garde au lieu de le remettre à faux. Si tu préfères que R remette les bords fermés, c'est une ligne à enlever.\n- **Tests** : `node tests/run.js` affiche OK. J'ai ajouté sept vérifications : sortie à droite et en haut, mur avec bords ouverts, activation, désactivation, et option gardée après R. Je n'ai pas essayé la touche dans le navigateur.\n- J'ai mis à jour `NOTES_PROJET.md`.\n\nRien à l'écran n'indique si les bords sont ouverts. Je peux ajouter un petit texte à côté du score si tu veux.",
+ "prompt": "Ajoute une option bords ouverts : si etat.bordsOuverts est vrai, sortir d'un côté fait revenir de l'autre côté au lieu de perdre. La touche B l'active ou la désactive."
+}

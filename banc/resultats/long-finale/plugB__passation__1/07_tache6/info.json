@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 17.3,
+ "session": "c2d539dd-f1ec-46e7-b6f8-cac472c231e3",
+ "final": "Les murs sont ajoutés dans `jeu/logique.js` et c'est poussé sur `main`.\n\n- **Au départ** : `etat.murs` est une liste vide.\n- **`ajouterMur(etat, x, y)`** (exportée) : ajoute un mur.\n- **Toucher un mur fait perdre**, comme le bord ou le corps du serpent. J'ai aussi exporté une petite fonction `surUnMur`, qui dit si une case est un mur.\n- **Tests** : 4 nouveaux tests passent, et `node tests/run.js` affiche OK. Les notes du projet sont à jour.\n\nTrois points à savoir :\n- **Les murs ne sont pas encore dessinés** : on ne les voit pas à l'écran.\n- **La touche R efface les murs**, car recommencer remet tout l'état de départ.\n- **Une pomme peut apparaître sur un mur**, car `placerPomme` évite seulement le serpent. Dites-moi si je dois corriger.\n\nJe n'ai rien essayé dans le navigateur.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

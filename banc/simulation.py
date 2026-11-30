@@ -16,6 +16,9 @@ RESUME = 8_000          # taille du résumé de compression (hypothèse)
 PROFILS = {  # mesuré dans long-v2 (8 tâches, jeu du serpent) ; règles = v2
     "sans": dict(F=0.167, C1=41_000, S=3.6, W=3_000, O=1_800),
     "regles": dict(F=0.221, C1=44_600, S=4.3, W=3_300, O=2_100),
+    # long-finale (nov. 2026) : F, S, W, O mesurés ; C1 = 1re lecture mesurée + même écart que v2 (skill ouvert) ou sans
+    "v3": dict(F=0.213, C1=44_400, S=3.0, W=2_600, O=1_900),
+    "plugin": dict(F=0.203, C1=42_600, S=3.1, W=2_300, O=1_800),
 }
 
 
@@ -76,7 +79,29 @@ def tableau(N, G, pauses, k_regles=5, ecrit=ECRIT):
           f"{b[0]:.2f} $ (tous les {kb}) | {brut:+.0f} % | {d[0]:.2f} $ | {c[0]:.2f} $ | {net:+.0f} % |")
 
 
+def au_bon_moment(profil, N, G, pauses, ecrit=ECRIT):
+    """Règle 7 actuelle : passation seulement quand elle rapporte (jamais si elle coûte plus cher)."""
+    sans_p = journee(profil, N, G, None, pauses, ecrit)[0]
+    k = meilleur_k(profil, N, G, pauses, ecrit)
+    return min(sans_p, journee(profil, N, G, k, pauses, ecrit)[0])
+
+
+def versions_actuelles():
+    print("Versions actuelles (v3, plugin 0.3.0), passation au bon moment ; gain contre « sans règles, même conversation »")
+    print()
+    print("| journée | sans règles | skills v3 | gain v3 | plugin 0.3.0 | gain plugin |")
+    print("|---|---|---|---|---|---|")
+    for nom, N, G, pauses, ecrit in [("8 petites tâches", 8, 3_600, 0, ECRIT), ("30 petites tâches", 30, 3_600, 0, ECRIT),
+                                     ("30 tâches (+15k)", 30, 15_000, 0, ECRIT), ("30 tâches (+15k), 2 pauses", 30, 15_000, 2, ECRIT),
+                                     ("60 tâches (+15k), 3 pauses", 60, 15_000, 3, ECRIT), ("30 tâches (+15k), clé API", 30, 15_000, 29, 5.0e-6)]:
+        a = journee("sans", N, G, None, pauses, ecrit)[0]
+        v, pl = au_bon_moment("v3", N, G, pauses, ecrit), au_bon_moment("plugin", N, G, pauses, ecrit)
+        print(f"| {nom} | {a:.2f} $ | {v:.2f} $ | {100 * (v - a) / a:+.0f} % | {pl:.2f} $ | {100 * (pl - a) / a:+.0f} % |")
+
+
 if __name__ == "__main__":
+    versions_actuelles()
+    print()
     calage()
     print()
     print("A = sans règles, toujours la même conversation (compression auto à 967k)")

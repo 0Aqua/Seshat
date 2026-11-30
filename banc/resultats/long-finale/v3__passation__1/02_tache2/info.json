@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 12.5,
+ "session": "43646c37-1150-48d8-94ec-69b1c8aaf748",
+ "final": "C'est corrigé. Quand le serpent mange une pomme, le score monte et le serpent grandit. C'est commité et poussé sur `main`.\n\n**Cause :** c'était le bug signalé tout à l'heure. Dans `mangePomme` (`jeu/logique.js`), la ligne comparait `tete.y` à `etat.pomme.x` au lieu de `etat.pomme.y`. Une pomme n'était donc mangée que si son numéro de ligne était égal à son numéro de colonne, ce qui était presque jamais le cas.\n\n**Vérification :** j'ai ajouté un test où le serpent mange une pomme ; le score doit passer à 1 et le serpent à 4 cases. Avec l'ancienne ligne, ce test n'aurait pas pu passer. `node tests/run.js` affiche OK. Je ne l'ai pas essayé dans le navigateur.\n\nJ'ai ajouté une ligne sur cette cause dans les pièges de `NOTES_PROJET.md`.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

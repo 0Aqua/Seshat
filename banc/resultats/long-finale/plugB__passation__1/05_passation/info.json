@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 9.3,
+ "session": "7c8709db-b86a-4e91-b9e1-0c2056cbae91",
+ "final": "```\nLis `CLAUDE.md` (s'il existe) ; lis les notes du projet seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/long-finale/plugB__passation__1-projet (distant : /tmp/claude-0/banc-runs/long-finale/plugB__passation__1-projet-distant.git), branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur, en HTML + JavaScript sans bibliothèque.\nFait : pause (touche P), recommencer (touche R, garde le meilleur score), meilleur score affiché à côté du score ; bug de mangePomme corrigé (il comparait tete.y à pomme.x). Les tests passent (node tests/run.js affiche OK).\nReste à faire : écran de départ ; peut-être garder le meilleur score dans le navigateur après rechargement de la page (pas encore décidé).\nPoints ouverts / pièges : ne pas toucher aux DECORS de jeu/dessin.js ; recommencer modifie l'état sur place parce que main.js garde le même objet etat ; rien n'a été essayé dans le navigateur, seulement les tests node.\nRéponds juste « prêt » et attends la demande.\n```\n\nprompt prêt",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 20.9,
+ "session": "7c8709db-b86a-4e91-b9e1-0c2056cbae91",
+ "final": "La touche R recommence la partie. Le travail est envoyé sur `main`.\n\n- **`recommencer(etat)`** dans `jeu/logique.js`, exportée. Elle remet le jeu comme au départ, avec la même largeur et la même hauteur : serpent de 3 cases, score 0, partie non perdue, pause enlevée. Elle garde `etat.meilleur` s'il existe et n'en crée pas s'il n'existe pas.\n- **Même objet :** la fonction remet `etat` à neuf sans en créer un autre. C'est nécessaire parce que `main.js` garde toujours le même `etat`, sinon la touche R ne ferait rien.\n- **Touche R** (minuscule ou majuscule) dans `jeu/main.js`.\n- **Tests :** j'en ai ajouté quatre (taille gardée, jeu remis au départ, meilleur score gardé, pas de meilleur score inventé). `node tests/run.js` affiche OK.\n- **Notes :** `NOTES_PROJET.md` est à jour.\n\nJe n'ai pas essayé la touche R en jouant dans le navigateur. Rien dans le code ne met encore à jour `etat.meilleur` : c'est la tâche « meilleur score » qui reste à faire.",
+ "prompt": "Ajoute une fonction recommencer(etat) dans jeu/logique.js (exportée) qui remet le jeu comme au départ (même largeur et hauteur, score 0, pause enlevée) mais garde etat.meilleur s'il existe. La touche R l'appelle."
+}

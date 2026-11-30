@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 21.3,
+ "session": "43646c37-1150-48d8-94ec-69b1c8aaf748",
+ "final": "Le meilleur score est en place et s'affiche en haut à gauche : « Score : 3   Meilleur : 5 ». C'est commité et poussé sur `main`.\n\n- **`jeu/logique.js`** : `etat.meilleur` vaut 0 au départ. Dans `avancer`, il prend la valeur du score dès que le score le dépasse, et il ne baisse jamais. La touche R le garde, comme prévu.\n- **`jeu/dessin.js`** : seule la ligne du score change, `DECORS` n'est pas touché.\n- **`tests/run.js`** : j'ai ajouté des tests (0 au départ, suit le score, ne baisse pas, gardé par R). `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nJe ne l'ai pas vu à l'écran, seulement vérifié par les tests et la lecture du code. Le meilleur score repart à 0 si on recharge la page, car il n'est pas sauvegardé.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}
