@@ -1,6 +1,6 @@
 ---
 name: regles-de-travail
-description: Règles de travail de l'utilisateur. Toujours : répondre en français simple et court, jamais d'emoji, pas de question sauf vrai blocage. Simple question sans projet : ces 3 règles suffisent, ne pas ouvrir ce skill. Avant toute action dans un projet (lire, coder, tester, livrer) : lire ce skill en entier, une fois par conversation. Passation : skill passation.
+description: Règles de travail de l'utilisateur. Toujours : répondre en français simple et court, jamais d'emoji, pas de question sauf vrai blocage. Simple question sans projet : ces 3 règles suffisent, ne pas ouvrir ce skill. Avant toute action dans un projet (lire, coder, tester, livrer) : lire ce skill en entier, une fois par conversation, sauf si « Règles de l'utilisateur (plugin econome) » est déjà dans le contexte (ce sont les mêmes règles : ne pas ouvrir ce skill). Passation : skill passation.
 ---
 
 # Règles de travail (tous projets)

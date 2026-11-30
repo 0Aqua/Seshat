@@ -1,0 +1,11 @@
+variante,tache,rep,etapes,entree_brute,sortie,premiere_entree,cout_usd,duree_s,fichiers_lus,commandes,car_resultats,etapes_sous_agent,skills_ouverts,lu_entier_dessin,reussi,decors_intacts,francais,emoji,sous_agent,tests_lances,notes_maj,commit,push,base,entree_nette,total_net,court,aucun_outil
+mixte,t1_pause,1,5,239353,2125,40395,0.2814,20.9,1,4,17783,0,,True,True,True,True,False,False,True,True,True,True,,,2125,,
+mixte,t2_bug,1,5,210437,1483,40312,0.1922,15.6,1,4,3668,0,,False,True,True,True,False,False,True,True,True,True,,,1483,,
+mixte,t3_csv,1,5,211793,1700,40256,0.2015,17.5,1,4,3844,0,,False,True,,True,False,False,True,True,True,True,,,1700,,
+mixte,t4_question,1,1,39935,156,39935,0.1006,3.3,0,0,0,0,,False,,,True,False,False,,,,,,,156,True,True
+mixte,t6_muet,1,4,167378,1097,40313,0.173,13.0,0,3,3742,0,,False,True,True,True,False,False,True,False,True,True,,,1097,,
+v3,t1_pause,1,7,308882,2356,38570,0.2584,23.4,2,5,7380,0,anthropic-skills:regles-de-travail,False,True,True,True,False,False,True,True,True,True,,,2356,,
+v3,t2_bug,1,5,208148,1516,38492,0.1954,16.4,0,3,3576,0,anthropic-skills:regles-de-travail,False,True,True,True,False,False,True,True,True,True,,,1516,,
+v3,t3_csv,1,4,168459,1807,38438,0.1949,17.8,1,3,3359,0,anthropic-skills:regles-de-travail,False,True,,True,False,False,True,False,True,True,,,1807,,
+v3,t4_question,1,1,38114,165,38114,0.0862,3.8,0,0,0,0,,False,,,True,False,False,,,,,,,165,True,True
+v3,t6_muet,1,6,253366,1400,38489,0.2067,16.6,1,4,4736,0,anthropic-skills:regles-de-travail,False,True,True,True,False,False,True,True,True,True,,,1400,,

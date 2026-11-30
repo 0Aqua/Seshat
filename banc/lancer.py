@@ -12,6 +12,7 @@ VARIANTES = {  # dossier contenant les 4 skills perso, ou None = sans
     "sans": None,
     "v2": os.path.join(ICI, "..", "skills-claude-ai", "v2"),
     "v3": os.path.join(ICI, "..", "skills-claude-ai", "v3"),
+    "mixte": os.path.join(ICI, "..", "skills-claude-ai", "v3"),  # skills v3 + plugin (cas réel : skills synchronisés)
     "net": os.path.join(ICI, "..", "skills", "nettoyes"),
     "leger": os.path.join(ICI, "..", "skills", "leger"),
 }
@@ -19,6 +20,7 @@ PLUGINS = {  # variantes chargées comme plugin (--plugin-dir) par-dessus une co
     "plugin": os.path.join(ICI, "..", "plugin", "econome"),
     "plugA": os.path.join(ICI, "..", "plugin", "variantes", "econome-a"),
     "plugB": os.path.join(ICI, "..", "plugins", "econome"),
+    "mixte": os.path.join(ICI, "..", "plugins", "econome"),
 }
 MODELE = "claude-opus-5-5"
 CFG_BASE = os.environ.get("BANC_CFG_BASE", "/tmp/claude-0/cfg")

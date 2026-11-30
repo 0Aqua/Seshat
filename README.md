@@ -31,6 +31,19 @@ Dans Claude Code :
 
 Les règles sont dans `plugins/econome/regles/regles.md` : un seul fichier, facile à lire et à modifier.
 
+Une fois par ordinateur : le plugin reste ensuite actif dans toutes les conversations. Pour les sessions cloud
+(claude.ai/code), qui démarrent sur une machine neuve, déclarer le plugin dans le `.claude/settings.json` du projet :
+
+```json
+{
+  "extraKnownMarketplaces": { "econome": { "source": { "source": "github", "repo": "0Aqua/econome" } } },
+  "enabledPlugins": { "econome@econome": true }
+}
+```
+
+Skills claude.ai et plugin en même temps : pas de souci, le skill `regles-de-travail` reste fermé quand le plugin a
+déjà donné les règles (vérifié).
+
 Vous utilisez Claude sur claude.ai (pas Claude Code) ? Le dossier `skills-claude-ai/v3/` contient les mêmes règles en skills
 à importer dans les réglages de Claude.
 

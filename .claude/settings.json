@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "econome": {
+      "source": {
+        "source": "github",
+        "repo": "0Aqua/econome"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "econome@econome": true
+  }
+}

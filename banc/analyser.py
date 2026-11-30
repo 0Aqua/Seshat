@@ -145,7 +145,7 @@ def main(run):
         w.writeheader()
         w.writerows(lignes)
     # résumé : médiane par tâche et variante
-    variantes = [v for v in ["sans", "orig", "net", "leger", "v2", "v3", "plugin", "plugA", "plugB"] if any(l["variante"] == v for l in lignes)]
+    variantes = [v for v in ["sans", "orig", "net", "leger", "v2", "v3", "plugin", "plugA", "plugB", "mixte"] if any(l["variante"] == v for l in lignes)]
     taches = list(dict.fromkeys(l["tache"] for l in lignes))
     out = [f"# Résumé {os.path.basename(run)}", "", f"Base fixe de Claude Code (retirée à chaque étape) : {base} tokens.", ""]
     for titre, cle in [("Tokens nets (entrée nette + sortie)", "total_net"), ("Tokens bruts lus", "entree_brute"),

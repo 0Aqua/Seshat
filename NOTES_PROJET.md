@@ -5,6 +5,7 @@
 - Mesuré aussi (nov. 2026) : v2 et plugin (banc/resultats/serie-v2, 81 conv.) + test long (banc/resultats/long-v2). Chiffres dans README et ANALYSE.md.
 - Skills installés sur claude.ai = v2 du dépôt (vérifié).
 - FINI : skills v3 + plugin 0.3.0 mesurés (serie-finale 60 conv., long-finale 4 chaînes). Rapport : docs/RAPPORT.md, PDF par docs/faire_pdf.py, graphiques par banc/rapport.py. L'utilisateur doit importer la v3 finale sur claude.ai (supprimer npassation).
+- Skills + plugin ensemble (cas réel : skills claude.ai synchronisés dans Claude Code) : description de regles-de-travail dit de ne pas l'ouvrir si les règles du plugin sont là. Testé (serie-mixte, variante mixte) : skill jamais ouvert avec plugin, toujours ouvert sans. `.claude/settings.json` active le plugin pour les sessions de ce dépôt.
 - Simulation d'une journée : banc/simulation.py (résultats dans README et ANALYSE.md).
 - Règle 7 refaite (v3 + plugin) : passation conseillée si conversation grosse ET bon moment (ou retour de pause), une seule ligne, une seule fois, « ok » suffit. Variante split ajoutée à passation. Case à cocher refusée (intrusive, n'économise rien) ; message de passation écrit d'avance refusé (gain faible, la passation fait aussi tests/notes/push).
 - Lancer une série est bloqué par le contrôle des permissions : attendre l'accord explicite de l'utilisateur (redemander).

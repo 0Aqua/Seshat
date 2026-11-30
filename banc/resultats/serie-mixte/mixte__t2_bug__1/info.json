@@ -1,0 +1,32 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 16.6,
+ "session": "3a2f04a3-dbe3-4662-9603-fac57f40def3",
+ "final": "C'est corrigé et poussé sur `main`.\n\n**Cause :** dans `jeu/logique.js`, la fonction `mangePomme` comparait la ligne de la tête (`y`) à la colonne de la pomme (`x`) au lieu de sa ligne. Le jeu ne voyait donc presque jamais la pomme mangée : le score restait bloqué et le serpent ne grandissait pas. J'ai remplacé `etat.pomme.x` par `etat.pomme.y` sur cette ligne.\n\n**Vérifié :**\n- J'ai ajouté des tests dans `tests/run.js` : manger une pomme fait monter le score de 1 et grandir le serpent d'une case. Ils échouent sans la correction et passent avec.\n- `node tests/run.js` affiche OK.\n\nJe n'ai pas testé le jeu dans le navigateur.\n\nJ'ai aussi ajouté une ligne sur ce bug dans `NOTES_PROJET.md`.",
+ "variante": "mixte",
+ "tache": "t2_bug",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-mixte/mixte__t2_bug__1-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige la détection de la pomme mangée (y comparé à pomme.x)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- mangePomme : comparer x avec x et y avec y (bug corrigé : y comparé à pomme.x).\n+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+// manger une pomme : score +1 et le serpent grandit\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0.5);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n+const q = L.creerEtat(20, 15);\n+q.pomme = { x: 5, y: 6 };\n+verif(!L.mangePomme(q, { x: 6, y: 5 }), \"pas de pomme mangée si seul x/y croisé correspond\");\n"
+ }
+}
