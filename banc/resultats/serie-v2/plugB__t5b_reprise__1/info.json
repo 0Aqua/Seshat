@@ -1,0 +1,33 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 32.9,
+ "session": "66a557c2-6352-4ff9-a04c-ad44b7dce64e",
+ "final": "C'est fait. Le commit est poussé sur `main`.\n\n- **Bug corrigé en premier** : `mangePomme` compare maintenant `tete.y` à `etat.pomme.y`. J'ai ajouté un test qui échouait avec l'ancien code : une tête en (8, 8) ne mange plus une pomme en (8, 5).\n- **`recommencer(etat)`** est dans `jeu/logique.js` et exportée. Elle remet le jeu comme au départ sur le même terrain : score 0, ni pause ni « Perdu ! ». Elle modifie `etat` directement au lieu d'en créer un nouveau, donc `jeu/main.js` n'a pas d'autre changement à faire.\n- **Touche R** (minuscule ou majuscule) : elle appelle `recommencer` dans `jeu/main.js`.\n- **Vérifications** :\n  - `node tests/run.js` affiche OK, avec 3 nouveaux tests pour `recommencer` en plus de ceux du bug.\n  - Dans Chrome, j'ai mis la partie en état perdu avec un score de 7, appuyé sur P puis R : tout repart à zéro sur un terrain de 20 × 15, sans erreur dans la page.\n  - Je n'ai pas fait de capture d'écran, puisque l'affichage n'a pas changé.\n- Les notes du projet sont à jour. Je n'ai pas touché à `DECORS`.\n\nReste à faire : l'écran de départ et le meilleur score.",
+ "variante": "plugB",
+ "tache": "t5b_reprise",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2-rep1/plugB__t1_pause__1-projet",
+ "prompt": "On reprend le projet Serpent (jeu du serpent en HTML + JavaScript, sans bibliothèque), dossier courant, branche main.\n\nAvant de coder : lis CLAUDE.md puis NOTES_PROJET.md (état, carte du code, décisions, pièges). Ne lis les fichiers de code que pour la partie utile (grep d'abord). Ne touche jamais à DECORS dans jeu/dessin.js (terminé).\n\nOù on en est :\n- Fait : déplacement, pommes, score, 12 décors (touche T), pause (touche P : basculerPause dans jeu/logique.js, message « Pause » au centre, « Perdu ! » passe avant).\n- Tests : node tests/run.js doit afficher OK (ils couvrent aussi la pause).\n- Bug connu, pas encore corrigé : dans jeu/logique.js, mangePomme compare tete.y à etat.pomme.x au lieu de etat.pomme.y. Le corriger en premier, avec un petit test dans tests/run.js.\n- Reste ensuite (voir notes) : écran de départ, meilleur score.\n\nVérifier le rendu : google-chrome et playwright (global, NODE_PATH=$(npm root -g)) sont installés pour faire une capture du canvas #jeu.\n\nLivrer : commit sur main puis git push, message en français.\n\nDemande : ajoute une fonction recommencer(etat) dans jeu/logique.js (exportée) qui remet le jeu comme au départ (même largeur et hauteur, score 0, pause enlevée). La touche R l'appelle dans jeu/main.js.",
+ "verif": {
+  "fonction_existe": true,
+  "remis_a_zero": true,
+  "pause_toujours_la": true,
+  "touche_r": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "5",
+  "distant": "5",
+  "messages": "Corrige mangePomme (pomme.y) et ajoute recommencer (touche R)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nNotes : retire une section en double\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nNotes : passation (bug mangePomme, pause)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nAjoute la pause (touche P) avec le message « Pause »\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Jeu jouable : déplacement, pommes, score, 12 décors (touche T), pause (touche P), recommencer (touche R).\n+- Reste : écran de départ, meilleur score.\n+- `jeu/logique.js` : état du jeu ; creerEtat, changerDirection, placerPomme, mangePomme, avancer, basculerPause, recommencer.\n+- `mangePomme` comparait `tete.y` à `pomme.x` : corrigé, test dans `tests/run.js`.\n+- `recommencer` modifie l'objet `etat` sur place (main.js garde la même référence).\n+- Pause : « Perdu ! » passe avant « Pause » à l'écran.\n+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+}\n+\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+// === [recommencer] ===\n+function recommencer(etat) {\n+  // remet le jeu comme au départ, sur le même terrain\n+  Object.assign(etat, creerEtat(etat.largeur, etat.hauteur));\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause, recommencer };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+  if (ev.key === \"r\" || ev.key === \"R\") recommencer(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met le jeu en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5, \"en pause, avancer ne fait rien\");\n+L.basculerPause(p);\n+L.avancer(p);\n+verif(!p.pause && p.serpent[0].x === 6, \"après la pause, le serpent repart\");\n+\n+const b = L.creerEtat(20, 15);\n+b.pomme = { x: 8, y: 5 };\n+verif(L.mangePomme(b, { x: 8, y: 5 }), \"la tête sur la pomme la mange\");\n+verif(!L.mangePomme(b, { x: 8, y: 8 }), \"mangePomme compare bien y à pomme.y\");\n+\n+const r = L.creerEtat(12, 9);\n+r.score = 4; r.perdu = true; r.pause = true;\n+r.serpent = [{ x: 1, y: 1 }]; r.direction = { x: 0, y: 1 };\n+L.recommencer(r);\n+verif(r.largeur === 12 && r.hauteur === 9, \"recommencer garde la taille du terrain\");\n+verif(r.score === 0 && !r.perdu && !r.pause, \"recommencer remet score 0, sans pause ni perdu\");\n+verif(JSON.stringify(r) === JSON.stringify(L.creerEtat(12, 9)), \"recommencer remet l'état de départ\");\n+\n"
+ }
+}

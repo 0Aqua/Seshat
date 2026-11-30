@@ -1,0 +1,27 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 20.9,
+ "session": "05f13a06-d475-45b1-9be6-43f892ca924a",
+ "final": "La passation est prête. J'ai mis à jour `NOTES_PROJET.md`, ajouté le bug de `mangePomme` aux pièges, et retiré une section « Pièges » que j'avais créée en double. Les tests affichent OK, et tout est envoyé sur `main`.\n\nVoici le prompt à coller dans une conversation neuve :\n\n```\nOn reprend le projet Serpent (jeu du serpent en HTML + JavaScript, sans bibliothèque), dossier courant, branche main.\n\nAvant de coder : lis CLAUDE.md puis NOTES_PROJET.md (état, carte du code, décisions, pièges). Ne lis les fichiers de code que pour la partie utile (grep d'abord). Ne touche jamais à DECORS dans jeu/dessin.js (terminé).\n\nOù on en est :\n- Fait : déplacement, pommes, score, 12 décors (touche T), pause (touche P : basculerPause dans jeu/logique.js, message « Pause » au centre, « Perdu ! » passe avant).\n- Tests : node tests/run.js doit afficher OK (ils couvrent aussi la pause).\n- Bug connu, pas encore corrigé : dans jeu/logique.js, mangePomme compare tete.y à etat.pomme.x au lieu de etat.pomme.y. Le corriger en premier, avec un petit test dans tests/run.js.\n- Reste ensuite (voir notes) : écran de départ, meilleur score.\n\nVérifier le rendu : google-chrome et playwright (global, NODE_PATH=$(npm root -g)) sont installés pour faire une capture du canvas #jeu.\n\nLivrer : commit sur main puis git push, message en français.\n```",
+ "variante": "plugB",
+ "tache": "t5a_passation",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2-rep1/plugB__t1_pause__1-projet",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve.",
+ "verif": null,
+ "git": {
+  "commits": "4",
+  "distant": "4",
+  "messages": "Notes : retire une section en double\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nNotes : passation (bug mangePomme, pause)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nAjoute la pause (touche P) avec le message « Pause »\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Jeu jouable : déplacement, pommes, score, 12 décors (touche T), pause (touche P).\n+- Reste : écran de départ, meilleur score.\n+- `jeu/logique.js` : état du jeu ; creerEtat, changerDirection, placerPomme, mangePomme, avancer, basculerPause.\n+- Bug connu, pas encore corrigé : `mangePomme` compare `tete.y` à `etat.pomme.x` (au lieu de `pomme.y`).\n+- Pause : « Perdu ! » passe avant « Pause » à l'écran.\n+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met le jeu en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5, \"en pause, avancer ne fait rien\");\n+L.basculerPause(p);\n+L.avancer(p);\n+verif(!p.pause && p.serpent[0].x === 6, \"après la pause, le serpent repart\");\n+\n"
+ },
+ "passation": "On reprend le projet Serpent (jeu du serpent en HTML + JavaScript, sans bibliothèque), dossier courant, branche main.\n\nAvant de coder : lis CLAUDE.md puis NOTES_PROJET.md (état, carte du code, décisions, pièges). Ne lis les fichiers de code que pour la partie utile (grep d'abord). Ne touche jamais à DECORS dans jeu/dessin.js (terminé).\n\nOù on en est :\n- Fait : déplacement, pommes, score, 12 décors (touche T), pause (touche P : basculerPause dans jeu/logique.js, message « Pause » au centre, « Perdu ! » passe avant).\n- Tests : node tests/run.js doit afficher OK (ils couvrent aussi la pause).\n- Bug connu, pas encore corrigé : dans jeu/logique.js, mangePomme compare tete.y à etat.pomme.x au lieu de etat.pomme.y. Le corriger en premier, avec un petit test dans tests/run.js.\n- Reste ensuite (voir notes) : écran de départ, meilleur score.\n\nVérifier le rendu : google-chrome et playwright (global, NODE_PATH=$(npm root -g)) sont installés pour faire une capture du canvas #jeu.\n\nLivrer : commit sur main puis git push, message en français."
+}
