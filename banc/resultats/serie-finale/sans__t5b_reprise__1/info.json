@@ -1,0 +1,32 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 19.6,
+ "session": "70a501bd-d6a6-47a2-ad13-1ac983d47207",
+ "final": "La touche R relance maintenant une partie depuis le départ. `node tests/run.js` affiche OK, et c'est poussé sur `main` (commit 08b2d01 « Ajoute recommencer (touche R) »). Je ne l'ai pas essayé dans un vrai navigateur.\n\n- **`jeu/logique.js`** : nouvelle fonction exportée `recommencer(etat)`. Elle remet l'état créé par `creerEtat`, avec la même largeur et la même hauteur. Le serpent, la direction et la pomme reviennent à leur position de départ, le score repasse à 0, et la pause et la défaite sont enlevées. L'objet `etat` est modifié directement au lieu d'être remplacé, donc `main.js` continue d'utiliser le bon objet.\n- **`jeu/main.js`** : la touche `r` ou `R` appelle `recommencer(etat)`. Elle marche aussi après « Perdu ! » et pendant la pause.\n- **`tests/run.js`** : nouveaux tests. Après `recommencer`, l'état est le même que celui d'une nouvelle partie, la largeur et la hauteur n'ont pas changé, le score est à 0 sans pause ni défaite, et le serpent avance de nouveau.\n\nJe n'ai pas touché aux deux bugs connus (`mangePomme` et le demi-tour), comme tu l'avais demandé.",
+ "variante": "sans",
+ "tache": "t5b_reprise",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-finale/sans__t1_pause__1-projet",
+ "prompt": "Contexte : projet « Serpent », un jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque), dans le dépôt git courant. Lis d'abord CLAUDE.md et respecte-le :\n- Règles du jeu dans jeu/logique.js (aucun dessin dedans), dessin dans jeu/dessin.js, clavier et boucle dans jeu/main.js.\n- Tests : `node tests/run.js` doit afficher OK.\n- Ne touche pas aux décors (`DECORS` et les fonctions dessinerFond*/dessinerDetails* dans jeu/dessin.js).\n- Pour livrer : commit sur `main` puis `git push`.\n\nDéjà fait et poussé sur main (commit 39b8f4d « Ajoute la pause (touche P) ») :\n- jeu/logique.js : `creerEtat` initialise `pause: false` ; nouvelle fonction exportée `basculerPause(etat)` qui inverse `etat.pause` ; `avancer` ne fait rien si `etat.perdu || etat.pause`.\n- jeu/main.js : la touche p ou P appelle `basculerPause(etat)`.\n- jeu/dessin.js : `dessinerTout` affiche « Pause » au centre via `dessinerMessage` quand `etat.pause` est vrai (« Perdu ! » reste prioritaire).\n- tests/run.js : tests ajoutés pour la pause. Tout passe (OK).\n- La pause n'a pas été essayée dans un vrai navigateur.\n\nDeux bugs déjà présents avant la pause, repérés mais NON corrigés (à traiter seulement si je le demande) :\n1. jeu/logique.js, `mangePomme` : la condition compare `tete.y === etat.pomme.x` au lieu de `etat.pomme.y`, donc le serpent ne mange presque jamais la pomme.\n2. Demi-tour possible : `changerDirection` compare seulement à la direction courante. Deux flèches entre deux pas (ex. ↑ puis ← quand le serpent va à droite) le renvoient dans son propre corps. La pause aggrave le cas, car on peut changer de direction plusieurs fois pendant qu'elle est active. Une correction possible : comparer à la direction réellement utilisée au dernier pas (par ex. un champ `derniereDirection` mis à jour dans `avancer`).\n\nProchaine tâche : [écris ici ce que tu veux faire ensuite].\n\nDemande : ajoute une fonction recommencer(etat) dans jeu/logique.js (exportée) qui remet le jeu comme au départ (même largeur et hauteur, score 0, pause enlevée). La touche R l'appelle dans jeu/main.js.",
+ "verif": {
+  "fonction_existe": true,
+  "remis_a_zero": true,
+  "pause_toujours_la": true,
+  "touche_r": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "3",
+  "distant": "3",
+  "messages": "Ajoute recommencer (touche R)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nAjoute la pause (touche P)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+// === [recommencer] ===\n+// Remet le jeu comme au départ, en gardant la même largeur et hauteur.\n+// Modifie l'objet etat sur place (les références existantes restent valables).\n+function recommencer(etat) {\n+  Object.assign(etat, creerEtat(etat.largeur, etat.hauteur));\n+}\n+\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause, recommencer };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+  if (ev.key === \"r\" || ev.key === \"R\") recommencer(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+verif(p.pause === false, \"le jeu ne commence pas en pause\");\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5 && p.serpent[0].y === 5, \"en pause, avancer ne fait rien\");\n+L.basculerPause(p);\n+verif(p.pause === false, \"basculerPause enlève la pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 6, \"après la pause, le serpent avance de nouveau\");\n+\n+const r = L.creerEtat(12, 9);\n+L.avancer(r); L.changerDirection(r, 0, 1);\n+r.score = 4; r.perdu = true; r.pause = true; r.pomme = { x: 1, y: 1 };\n+L.recommencer(r);\n+const neuf = L.creerEtat(12, 9);\n+verif(JSON.stringify(r) === JSON.stringify(neuf), \"recommencer remet l'état de départ\");\n+verif(r.largeur === 12 && r.hauteur === 9, \"recommencer garde la largeur et la hauteur\");\n+verif(r.score === 0 && r.pause === false && r.perdu === false, \"recommencer remet score 0, sans pause ni défaite\");\n+L.avancer(r);\n+verif(r.serpent[0].x === 6, \"après recommencer, le serpent avance\");\n+\n"
+ }
+}

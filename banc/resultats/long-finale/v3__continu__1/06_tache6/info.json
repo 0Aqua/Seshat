@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 23.6,
+ "session": "e02ec8e6-c3b8-4e42-98c9-b81e2d687990",
+ "final": "Les murs sont ajoutés, et j'ai fait le commit et le push sur `main`.\n\n- `etat.murs` est une liste vide au départ.\n- `ajouterMur(etat, x, y)` est exportée. Elle n'ajoute pas deux fois le même mur.\n- Si la tête du serpent arrive sur un mur, la partie est perdue.\n\nJ'ai pris trois décisions de plus, que tu peux changer :\n- **La pomme n'apparaît jamais sur un mur.** Sinon elle pourrait être impossible à manger.\n- **`recommencer` (touche R) enlève les murs**, puisqu'il remet le jeu comme au départ.\n- **Les murs sont dessinés** en carrés marron, par une nouvelle fonction `dessinerMurs` dans `jeu/dessin.js`. Sans ça ils seraient invisibles. Les décors n'ont pas changé.\n\nPour l'instant, rien dans le jeu n'appelle `ajouterMur`, donc aucun mur n'apparaît en jouant.\n\n**Vérification :** j'ai ajouté des tests : pas de mur au départ, pas de doublon, toucher un mur fait perdre mais passer à côté non, pomme jamais sur un mur, murs enlevés par `recommencer`. `node tests/run.js` affiche OK. Je n'ai pas regardé le dessin des murs dans le navigateur.\n\n`NOTES_PROJET.md` est à jour.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

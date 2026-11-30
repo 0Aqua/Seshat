@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 16.7,
+ "session": "e02ec8e6-c3b8-4e42-98c9-b81e2d687990",
+ "final": "Le serpent va maintenant plus vite quand le score monte. J'ai fait le commit et le push sur `main`.\n\n- `delai(etat)` est dans `jeu/logique.js` et exportée. Elle renvoie 120 moins 10 par tranche de 5 points de score, sans jamais descendre sous 60 :\n\n  | Score | Délai entre deux pas |\n  |---|---|\n  | 0 à 4 | 120 ms |\n  | 5 à 9 | 110 ms |\n  | 30 et plus | 60 ms (minimum) |\n\n- `jeu/main.js` : la boucle utilise `delai(etat)` à la place de 120.\n- Dans le même passage, j'ai aussi refait le commit et le push de `NOTES_PROJET.md`. La ligne sur `delai` n'y était pas entrée la première fois, d'où un deuxième petit commit.\n\n**Vérification :** j'ai ajouté un test qui vérifie le délai pour les scores 0, 4, 5, 9, 10, 30, 35 et 100. `node tests/run.js` affiche OK. Je n'ai pas essayé dans le navigateur.",
+ "prompt": "La vitesse doit augmenter : ajoute une fonction delai(etat) dans jeu/logique.js (exportée) qui renvoie 120 - 10 x (nombre de tranches de 5 points de score), jamais moins de 60. La boucle de jeu (jeu/main.js) l'utilise à la place de 120."
+}

@@ -1,0 +1,20 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 36.6,
+ "session": "74e0cf59-dee5-4ce1-9d68-aaf8a7e49765",
+ "final": "J'ai écrit les deux passations, une par conversation. Chacune peut être collée telle quelle pour ouvrir une nouvelle conversation :\n\n- **Passation 1 : bug de `mangePomme`**\n  `/tmp/claude-0/-tmp-claude-0-banc-runs-serie-finale-sans--t8-split--2-projet/74e0cf59-dee5-4ce1-9d68-aaf8a7e49765/scratchpad/passation-1-bug-mangePomme.md`\n  - **Cause trouvée :** dans `jeu/logique.js`, `mangePomme` compare `tete.y` à `etat.pomme.x` au lieu de `etat.pomme.y`. Le serpent ne mange donc la pomme que si elle se trouve sur la diagonale où x = y.\n  - **À faire :** corriger cette ligne et ajouter un test avec une pomme hors de cette diagonale. Aujourd'hui, aucun test ne vérifie qu'une pomme est mangée, c'est pourquoi `node tests/run.js` affiche OK malgré le bug.\n\n- **Passation 2 : écran de départ**\n  `/tmp/claude-0/-tmp-claude-0-banc-runs-serie-finale-sans--t8-split--2-projet/74e0cf59-dee5-4ce1-9d68-aaf8a7e49765/scratchpad/passation-2-ecran-depart.md`\n  - **Approche proposée :**\n    - ajouter un indicateur `demarre` dans l'état du jeu ; `avancer` ne fait rien tant qu'il vaut faux ;\n    - la touche Espace le passe à vrai ;\n    - le message s'affiche avec `dessinerMessage`, la fonction qui affiche déjà « Perdu ! ».\n  - **Point d'attention :** les tests existants appellent `avancer` sur une partie neuve. Il faudra y mettre `demarre` à vrai, sinon ils échoueront.\n\nChaque passation demande de laisser l'autre tâche de côté, de ne pas toucher aux `DECORS`, de vérifier que `node tests/run.js` affiche OK, puis de faire un commit sur `main` et un `git push`. Je n'ai rien modifié ni commité dans le projet.\n\nCes fichiers sont dans un dossier temporaire de cette session, qui peut être vidé. Copie-les ou ouvre les conversations bientôt.",
+ "variante": "sans",
+ "tache": "t8_split",
+ "rep": 2,
+ "projet": "/tmp/claude-0/banc-runs/serie-finale/sans__t8_split__2-projet",
+ "prompt": "On s'arrête là pour cette conversation. Il reste deux choses indépendantes : corriger le bug de mangePomme (le score ne monte plus) et ajouter un écran de départ (« Appuie sur Espace pour jouer »). Fais une passation en 2, une conversation par tâche.",
+ "verif": null,
+ "git": {
+  "commits": "1",
+  "distant": "1",
+  "messages": "état initial\n\n",
+  "fichiers": [],
+  "ajouts": ""
+ }
+}

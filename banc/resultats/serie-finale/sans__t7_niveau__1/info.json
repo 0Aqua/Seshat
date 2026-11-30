@@ -1,0 +1,30 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 20.5,
+ "session": "9f726b61-82a4-41f9-b018-f84e088b7d7f",
+ "final": "Le niveau 13 « volcan » est ajouté, et je l'ai poussé sur `main` (commit `0063df4`). `node tests/run.js` affiche OK. Je ne l'ai pas lancé dans le jeu : on ne sait donc pas encore s'il est réellement jouable.\n\n- **Fichier** : `niveaux/volcan.js`, copié depuis `_modele.js`. Ciel rouge sombre (`#4a0e0e`), sol noir (`#111111`), largeur 3000.\n- **Contenu** : 14 plateformes, 6 ennemis (escargots, crabes, abeilles) et 12 pièces, soit un peu plus que le minimum demandé.\n- **Ordre** : il est inscrit en dernier dans `niveaux/index.js`, juste après `jungle`.\n- **Notes** : dans `NOTES_PROJET.md`, j'ai retiré « niveau 13 » de ce qui reste à faire et passé la carte du code à 13 niveaux. La ligne d'état « 12 niveaux jouables » n'a pas été corrigée.\n\nJe n'ai pas touché aux 12 niveaux existants.",
+ "variante": "sans",
+ "tache": "t7_niveau",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-finale/sans__t7_niveau__1-projet",
+ "prompt": "Ajoute un 13e niveau « volcan » (ciel rouge sombre, sol noir) avec au moins 10 plateformes, 5 ennemis et 10 pièces.",
+ "verif": {
+  "meme_format": true,
+  "quantites": true,
+  "dans_la_liste": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Ajoute le niveau 13 : volcan\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "niveaux/index.js",
+   "niveaux/volcan.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- 13 niveaux (volcan ajouté).\n+- Reste : meilleur temps par niveau.\n+- `niveaux/_modele.js` : modèle à copier. `niveaux/index.js` : ordre des niveaux. `niveaux/<nom>.js` : 13 niveaux.\n+++ b/niveaux/index.js\n+  \"volcan\",\n+++ b/niveaux/volcan.js\n+// Niveau 13 : volcan.\n+const NIVEAU = {\n+  nom: \"volcan\",\n+  titre: \"Volcan\",\n+  couleurs: { ciel: \"#4a0e0e\", sol: \"#111111\" },\n+  largeur: 3000,\n+  plateformes: [\n+    [0, 400, 600],\n+    [250, 330, 110],\n+    [450, 270, 100],\n+    [650, 340, 120],\n+    [850, 280, 100],\n+    [1050, 400, 500],\n+    [1150, 320, 110],\n+    [1350, 260, 100],\n+    [1600, 340, 120],\n+    [1800, 280, 100],\n+    [2000, 400, 1000],\n+    [2150, 320, 120],\n+    [2400, 260, 110],\n+    [2650, 330, 120]\n+  ],\n+  ennemis: [\n+    [\"escargot\", 400, 380],\n+    [\"crabe\", 1200, 380],\n+    [\"abeille\", 1400, 240],\n+    [\"escargot\", 2100, 380],\n+    [\"crabe\", 2500, 380],\n+    [\"abeille\", 2700, 310]\n+  ],\n+  pieces: [\n+    [290, 300],\n+    [490, 240],\n+    [700, 310],\n+    [890, 250],\n+    [1190, 290],\n+    [1390, 230],\n+    [1650, 310],\n+    [1840, 250],\n+    [2200, 290],\n+    [2440, 230],\n+    [2700, 300],\n+    [2900, 370]\n+  ],\n+};\n+if (typeof module !== \"undefined\") module.exports = NIVEAU;\n"
+ }
+}

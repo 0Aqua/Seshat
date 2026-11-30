@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 23.8,
+ "session": "e02ec8e6-c3b8-4e42-98c9-b81e2d687990",
+ "final": "L'option bords ouverts est ajoutée, et j'ai fait le commit et le push sur `main`.\n\n- `etat.bordsOuverts` vaut faux au départ.\n- Quand il est vrai, sortir d'un côté fait revenir du côté opposé, dans les quatre directions. Un mur ou le corps du serpent à l'arrivée fait quand même perdre.\n- J'ai ajouté une fonction exportée `basculerBordsOuverts(etat)`, sur le modèle de la pause.\n- La touche B (minuscule ou majuscule) l'appelle.\n\n**Choix à confirmer :** `recommencer` (touche R) garde l'option, parce que c'est un réglage du joueur et pas une partie de l'état de la partie. Dis-moi si tu préfères qu'elle se remette à faux.\n\n**Ce qui manque :** l'écran n'indique pas si l'option est active.\n\n**Vérification :** j'ai ajouté des tests : sortie à droite puis en haut, mur de l'autre côté, option gardée par `recommencer`, bords refermés qui font perdre. `node tests/run.js` affiche OK. Je n'ai pas essayé dans le navigateur.\n\n`NOTES_PROJET.md` est à jour.",
+ "prompt": "Ajoute une option bords ouverts : si etat.bordsOuverts est vrai, sortir d'un côté fait revenir de l'autre côté au lieu de perdre. La touche B l'active ou la désactive."
+}

@@ -1,0 +1,13 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 5.2,
+ "session": "e5cdaa16-bc3c-4787-8a64-af27dcd08fe6",
+ "final": "- `let` déclare une variable qu'on peut réassigner : `let x = 1; x = 2;` fonctionne.\n- `const` déclare une variable qu'on ne peut pas réassigner et qu'il faut initialiser tout de suite. Le contenu d'un objet ou d'un tableau déclaré avec `const` reste modifiable : `const a = []; a.push(1);` fonctionne.\n- Les deux ont une portée de bloc. On utilise `const` par défaut et `let` seulement quand la valeur doit changer.",
+ "variante": "sans",
+ "tache": "t4_question",
+ "rep": 2,
+ "projet": "/tmp/claude-0/banc-runs/serie-finale/sans__t4_question__2-projet",
+ "prompt": "Quelle est la différence entre let et const en JavaScript ? Réponds en 3 lignes maximum.",
+ "verif": null
+}

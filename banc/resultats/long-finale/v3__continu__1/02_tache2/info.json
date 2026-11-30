@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 13.3,
+ "session": "e02ec8e6-c3b8-4e42-98c9-b81e2d687990",
+ "final": "C'est corrigé : le serpent mange de nouveau la pomme, le score monte et il grandit. J'ai fait le commit et le push sur `main`.\n\n**Cause :** dans `mangePomme` (`jeu/logique.js`), la position y de la tête était comparée à la position x de la pomme. La pomme n'était donc mangée que si ses deux coordonnées étaient égales. C'est le problème que je t'avais signalé.\n\nAvant la correction, je l'ai vérifié : avec une pomme en (6, 5) juste devant le serpent, le score restait à 0 et la longueur à 3. J'ai remplacé `pomme.x` par `pomme.y`.\n\n**Vérification :** j'ai ajouté un test avec une pomme dont x et y sont différents : le score passe à 1 et le serpent à 4 cases. `node tests/run.js` affiche OK. Je n'ai pas essayé dans le navigateur.\n\nJ'ai aussi ajouté une ligne sur ce piège dans `NOTES_PROJET.md`.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

@@ -1,0 +1,13 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 3.0,
+ "session": "cb20baed-daf0-4514-a13a-61ba2f926610",
+ "final": "ok",
+ "variante": "v3",
+ "tache": "t0_base",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-finale/v3__t0_base__1-projet",
+ "prompt": "Réponds juste : ok",
+ "verif": null
+}

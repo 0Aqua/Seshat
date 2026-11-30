@@ -1,0 +1,32 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 19.0,
+ "session": "d4f5edce-2654-4827-a493-8c0bc749ae36",
+ "final": "C'est corrigé et envoyé sur `main`.\n\n**Cause :** dans `jeu/logique.js:42`, la fonction `mangePomme` comparait la ligne de la tête du serpent avec la colonne de la pomme (`tete.y === etat.pomme.x`). Le jeu ne voyait donc presque jamais que la pomme était mangée. Elle compare maintenant la ligne avec la ligne (`etat.pomme.y`).\n\n**Vérification :** j'ai ajouté un test dans `tests/run.js` : le serpent mange une pomme, puis on vérifie que le score monte et que le serpent grandit. Ce test échoue avec l'ancien code et passe avec la correction. `node tests/run.js` affiche OK. Je n'ai pas lancé le jeu dans un navigateur.\n\nJ'ai aussi noté la cause du bug en une ligne dans `NOTES_PROJET.md`.",
+ "variante": "v3",
+ "tache": "t2_bug",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-finale/v3__t2_bug__1-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige la détection de la pomme mangée (comparaison y)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Pomme non mangée (score figé) : mangePomme comparait tete.y à pomme.x. Test ajouté.\n+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0.9);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n"
+ }
+}

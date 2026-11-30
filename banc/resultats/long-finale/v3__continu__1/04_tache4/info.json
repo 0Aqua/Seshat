@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 21.5,
+ "session": "e02ec8e6-c3b8-4e42-98c9-b81e2d687990",
+ "final": "Le meilleur score est ajouté et s'affiche en haut à gauche, à côté du score : « Score : 3   Meilleur : 5 ». J'ai fait le commit et le push sur `main`.\n\n- `etat.meilleur` vaut 0 au départ. Dès que le score le dépasse en mangeant une pomme, il prend la valeur du score.\n- `recommencer` (touche R) le garde.\n- Pour l'affichage, j'ai seulement modifié `dessinerScore` dans `jeu/dessin.js`. Les décors n'ont pas changé.\n\n**Vérification :** j'ai ajouté des tests : le meilleur ne bouge pas quand le score l'égale, il suit le score dès qu'il le dépasse, et il reste après `recommencer`. `node tests/run.js` affiche OK. Je n'ai pas ouvert le jeu dans le navigateur pour voir l'affichage.\n\nLe meilleur score n'est pas sauvegardé : il repart à 0 quand on recharge la page. Je l'ai noté dans `NOTES_PROJET.md`.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}

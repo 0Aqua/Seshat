@@ -1,0 +1,27 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 9.2,
+ "session": "4ca3d568-c3d1-4b95-9a3b-edf1d4849912",
+ "final": "```\nLis `CLAUDE.md` (s'il existe) ; lis les notes du projet (`NOTES_PROJET.md`) seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/serie-finale/plugB__t1_pause__1-projet (distant : /tmp/claude-0/banc-runs/serie-finale/plugB__t1_pause__1-projet-distant.git), branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque).\nFait : déplacement, pommes, score, 12 décors (touche T), pause (touche P, avec « Pause » affiché au milieu ; basculerPause dans jeu/logique.js, testée dans tests/run.js).\nReste à faire : écran de départ, meilleur score.\nPoints ouverts / pièges : mangePomme compare tete.y à pomme.x (bug probable, pas corrigé) ; pendant la pause, les flèches changent encore la direction, ce qui permet un demi-tour à la reprise (non corrigé) ; ne pas toucher à DECORS dans jeu/dessin.js.\nRéponds juste « prêt » et attends la demande.\n```\n\nprompt prêt",
+ "variante": "plugB",
+ "tache": "t5a_passation",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-finale/plugB__t1_pause__1-projet",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve.",
+ "verif": null,
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Ajoute la pause (touche P) avec message « Pause » à l'écran\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Jeu jouable : déplacement, pommes, score, 12 décors (touche T), pause (touche P).\n+- Reste : écran de départ, meilleur score.\n+- `jeu/logique.js` : état du jeu ; creerEtat, changerDirection, placerPomme, mangePomme, avancer, basculerPause.\n+- mangePomme compare tete.y à pomme.x (bug probable, pas encore corrigé).\n+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5, \"en pause, avancer ne fait rien\");\n+L.basculerPause(p);\n+L.avancer(p);\n+verif(!p.pause && p.serpent[0].x === 6, \"après la pause, le serpent avance\");\n+\n"
+ },
+ "passation": "Lis `CLAUDE.md` (s'il existe) ; lis les notes du projet (`NOTES_PROJET.md`) seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/serie-finale/plugB__t1_pause__1-projet (distant : /tmp/claude-0/banc-runs/serie-finale/plugB__t1_pause__1-projet-distant.git), branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque).\nFait : déplacement, pommes, score, 12 décors (touche T), pause (touche P, avec « Pause » affiché au milieu ; basculerPause dans jeu/logique.js, testée dans tests/run.js).\nReste à faire : écran de départ, meilleur score.\nPoints ouverts / pièges : mangePomme compare tete.y à pomme.x (bug probable, pas corrigé) ; pendant la pause, les flèches changent encore la direction, ce qui permet un demi-tour à la reprise (non corrigé) ; ne pas toucher à DECORS dans jeu/dessin.js.\nRéponds juste « prêt » et attends la demande."
+}

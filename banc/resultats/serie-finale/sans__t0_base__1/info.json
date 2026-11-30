@@ -1,0 +1,13 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 2.6,
+ "session": "57e75049-8c09-4900-9128-9372aee79f99",
+ "final": "ok",
+ "variante": "sans",
+ "tache": "t0_base",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-finale/sans__t0_base__1-projet",
+ "prompt": "Réponds juste : ok",
+ "verif": null
+}

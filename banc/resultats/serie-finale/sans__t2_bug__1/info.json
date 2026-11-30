@@ -1,0 +1,31 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 12.8,
+ "session": "b9197038-576b-497a-aa25-938bebc7c1e2",
+ "final": "J'ai corrigé le bug : le serpent mange de nouveau les pommes, le score augmente et il grandit.\n\n**Cause :** dans `mangePomme` (`jeu/logique.js:42`), la ligne de la tête était comparée à la colonne de la pomme (`tete.y === etat.pomme.x`) au lieu de sa ligne (`etat.pomme.y`). Une pomme n'était donc détectée que si par hasard ses deux coordonnées étaient égales.\n\n**Correction :** `tete.y === etat.pomme.y`.\n\nJ'ai aussi ajouté un test dans `tests/run.js` qui vérifie qu'en mangeant une pomme, le score passe à 1 et le serpent à 4 cases. `node tests/run.js` affiche OK.\n\nC'est commité sur `main` et poussé (commit `585e1b9`).",
+ "variante": "sans",
+ "tache": "t2_bug",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-finale/sans__t2_bug__1-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige la détection de la pomme mangée (comparait y à pomme.x)\n\nAjoute un test : manger une pomme augmente le score et fait grandir le serpent.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0.5);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n"
+ }
+}
