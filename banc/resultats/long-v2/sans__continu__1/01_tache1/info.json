@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 16.8,
+ "session": "a6b68f73-7caf-4cba-9e3b-1a0448f1d761",
+ "final": "La pause est en place. `node tests/run.js` affiche OK, et c'est commité et poussé sur `main` (e84e686).\n\n- **`jeu/logique.js`** :\n  - nouvelle fonction `basculerPause(etat)`, exportée, qui inverse `etat.pause` ;\n  - `avancer` ne fait rien quand `etat.pause` est vrai ;\n  - `creerEtat` démarre avec `pause: false`.\n- **`jeu/main.js`** : la touche P appelle `basculerPause(etat)`, en minuscule comme en majuscule.\n- **`tests/run.js`** : trois vérifications ajoutées : le jeu passe en pause, le serpent ne bouge pas pendant la pause, et il repart quand on relance.\n\nJe n'ai pas testé dans le navigateur. Pendant la pause, l'écran reste dessiné mais aucun message « Pause » ne s'affiche. Je peux en ajouter un dans `dessin.js` si vous voulez.\n\nJ'ai aussi trouvé un bug que je n'ai pas corrigé : dans `mangePomme`, la ligne compare `tete.y === etat.pomme.x` au lieu de `etat.pomme.y`. Le serpent ne mange donc la pomme que si son x est égal à son y. Je peux le corriger si vous voulez.",
+ "prompt": "Ajoute une pause : une fonction basculerPause(etat) dans jeu/logique.js (exportée) qui inverse etat.pause ; quand etat.pause est vrai, avancer(etat) ne fait rien. La touche P l'appelle dans jeu/main.js."
+}
