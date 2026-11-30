@@ -1,6 +1,6 @@
 ---
 name: passation
-description: Passation vers une nouvelle conversation. À utiliser quand l'utilisateur tape /passation, /npassation ou une faute de frappe proche (/pasation, /passassion, /pass, /npass, /handoff) ou dit « passation », « nouvelle passation », « fais la passation », ou quand les règles de base conseillent une passation et que l'utilisateur accepte.
+description: Passation vers une nouvelle conversation. À utiliser quand l'utilisateur tape /passation, /npassation ou une faute de frappe proche (/pasation, /passassion, /pass, /npass, /handoff) ou dit « passation », « nouvelle passation », « fais la passation », ou « passation en 2 » / « sépare X et Y » (split), ou quand les règles de base conseillent une passation et que l'utilisateur accepte.
 ---
 
 # Passation
@@ -15,6 +15,10 @@ passation ». Alors tout faire dans l'ordre, sans question (sauf vrai blocage, e
    Dépôt : … , branche : … . Fait : … (1 ligne). Reste : … (1 ligne). Réponds juste « prêt » et attends la demande. »
    Puis dire ici seulement « passation faite ». Sinon : donner ce message dans un bloc à part, prêt à coller.
 Sans projet (pas de dépôt) : sauter 2 à 4 et enlever du message ce qui ne sert pas (dépôt, branche, notes).
+
+**Variante split** (« passation en 2 », « sépare X et Y », `/passation split`) : étapes 1 à 4 une seule fois, puis un
+message par tâche (étape 5 pour chacun ; sans outil, un bloc prêt à coller par tâche), chacun avec seulement son Fait et
+son Reste. Fichiers touchés par les deux tâches : les citer dans chaque message pour éviter de se marcher dessus.
 
 **Variante `/npassation`** (n = nouvelle ; aussi `/npasation`, `/npass`, « nouvelle passation ») : étapes 1 à 4 pareilles,
 mais à l'étape 5 ne PAS créer de conversation : donner, dans un bloc à part prêt à coller, un prompt qui suffit seul

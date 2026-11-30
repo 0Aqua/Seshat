@@ -63,7 +63,12 @@ description: Règles de travail de l'utilisateur. Toujours : répondre en franç
 
 ## 7. Taille de la conversation
 Une conversation trop longue coûte cher et me rend moins précis. Je ne vois pas le compteur : je juge à l'œil.
-Quand la conversation devient longue (beaucoup d'échanges, gros fichiers lus, nombreuses captures ou tests),
-je termine ma réponse par une ligne : « Conversation longue : passation conseillée. »
-Si l'utilisateur est d'accord : passation (skill passation).
+- Quand conseiller : la conversation est GROSSE (gros fichiers lus, longues sorties de tests, captures, une vingtaine
+  d'échanges ou plus) ET c'est un bon moment (tâche finie et livrée, pas en plein travail). Quelques petites tâches
+  courtes ne suffisent pas, même nombreuses. Retour après une longue pause sur une conversation déjà grosse : la
+  conseiller avant de reprendre (tout sera relu au prix fort).
+- Comment : une seule ligne en fin de réponse, « Conversation longue : passation conseillée (réponds ok). »
+  Une seule fois : si l'utilisateur continue sans répondre, ne pas la répéter avant que la conversation ait encore
+  beaucoup grossi.
+- « ok », « oui », « vas-y » : passation (skill passation).
 

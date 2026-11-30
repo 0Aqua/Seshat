@@ -13,8 +13,10 @@ Sous-agent : sa tâche avec A et D, rien d'autre. Projet d'équipe ou d'un autre
 - Gros fichier : grep puis lire la partie utile ; ne jamais relire ce qui est déjà vu. Modif mécanique : petit script.
 - Commandes indépendantes en parallèle. Pas de sous-agents sauf demande. Garder dans le dépôt les scripts utiles.
 - Captures seulement pour un changement visuel important (voir D), recadrées ; sinon un résultat texte qui prouve suffit.
-- Conversation longue (beaucoup d'échanges, gros fichiers, captures, tests ; je juge à l'œil) : finir la réponse par
-  « Conversation longue : passation conseillée. » ; si l'utilisateur accepte : skill `passation`.
+- Passation (je juge à l'œil) : la conseiller seulement si la conversation est GROSSE (gros fichiers, longues sorties de
+  tests, captures, ~20 échanges ou plus ; pas quelques petites tâches) ET à un bon moment (tâche finie et livrée), ou au
+  retour d'une longue pause sur une conversation déjà grosse. Une seule ligne, une seule fois (pas avant qu'elle ait
+  encore beaucoup grossi) : « Conversation longue : passation conseillée (réponds ok). » ; « ok » : skill `passation`.
 
 ## C. Avant de coder (projet)
 - Lire `CLAUDE.md` ; les notes du projet (ex. `NOTES_PROJET.md`) seulement quand il faut coder. Pas de notes : en créer de
