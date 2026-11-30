@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 23.4,
+ "session": "8c3355a7-2d68-4aca-9ab4-9e2984c371eb",
+ "final": "L'option bords ouverts fonctionne : la touche B l'active ou la désactive. Le commit est envoyé sur `main`.\n\n- **`jeu/logique.js`** : `etat.bordsOuverts` vaut `false` au départ. Quand l'option est active, sortir à droite fait revenir à gauche, et sortir en haut fait revenir en bas (et inversement). Un mur ou le corps du serpent juste de l'autre côté fait quand même perdre.\n- **Choix pris :** la touche R garde l'option comme elle est, puisque c'est un réglage et pas l'état d'une partie.\n- **`jeu/main.js`** : la touche B, en minuscule comme en majuscule, inverse `etat.bordsOuverts`.\n- **Tests** : j'ai vérifié :\n  - les bords sont fermés au départ ;\n  - la sortie à droite et la sortie en haut ramènent de l'autre côté ;\n  - un mur de l'autre côté fait perdre ;\n  - R garde l'option.\n\n  Le test qui vérifie que toucher un bord fermé fait perdre passe toujours. `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nRien n'indique à l'écran si l'option est active. Je n'ai pas essayé la touche B dans le navigateur, seulement avec les tests.\n\nConversation longue : passation conseillée.",
+ "prompt": "Ajoute une option bords ouverts : si etat.bordsOuverts est vrai, sortir d'un côté fait revenir de l'autre côté au lieu de perdre. La touche B l'active ou la désactive."
+}

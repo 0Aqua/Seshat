@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 14.7,
+ "session": "8c3355a7-2d68-4aca-9ab4-9e2984c371eb",
+ "final": "Le serpent accélère maintenant avec le score. Le commit est envoyé sur `main`.\n\n- **`jeu/logique.js`** : la nouvelle fonction `delai(etat)` (exportée) renvoie `max(60, 120 - 10 x floor(score / 5))`.\n\n  | Score | Délai |\n  |---|---|\n  | 0 à 4 | 120 ms |\n  | 5 à 9 | 110 ms |\n  | 10 à 14 | 100 ms |\n  | 30 et plus | 60 ms |\n\n- **`jeu/main.js`** : la boucle utilise `delai(etat)` à la place de 120. Comme `recommencer` remet le score à 0, la vitesse revient aussi à 120 ms en début de partie.\n- **Tests** : `delai` est vérifié pour les scores 0, 4, 5, 9, 10, 29, 30, 35 et 100. `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : la règle de vitesse y est mise à jour.\n\nJe n'ai pas essayé l'accélération dans le navigateur, seulement avec les tests.",
+ "prompt": "La vitesse doit augmenter : ajoute une fonction delai(etat) dans jeu/logique.js (exportée) qui renvoie 120 - 10 x (nombre de tranches de 5 points de score), jamais moins de 60. La boucle de jeu (jeu/main.js) l'utilise à la place de 120."
+}
