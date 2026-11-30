@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 17.8,
+ "session": "8c3355a7-2d68-4aca-9ab4-9e2984c371eb",
+ "final": "J'ai corrigé le bug : le serpent mange de nouveau les pommes, le score monte et il grandit. Le commit est envoyé sur `main`.\n\n- **Cause :** dans `jeu/logique.js`, `mangePomme` comparait la ligne de la tête à la colonne de la pomme (`tete.y === etat.pomme.x`). Le jeu ne voyait presque jamais que la pomme était mangée. J'ai mis `etat.pomme.y` à la place.\n- **Preuve :** j'ai ajouté un test. Le serpent avance jusqu'à la pomme ; on vérifie que le score monte, qu'il grandit et qu'une nouvelle pomme apparaît. Ce test échoue sans la correction et passe avec elle. `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : j'ai noté ce piège pour éviter de le refaire.\n\nJe n'ai pas essayé dans le navigateur, seulement avec les tests.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

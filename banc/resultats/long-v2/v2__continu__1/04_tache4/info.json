@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 34.0,
+ "session": "8c3355a7-2d68-4aca-9ab4-9e2984c371eb",
+ "final": "Le meilleur score fonctionne et s'affiche à côté du score. Le commit est envoyé sur `main`.\n\n- **`jeu/logique.js`** :\n  - `etat.meilleur` commence à 0. Dans `avancer`, quand le score dépasse le meilleur, le meilleur prend sa valeur.\n  - J'ai aussi corrigé `recommencer`. Sans ce changement, le nouveau `meilleur: 0` de départ aurait effacé le meilleur score à chaque partie relancée. Maintenant, il le garde.\n- **`jeu/dessin.js`** : le texte en haut à gauche affiche maintenant « Score : 3    Meilleur : 12 ». Je n'ai pas touché aux `DECORS`.\n- **Tests** : j'en ai ajouté quatre :\n  - le meilleur score commence à 0 ;\n  - il suit le score quand celui-ci le dépasse ;\n  - il ne baisse pas ;\n  - R le garde après une partie jouée.\n\n  `node tests/run.js` affiche OK.\n- **Vérifié dans Chrome** : j'ai pris une capture de l'affichage et le texte est bien lisible.\n\nLe meilleur score est perdu si on recharge la page, car il n'est pas enregistré. `NOTES_PROJET.md` est à jour.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}
