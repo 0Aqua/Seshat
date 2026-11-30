@@ -7,7 +7,7 @@ claude.ai, and a test bench that measures every claimed effect, costs included. 
 [![MIT license](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 ![Version](https://img.shields.io/badge/plugin-0.4.0-257de0)
 ![Language](https://img.shields.io/badge/replies-in%20your%20language-f47230)
-![Measured](https://img.shields.io/badge/measured-295%20conversations-6b6b6b)
+![Measured](https://img.shields.io/badge/measured-325%20conversations-6b6b6b)
 
 | Project notes up to date | Commit and push done | Cost of a long working day |
 |---|---|---|
@@ -16,9 +16,11 @@ claude.ai, and a test bench that measures every claimed effect, costs included. 
 Each task costs a little more (+8 % with the plugin); a long day costs much less. Details in [Results](#results) and in
 the full report: [English](docs/REPORT.md) ([PDF](docs/REPORT.pdf)) · [Français](docs/REPORT.fr.md) ([PDF](docs/REPORT.fr.pdf)).
 
-> **Measured version.** The figures on this page were measured with plugin 0.3.0 and skills v3, whose rules were
-> written in French. Plugin 0.4.0 and skills v4 carry the same rules in English; a check series is planned and its
-> results will be added here, favorable or not.
+> **English version checked.** The main figures were measured with plugin 0.3.0 and skills v3, whose rules were
+> written in French (2 runs per task). The current plugin 0.4.0 and skills v4 carry the same rules in English; a check
+> series (1 run per task) gives the same picture: replies in the user's language 20/20, extra cost +8 % (plugin) and
+> +16 % (skills), notes up to date 6/7 vs. 0/7 without rules. Details in the
+> [report, section 3](docs/REPORT.md#3-the-english-version-keeps-the-results).
 
 ## Installation
 
@@ -150,7 +152,7 @@ The full report details every measured version, the method and the results per t
 - Two runs per task for the measured versions (plugin 0.3.0, skills v3), one per case for the long chains. A gap of two or three points is
   not significant.
 - A single model measured, Opus 5.5.
-- The English version (plugin 0.4.0, skills v4) is not measured yet (see the note at the top).
+- The English version (plugin 0.4.0, skills v4) is measured with one run per task only (see the note at the top).
 - Daily gains are simulated, not measured end to end. Claude judges the handoff moment without seeing the token
   counter; the simulation assumes it judges well.
 - The plugin adds about $0.015 to a simple question: its rules are loaded even when nothing is coded.

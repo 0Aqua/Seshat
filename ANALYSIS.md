@@ -149,5 +149,11 @@ Rechecked (series-mixed-seshat, 3 conversations): rules loaded, skill closed wit
 All rule texts translated to English, with the same content; the language rule becomes "reply in the user's
 language". Header: "Seshat work rules (plugin)", quoted in the `work-rules` skill description. Skills renamed
 `work-rules`, `handoff`, `project-structure`; the French triggers (`/passation`, `/npassation`, "passation") still
-work. Not measured yet: a short series (no rules / v4 / plugin 0.4.0, `--rep 1`) is planned, compared with
-series-final. Main point to check: replies still in French when the user writes in French.
+work.
+
+Measurement (bench/results/series-english, 30 conversations, 1 run per task, own "no rules" reference): all tasks
+passed; replies in French 10/10 for v4 and for the plugin (no rules: 9/10, one reply in English); extra cost +16 % (v4;
+v3: +20 %) and +8 % (plugin 0.4.0; 0.3.0: +8 %); steps 4.2 and 4.0; commit + push 7/7; split 1/1. Notes up to date
+6/7 each (no rules: 0/7): the plugin did not note a bug with a simple cause (t6_muet; the rule asks for non-obvious
+causes), the skills did not note the new `--csv` option (t3_csv; a real miss). With a single run, not a significant
+gap with v3 (14/14); no rule was changed after the series.

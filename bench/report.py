@@ -134,7 +134,7 @@ def main():
     res = mesurer()
     barres_h(res, lambda r: r["surcout"], "Extra cost per task, vs. \"no rules\" on the same day",
              "% extra cost (lower = better)", "extra-cost.png", lambda v: f"{v:+.0f} %")
-    sans_notes = res[-1]["notes_sans"]
+    sans_notes = next(r for r in res if r["nom"] == "Plugin 0.3.0")["notes_sans"]  # référence à 2 essais par tâche
     barres_h(res, lambda r: 100 * r["notes"][0] / r["notes"][1], "Project notes kept up to date",
              "% of coding tasks (higher = better)", "notes.png", lambda v: f"{v:.0f} %",
              ref=100 * sans_notes[0] / sans_notes[1])

@@ -1,7 +1,7 @@
 # Notes du projet Seshat
 
 ## État
-- PRÊT, branche `anglais` (fusion dans main en attente de l'accord de l'utilisateur) : tout traduit en anglais (skills v4 work-rules/handoff/
+- FAIT (déc. 2026, fusionné dans main) : tout traduit en anglais (skills v4 work-rules/handoff/
   project-structure, plugin 0.4.0 avec rules/rules.md, README, ANALYSE, docs/REPORT.md + REPORT.fr.md et leurs PDF,
   graphiques). Règle de langue : « reply in the user's language ». /passation et /npassation gardés comme déclencheurs.
   En-tête du hook « Seshat work rules (plugin) » = cité dans la description de work-rules (ne pas changer l'un sans l'autre).
@@ -11,20 +11,19 @@
   PDF : make_pdf.py colore chaque ligne (ou colonne si 1re colonne « Version ») : vert foncé = meilleur, rouge = pire.
   L'utilisateur a déjà importé les skills v4 sur claude.ai (ils attendent l'en-tête anglais du plugin 0.4.0).
   CLAUDE.md, notes et contenu du code du banc restent en français ; noms de dossiers, fichiers, séries et options en anglais (bench/, results/, run.py, --variants, --name...). Identifiants dans les données gardés (variantes sans/plugB, tâches t1_pause..., colonnes des CSV, projets de test). L'ancien nom du projet n'est plus cité nulle part (demande).
-- RESTE : série courte `python3 bench/run.py --variants sans,v4,plugB --rep 1 --name series-english` (~30 conv., ~5 $
-  au prix public, environ 1 h ; à lancer seulement quand la limite est remise à zéro ET avec l'accord de l'utilisateur ;
-  une 1re tentative a été arrêtée car trop gourmande). Puis analyze.py, report.py (lignes v4/0.4.0 déjà prévues),
-  remplir les marqueurs SECTION-ANGLAIS et LIGNES-ANGLAIS de REPORT.md (et les mêmes ajouts dans REPORT.fr.md), retirer l'encadré
-  « Measured version » du README si les chiffres tiennent, make_pdf.py, fusionner anglais -> main, push.
+- Mesuré : series-english (30 conv., --rep 1) : réponses en français 20/20 avec règles (sans : 9/10), surcoût v4 +16 %
+  (v3 +20 %), plugin 0.4.0 +8 % (0.3.0 +8 %), notes 6/7 chacun (plugin : t6_muet cause simple non notée ; v4 : t3_csv
+  option --csv non notée = vrai oubli). Publié dans README, REPORT.md/.fr.md partie 3, ANALYSIS.md. Règles non modifiées.
+- Reste possible : 2e essai de series-english (--start 2 --rep 2, copier d'abord les dossiers rep 1) pour confirmer les notes.
 - Utilisateur : laptop et fixe via navigateur (claude.ai/code = cloud, chat = skills) ; rien à installer sur les PC.
   Script de démarrage cloud (env Default) installe Seshat pour tous les dépôts. Licence MIT gardée (comme caveman, superpowers).
-  Reste à faire par l'utilisateur sur GitHub : description et topics (je n'ai pas le droit de modifier les réglages du dépôt).
-- Seshat : plugin plugins/seshat, installation `seshat@seshat`, dépôt 0Aqua/seshat (public). En-tête des règles du plugin : « Règles de travail Seshat (plugin) », cité tel quel dans la description du skill regles-de-travail (ne pas changer l'un sans l'autre). Revérifié : series-mixed-seshat.
+  Description et topics GitHub mis par l'utilisateur (vérifiés). Je n'ai pas le droit de modifier les réglages du dépôt.
+- Seshat : plugin plugins/seshat, installation `seshat@seshat`, dépôt 0Aqua/seshat (public). (L'ancien en-tête français, « Règles de travail Seshat (plugin) », vaut pour 0.3.0 / v3 ; revérifié : series-mixed-seshat.)
 - Mesuré (108 conversations, Opus 5.5) : skills d'origine / nettoyés / légers contre « sans ». Voir README, ANALYSIS.md, results/.
 - Mesuré aussi (nov. 2026) : v2 et plugin (bench/results/series-v2, 81 conv.) + test long (bench/results/long-v2). Chiffres dans README et ANALYSIS.md.
-- Skills installés sur claude.ai = v2 du dépôt (vérifié).
-- FINI : skills v3 + plugin 0.3.0 mesurés (series-final 60 conv., long-final 4 chaînes). Rapport : docs/REPORT.md, PDF par docs/make_pdf.py, graphiques par bench/report.py. L'utilisateur doit importer la v3 finale sur claude.ai (supprimer npassation).
-- Skills + plugin ensemble (cas réel : skills claude.ai synchronisés dans Claude Code) : description de regles-de-travail dit de ne pas l'ouvrir si les règles du plugin sont là. Testé (series-mixed, variante mixte) : skill jamais ouvert avec plugin, toujours ouvert sans. `.claude/settings.json` active le plugin pour les sessions de ce dépôt.
+- Skills installés sur claude.ai = v4 du dépôt (vérifié par la synchro, déc. 2026).
+- FINI : skills v3 + plugin 0.3.0 mesurés (series-final 60 conv., long-final 4 chaînes). Rapport : docs/REPORT.md, PDF par docs/make_pdf.py, graphiques par bench/report.py.
+- Skills + plugin ensemble (cas réel : skills claude.ai synchronisés dans Claude Code) : description du skill de règles (work-rules en v4) dit de ne pas l'ouvrir si les règles du plugin sont là. Testé (series-mixed, variante mixte) : skill jamais ouvert avec plugin, toujours ouvert sans. `.claude/settings.json` active le plugin pour les sessions de ce dépôt.
 - Simulation d'une journée : bench/simulation.py (résultats dans README et ANALYSIS.md).
 - Règle 7 refaite (v3 + plugin) : passation conseillée si conversation grosse ET bon moment (ou retour de pause), une seule ligne, une seule fois, « ok » suffit. Variante split ajoutée à passation. Case à cocher refusée (intrusive, n'économise rien) ; message de passation écrit d'avance refusé (gain faible, la passation fait aussi tests/notes/push).
 - Lancer une série est bloqué par le contrôle des permissions : attendre l'accord explicite de l'utilisateur (redemander).
