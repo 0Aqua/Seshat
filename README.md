@@ -1,88 +1,34 @@
 # Seshat
 
-**Des règles de travail en français pour coder avec Claude sans perdre le fil, mesurées sur près de 300 conversations.**
+Seshat donne à Claude une méthode de travail en français : vérifier avant d'annoncer qu'une tâche est finie, tenir les
+notes du projet à jour, livrer proprement, et passer à une conversation neuve au moment où elle coûte moins cher. Un
+plugin pour Claude Code, des skills pour claude.ai, et un banc de test qui mesure chaque effet annoncé, coûts compris.
 
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-2ea44f)](LICENSE)
 ![Version](https://img.shields.io/badge/plugin-0.3.0-257de0)
 ![Langue](https://img.shields.io/badge/langue-fran%C3%A7ais-f47230)
+![Mesures](https://img.shields.io/badge/mesur%C3%A9-295%20conversations-6b6b6b)
 
-Seshat donne à Claude des règles courtes et claires : parler simplement, vérifier avant de dire « fini », tenir les
-notes du projet à jour, livrer proprement, et passer à une conversation neuve au bon moment. Pensé pour les débutants,
-utile à tous. Chaque effet annoncé ici est mesuré, y compris ce qu'il coûte.
+| Notes du projet à jour | Commit et push faits | Surcoût d'une tâche courte |
+|---|---|---|
+| **14/14** avec Seshat, 4/14 sans | **14/14** avec Seshat, 12/14 sans | **+8 %** (plugin), +20 % (skills) |
 
-## En chiffres
+## Installation
 
-Mesuré sur le même banc de test que « sans règles », le même jour (Claude Code, Opus 5.5, prix public).
-
-| | Sans règles | Seshat (plugin) | Seshat (skills claude.ai) |
-|---|---|---|---|
-| Tâches réussies (tests cachés) | 12/12 | 12/12 | 12/12 |
-| Notes du projet tenues à jour | **4/14** | **14/14** | **14/14** |
-| Tests lancés avant de dire « fini » | 14/14 | 14/14 | 14/14 |
-| Commit et push faits | 12/14 | 14/14 | 14/14 |
-| Coût d'une tâche courte | référence | **+8 %** | **+20 %** |
-| Journée longue, passation au bon moment (simulation) | référence | -17 à -80 % | -14 à -79 % |
-
-Ce qu'il faut retenir :
-
-- **Sur une tâche courte, Seshat coûte un peu plus**, parce que Claude vérifie et note davantage. Il ne rend pas
-  chaque réponse moins chère.
-- **Sur une vraie journée, il fait économiser.** Une conversation qui grossit relit tout son historique à chaque
-  étape ; passer à une conversation neuve au bon moment coûte beaucoup moins cher. Les gains de 14 à 80 % sont simulés
-  à partir des mesures (calage à 2 % près), pas mesurés sur une journée réelle.
-- **Le travail reste suivi** : notes à jour à chaque fois, ce qui permet à la conversation suivante de repartir sans
-  tout relire.
-
-![Surcoût de toutes les versions](docs/graphiques/surcout.png)
-
-Rapport complet, avec toutes les versions, la méthode et les limites : **[docs/RAPPORT.md](docs/RAPPORT.md)**
-(aussi en [PDF](docs/RAPPORT.pdf)).
-
-## Ce que fait Seshat
-
-**Les règles**, données à Claude au début de chaque conversation (environ 1 800 tokens, mesuré) :
-
-| Thème | En pratique |
-|---|---|
-| Parler | français simple et court, jamais d'emoji, pas de question inutile |
-| Économiser | chercher dans les gros fichiers au lieu de tout lire, pas de sous-agent, captures seulement si utiles |
-| Avant de coder | lire `CLAUDE.md`, ne jamais toucher aux parties déclarées terminées, suivre exactement une référence |
-| Vérifier | lancer les tests, trouver la vraie cause d'un bug, dire honnêtement ce qui n'est pas testé |
-| Livrer | commit et push, notes du projet à jour, jamais de force-push |
-
-**La passation**, pour continuer dans une conversation neuve sans rien perdre :
-
-| Vous écrivez | Ce qui se passe |
-|---|---|
-| `/passation` | fin propre (tests, notes, commit, push), puis message de reprise pour la conversation suivante |
-| `/npassation` | pareil, avec un message complet pour une conversation qui ne connaît pas le projet |
-| « passation en 2 », « sépare X et Y » | une seule fin propre, puis un message par tâche, chacun limité à sa tâche |
-| « ok » après « Conversation longue : passation conseillée » | lance la passation |
-
-Claude conseille la passation de lui-même, en une ligne et une seule fois, quand la conversation est devenue grosse et
-que la tâche en cours est livrée. Sur quelques petites tâches, il ne la conseille pas : là, elle coûterait plus cher.
-
-**Le skill `architecture-projet`** : comment ranger un projet pour qu'une nouvelle conversation s'y retrouve en
-lisant peu.
-
-## Installer
-
-### Claude Code (recommandé)
-
-Dans Claude Code, une fois par ordinateur :
+**Claude Code**, une fois par ordinateur :
 
 ```
 /plugin marketplace add 0Aqua/seshat
 /plugin install seshat@seshat
 ```
 
-Le plugin reste ensuite actif dans toutes les conversations de cet ordinateur. Pour vérifier, demandez dans une
-nouvelle conversation : « quelles règles as-tu reçues au démarrage ? ».
+Le plugin reste actif dans toutes les conversations. Pour vérifier, demander dans une conversation neuve : « quelles
+règles as-tu reçues au démarrage ? » La réponse doit citer les « Règles de travail Seshat ».
 
-### Sessions cloud (claude.ai/code)
+<details>
+<summary>Sessions cloud (claude.ai/code)</summary>
 
-Chaque session démarre sur une machine neuve. Pour charger Seshat automatiquement dans un projet, ajoutez ce fichier
-`.claude/settings.json` au dépôt :
+Chaque session démarre sur une machine neuve. Pour un projet, ajouter au dépôt un fichier `.claude/settings.json` :
 
 ```json
 {
@@ -91,80 +37,136 @@ Chaque session démarre sur une machine neuve. Pour charger Seshat automatiqueme
 }
 ```
 
-Pour toutes les sessions d'un environnement cloud, mettez plutôt ces deux lignes dans son script de démarrage :
+Pour toutes les sessions d'un environnement, placer plutôt ces deux lignes dans son script de démarrage :
 
 ```
 claude plugin marketplace add 0Aqua/seshat
 claude plugin install seshat@seshat
 ```
 
-### Chat claude.ai
+</details>
 
-Le chat n'accepte pas les plugins : Seshat y existe en skills. Téléchargez les trois dossiers de
-[`skills-claude-ai/v3/`](skills-claude-ai/v3) (`regles-de-travail`, `passation`, `architecture-projet`), faites un zip
-de chacun, et importez-les dans la partie Skills des réglages de claude.ai.
+<details>
+<summary>Chat claude.ai (skills)</summary>
 
-Les skills coûtent plus que le plugin sur le code (+20 % contre +8 %) : Claude doit ouvrir le skill, ce qui ajoute
-une étape. Sur une simple question, le skill n'est pas ouvert (+5 % environ).
+Le chat n'accepte pas les plugins. Compresser séparément les trois dossiers de
+[`skills-claude-ai/v3/`](skills-claude-ai/v3) (`regles-de-travail`, `passation`, `architecture-projet`) et les importer
+dans la partie Skills des réglages de claude.ai.
 
-Skills et plugin ensemble ne posent pas de problème : dans Claude Code, le skill de règles reste fermé quand le plugin
-a déjà donné les règles (vérifié sur 10 conversations).
+Les skills sont synchronisés dans Claude Code. Avec le plugin installé, le skill de règles reste fermé : les règles
+sont déjà données (vérifié : jamais ouvert sur 8 conversations avec le plugin, toujours ouvert sans).
 
-## Comment c'est mesuré
+</details>
 
-Le dossier [`banc/`](banc) lance de vraies conversations Claude Code, neuves, chacune dans une copie neuve d'un projet :
+## Fonctionnement
 
-- 10 tâches précises sur 3 projets (un petit jeu, un outil Python, un jeu de 5 600 lignes) : ajouter une fonction,
-  corriger un bug, simple question, passation, reprise, passation en 2 ;
-- chaque résultat vérifié par des tests cachés et des scripts (notes, commit, push, emoji, langue) ;
-- chaque version comparée au « sans règles » du même jour ; coût calculé sur les tokens au prix public ;
-- aucun connecteur (Gmail, Context7...) dans les tests.
+Au démarrage de chaque conversation, le plugin donne à Claude un texte de règles d'environ 1 800 tokens, sans étape
+de lecture supplémentaire.
 
-Toutes les données brutes sont dans [`banc/resultats/`](banc/resultats) et [`resultats/`](resultats).
+| Domaine | Règles |
+|---|---|
+| Communication | français simple et court, pas d'emoji, une question seulement en cas de vrai blocage |
+| Économie | recherche ciblée dans les gros fichiers, pas de sous-agent, captures seulement pour un changement visuel |
+| Avant de coder | lecture de `CLAUDE.md`, parties terminées intouchables, référence suivie à l'identique |
+| Vérification | tests lancés, cause réelle d'un bug, compte rendu exact de ce qui est testé ou non |
+| Livraison | commit et push, notes du projet à jour, jamais de force-push |
 
-## Limites, honnêtement
+La **passation** clôt une conversation proprement (tests, notes, commit, push) et prépare la suivante :
 
-- **2 essais par tâche** pour les versions actuelles (3 pour les anciennes), 1 essai par cas pour les conversations
-  longues. Un écart de 2 ou 3 points n'est pas significatif.
-- **Un seul modèle testé** : Opus 5.5. Les proportions devraient tenir sur les autres, sans garantie.
-- **Les gains sur une journée sont simulés**, pas mesurés de bout en bout. La simulation suppose que Claude juge bien
-  le bon moment pour la passation ; il le fait « à l'œil », sans voir le compteur de tokens.
-- **Le plugin coûte environ 0,015 $ de plus sur une simple question** : ses règles sont données même quand on ne
-  code pas.
-- **Windows** : le plugin lit ses règles avec la commande `cat`, normalement disponible dans Claude Code sous Windows
-  (Git Bash), mais pas testé sur cette plateforme.
+| Commande | Effet |
+|---|---|
+| `/passation` | clôture, puis message de reprise pour la conversation suivante |
+| `/npassation` | clôture, puis message complet pour une conversation qui ne connaît pas le projet |
+| « passation en 2 » | clôture unique, puis un message par tâche quand le travail se sépare en deux |
+
+Claude propose la passation de lui-même, en une ligne et une seule fois, lorsque la conversation est devenue lourde et
+que la tâche en cours est livrée. Un « ok » suffit pour la lancer. Sur une série de petites tâches, il ne la propose
+pas : elle coûterait plus qu'elle ne rapporte.
+
+Le skill `architecture-projet` complète l'ensemble : il décrit comment ranger un projet pour qu'une conversation neuve
+le comprenne en lisant peu.
+
+## Résultats
+
+Chaque version est comparée à Claude sans règles, sur les mêmes tâches et le même jour (Claude Code, Opus 5.5, coût
+calculé au prix public).
+
+| Mesure | Sans règles | Plugin 0.3.0 | Skills v3 |
+|---|---|---|---|
+| Tâches réussies (tests cachés) | 12/12 | 12/12 | 12/12 |
+| Notes du projet tenues à jour | 4/14 | 14/14 | 14/14 |
+| Tests lancés avant de conclure | 14/14 | 14/14 | 14/14 |
+| Commit et push | 12/14 | 14/14 | 14/14 |
+| Passation en deux tâches réussie | 0/2 | 2/2 | 2/2 |
+| Coût moyen d'une tâche courte | 0,159 $ | 0,171 $ (+8 %) | 0,190 $ (+20 %) |
+| Simple question | 0,082 $ | 0,097 $ | 0,086 $ |
+
+![Surcoût de chaque version](docs/graphiques/surcout.png)
+
+**Sur une tâche courte, Seshat coûte plus cher.** Claude vérifie et note davantage. Le plugin limite ce surcoût à 8 %
+parce qu'il évite l'étape d'ouverture d'un skill ; chaque étape relit l'ensemble de la conversation.
+
+**Sur une journée de travail, il fait économiser.** Le coût d'une conversation grandit avec son historique, relu à
+chaque étape. Une passation au bon moment repart d'un contexte léger :
+
+| Journée simulée | Sans règles, une seule conversation | Plugin 0.3.0 | Skills v3 |
+|---|---|---|---|
+| 8 petites tâches | 0,86 $ | 0,82 $ (-4 %) | 0,86 $ (+1 %) |
+| 30 petites tâches | 3,85 $ | 3,18 $ (-17 %) | 3,31 $ (-14 %) |
+| 30 tâches, contexte +15 000 tokens chacune | 7,30 $ | 3,93 $ (-46 %) | 4,08 $ (-44 %) |
+| idem, avec 2 pauses de plus d'une heure | 10,99 $ | 4,42 $ (-60 %) | 4,56 $ (-58 %) |
+| 60 tâches, 3 pauses | 35,03 $ | 8,76 $ (-75 %) | 9,07 $ (-74 %) |
+
+Ces journées sont simulées par [`banc/simulation.py`](banc/simulation.py), calé sur des chaînes réelles de 8 tâches
+(écart de 2 % au plus). Elles supposent une passation faite au bon moment.
+
+Le [rapport complet](docs/RAPPORT.md) ([PDF](docs/RAPPORT.pdf)) détaille toutes les versions mesurées, la méthode et
+les résultats par tâche.
+
+## Limites
+
+- Deux essais par tâche pour les versions actuelles, un seul par cas pour les chaînes longues. Un écart de deux ou
+  trois points n'est pas significatif.
+- Un seul modèle mesuré, Opus 5.5.
+- Les gains sur une journée sont simulés, non mesurés de bout en bout. Claude juge le moment de la passation sans voir
+  le compteur de tokens ; la simulation suppose qu'il le juge bien.
+- Le plugin ajoute environ 0,015 $ à une simple question : ses règles sont chargées même quand rien n'est codé.
+- Le plugin lit ses règles avec `cat`, disponible sous Windows via Git Bash. Non testé sous Windows.
+
+## Méthode
+
+[`banc/`](banc) lance de vraies conversations Claude Code, chacune dans une copie neuve d'un projet : un petit jeu, un
+outil Python et un jeu de 5 600 lignes. Dix tâches précises couvrent l'ajout d'une fonction, la correction d'un bug,
+une simple question, la passation, la reprise et la passation en deux. Des tests cachés et des scripts vérifient chaque
+résultat (fonctionnement, notes, commit, push, langue, emoji). Aucun connecteur externe n'est actif pendant les tests.
+Les données brutes sont publiées dans [`banc/resultats/`](banc/resultats) et [`resultats/`](resultats).
+
+Reproduire une mesure (chaque conversation consomme de l'usage Claude, environ 0,10 à 0,40 $) :
+
+```
+python3 banc/lancer.py --variantes sans,v3,plugB --rep 1 --nom ma-serie
+python3 banc/analyser.py banc/resultats/ma-serie
+python3 banc/long.py --variantes sans,plugB --modes continu,passation --rep 1 --nom mon-long
+python3 banc/analyser_long.py banc/resultats/mon-long
+python3 banc/rapport.py
+python3 banc/simulation.py
+```
 
 ## Structure du dépôt
 
-| Dossier | Contenu |
+| Chemin | Contenu |
 |---|---|
-| [`plugins/seshat/`](plugins/seshat) | le plugin : règles (`regles/regles.md`), hook de démarrage, commandes, skills |
-| [`skills-claude-ai/v3/`](skills-claude-ai/v3) | les mêmes règles en skills pour claude.ai (`v2/` gardée pour comparer) |
-| [`banc/`](banc) | le banc de test : lancement, analyse, graphiques, simulation |
+| [`plugins/seshat/`](plugins/seshat) | plugin Claude Code : règles, hook de démarrage, commandes, skills |
+| [`skills-claude-ai/v3/`](skills-claude-ai/v3) | skills pour claude.ai ; `v2/` est conservée pour comparaison |
+| [`banc/`](banc) | banc de test : lancement, analyse, graphiques, simulation |
 | [`docs/`](docs) | rapport complet et graphiques |
 | [`ANALYSE.md`](ANALYSE.md) | journal des analyses, version par version |
 
-## Refaire les mesures
+## Nom
 
-```
-python3 banc/lancer.py --variantes sans,v3,plugB --rep 1 --nom ma-serie    # conversations neuves
-python3 banc/analyser.py banc/resultats/ma-serie                           # mesures et règles vérifiées
-python3 banc/long.py --variantes sans,plugB --modes continu,passation --rep 1 --nom mon-long
-python3 banc/analyser_long.py banc/resultats/mon-long
-python3 banc/rapport.py                                                    # graphiques du rapport
-python3 banc/simulation.py                                                 # journée simulée, sans conversation
-```
-
-Chaque conversation de test consomme votre usage Claude (environ 0,10 à 0,40 $ au prix public) : commencez par
-`--rep 1`.
-
-## Pourquoi « Seshat »
-
-Seshat est la déesse égyptienne de l'écriture, des archives et de la mesure. Le plugin fait les trois : il fait
-écrire des notes qui gardent la mémoire du projet, il transmet ce qui a été écrit d'une conversation à la suivante,
-et il mesure tout ce qu'il annonce.
+Seshat est la déesse égyptienne de l'écriture, des archives et de la mesure : les notes qui gardent la mémoire d'un
+projet, la passation qui la transmet, et le banc qui mesure.
 
 ## Licence
 
-[MIT](LICENSE) : libre d'utiliser, de modifier et de redistribuer, y compris dans un projet commercial, à condition de
-garder la mention de licence. Aucune garantie.
+[MIT](LICENSE).

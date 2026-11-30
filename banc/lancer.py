@@ -35,6 +35,13 @@ def sh(cmd, cwd=None):
 def preparer_config(dest, variante):
     """Copie la config de base (comptes, skills Anthropic) sans historique, puis pose les skills de la variante."""
     shutil.copytree(CFG_BASE, dest, ignore=shutil.ignore_patterns("projects", "sessions", "backups", "shell-snapshots", "todos"))
+    # un plugin installé sur la machine (ex. Seshat via le script de démarrage) fausserait la référence « sans »
+    reglages = os.path.join(dest, "settings.json")
+    if os.path.exists(reglages):
+        r = json.load(open(reglages))
+        for cle in ("enabledPlugins", "extraKnownMarketplaces"):
+            r.pop(cle, None)
+        json.dump(r, open(reglages, "w"), indent=2)
     dossier = glob.glob(os.path.join(dest, "skills", "synced", "*"))[0]
     for s in PERSO:
         shutil.rmtree(os.path.join(dossier, s), ignore_errors=True)
