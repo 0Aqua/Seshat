@@ -15,8 +15,17 @@ Three main results:
    task fails, in any version.
 2. **The extra cost on a short task was divided by four.** It went from 32 % for the first versions to 8 %
    for plugin 0.3.0 and 20 % for skills v3.
-3. **Over a working day, the handoff more than pays for that extra cost.** According to the simulation fitted on the
-   measurements, a handoff at the right moment cuts the cost of a day by 14 to 80 %, depending on its length and breaks.
+3. **The extra cost is paid back only once the conversation gets long.** The rules (checks, notes, commits) cost
+   extra on every task; the handoff saves money only when the history has grown. Simulation fitted on the
+   measurements (skills v3 / plugin 0.3.0, compared with a single conversation without rules):
+
+   | Day | Result |
+   |---|---|
+   | 8 small tasks | about break-even: +1 % / -4 %; no handoff is proposed, correctly |
+   | 30 small tasks | -14 % / -17 % |
+   | 30 realistic tasks (context +15,000 tokens each) | -44 % / -46 % |
+   | same, with 2 breaks of more than an hour | -58 % / -60 % |
+   | 60 tasks, 3 breaks | -74 % / -75 % |
 
 ## Scope
 
