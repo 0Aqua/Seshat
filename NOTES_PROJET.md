@@ -6,6 +6,8 @@
 - Skills installés sur claude.ai = v2 du dépôt (vérifié).
 - Améliorations faites (skills-claude-ai/v3, plugin 0.2.0) mais PAS mesurées : lancer serie-v3 (v3,plugB --rep 2). L'utilisateur doit installer la v3 sur claude.ai (supprimer npassation).
 - Simulation d'une journée : banc/simulation.py (résultats dans README et ANALYSE.md).
+- Piste suivante : conseiller la passation selon la taille de la conversation et après une pause, pas après 4-6 petites tâches (trop tôt, mesuré).
+- Série serie-v3 bloquée par le contrôle des permissions : attendre l'accord explicite de l'utilisateur avant de la lancer.
 
 ## Carte du code
 - `banc/lancer.py` : prépare config + projet neufs, lance `claude -p`, vérifie. VARIANTES (skills) et PLUGINS (--plugin-dir).
