@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 12.3,
+ "session": "fdd0f2fc-0ba6-4569-af19-f52b6b5a20b7",
+ "final": "C'est corrigé, et le commit est poussé sur `main`.\n\nLa cause est celle que j'avais repérée : dans `mangePomme` (`jeu/logique.js`), la ligne vérifiait `tete.y === etat.pomme.x` au lieu de `etat.pomme.y`. Le jeu ne voyait presque jamais que le serpent était sur la pomme. Le score ne montait donc pas et le serpent ne grandissait pas. J'ai remplacé `x` par `y`.\n\nJ'ai ajouté un test qui vérifie que manger une pomme fait monter le score et grandir le serpent. Sans la correction, ce test échoue ; avec, `node tests/run.js` affiche OK. Je n'ai pas essayé dans le navigateur.\n\nJ'ai aussi noté ce bug dans `NOTES_PROJET.md`.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

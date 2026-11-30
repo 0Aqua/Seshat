@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 14.0,
+ "session": "fdd0f2fc-0ba6-4569-af19-f52b6b5a20b7",
+ "final": "```\nLis `CLAUDE.md` (s'il existe) et le skill regles-de-travail ; lis les notes du projet (`NOTES_PROJET.md`) seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/long-v2/v2__passation__1-projet , branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur, en HTML et JavaScript sans bibliothèque (ouvrir index.html).\nFait : pause (touche P, basculerPause), recommencer (touche R, recommencer garde etat.meilleur), meilleur score (0 au départ, suit le score dès qu'il le dépasse, affiché à côté du score) ; bug corrigé dans mangePomme (y comparé à pomme.x) ; tests OK (node tests/run.js) ; tests/capture.sh fait une capture du jeu avec Chrome.\nReste à faire : écran de départ ; sauvegarder le meilleur score (perdu au rechargement de la page).\nPoints ouverts / pièges : ne jamais toucher DECORS dans jeu/dessin.js ; le demi-tour doit rester interdit ; recommencer modifie le même objet etat (main.js garde la référence) ; rien n'a été testé au clavier dans le navigateur, seulement par tests et capture.\nRéponds juste « prêt » et attends la demande.\n```\n\nPrompt prêt.",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve."
+}

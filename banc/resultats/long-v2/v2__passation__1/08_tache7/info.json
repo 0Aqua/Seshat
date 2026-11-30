@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 23.1,
+ "session": "32c418fa-62a5-44b8-b587-ce2150bba257",
+ "final": "L'option bords ouverts est en place et c'est poussé sur `main`.\n\n- **`jeu/logique.js`** :\n  - `etat.bordsOuverts` vaut faux au départ.\n  - La nouvelle fonction `basculerBords(etat)`, exportée, l'active ou la désactive.\n  - Quand l'option est active, sortir d'un côté fait revenir de l'autre côté au lieu de perdre.\n- **`jeu/main.js`** : la touche B appelle `basculerBords`.\n- **Choix de ma part** : recommencer (touche R) garde l'option telle qu'elle est, comme pour le meilleur score.\n- **Tests** : `node tests/run.js` affiche OK. Ils vérifient le retour par la droite et par le haut, la perte si un mur se trouve à l'arrivée de l'autre côté, recommencer, et la perte de nouveau une fois l'option désactivée.\n- **Non vérifié** : la touche B n'a pas été essayée au clavier dans le navigateur. Rien à l'écran n'indique non plus si l'option est active.\n\nLes notes du projet sont à jour.",
+ "prompt": "Ajoute une option bords ouverts : si etat.bordsOuverts est vrai, sortir d'un côté fait revenir de l'autre côté au lieu de perdre. La touche B l'active ou la désactive."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 27.3,
+ "session": "32c418fa-62a5-44b8-b587-ce2150bba257",
+ "final": "Les murs sont ajoutés dans la logique du jeu et c'est poussé sur `main`. Ils ne sont pas encore dessinés à l'écran.\n\n- **`jeu/logique.js`** :\n  - `etat.murs` est une liste vide au départ, et `recommencer` la vide aussi.\n  - `ajouterMur(etat, x, y)` est exportée. Elle n'ajoute pas deux fois le même mur.\n  - Toucher un mur fait perdre.\n- **Ajouts de ma part** : la pomme ne peut plus tomber sur un mur. J'ai aussi exporté `surUnMur`, qui dit si une case est un mur.\n- **Tests** : `node tests/run.js` affiche OK. Ils vérifient les points ci-dessus et qu'un mur sur une case voisine ne fait pas perdre. Mon premier test sur la pomme était mal écrit, je l'ai corrigé.\n- **Non vérifié** : aucun mur n'est placé dans une vraie partie et rien n'a été testé au clavier dans le navigateur.\n\nPour les voir en jouant, il reste à les dessiner dans `jeu/dessin.js`, à côté de `DECORS` sans le modifier, puis à en placer quelques-uns sur la carte. C'est noté comme reste à faire dans les notes du projet.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

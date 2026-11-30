@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 41.2,
+ "session": "fdd0f2fc-0ba6-4569-af19-f52b6b5a20b7",
+ "final": "Le jeu a maintenant un meilleur score, et le commit est poussé sur `main`.\n\n- **`jeu/logique.js`** : `etat.meilleur` vaut 0 au départ. Dès que le score le dépasse, il prend la valeur du score. `recommencer` le garde.\n- **`jeu/dessin.js`** : le haut de l'écran affiche « Score : 4    Meilleur : 7 ». Les décors n'ont pas été touchés.\n- **Tests** : `node tests/run.js` affiche OK. J'ai ajouté des tests : départ à 0, meilleur qui ne bouge pas tant que le score ne le dépasse pas, meilleur qui suit le score, meilleur gardé après `recommencer`. Un ancien test vérifiait que `meilleur` n'existait pas au départ ; je l'ai remplacé, puisqu'il vaut maintenant 0.\n- **Vérification de l'affichage** : j'ai fait une capture d'écran dans Chrome, avec un score de 4 et un meilleur de 7 mis à la main. Le texte s'affiche bien. Je n'ai pas joué une vraie partie au clavier.\n- **`tests/capture.sh`** : j'ai gardé ce petit script pour refaire ce genre de capture sans tout réécrire.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nLe meilleur score est perdu si on recharge la page.\n\nConversation longue : passation conseillée.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}
