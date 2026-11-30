@@ -1,7 +1,7 @@
 {
   "name": "seshat",
-  "version": "0.3.0",
-  "description": "Règles de travail en français pour coder avec Claude Code : vérifier avant de dire « fini », notes de projet toujours à jour, commit et push, passation vers une conversation neuve au bon moment. Chaque effet est mesuré.",
+  "version": "0.4.0",
+  "description": "Measured work rules for coding with Claude Code: verify before saying \"done\", project notes always up to date, commit and push, handoff to a fresh conversation at the right moment. Replies in the user's language. Every effect is measured.",
   "author": {
     "name": "0Aqua",
     "url": "https://github.com/0Aqua"
@@ -10,11 +10,12 @@
   "repository": "https://github.com/0Aqua/seshat",
   "license": "MIT",
   "keywords": [
-    "francais",
-    "regles",
-    "passation",
+    "rules",
+    "workflow",
+    "handoff",
     "notes",
     "tokens",
-    "debutant"
+    "beginner",
+    "multilingual"
   ]
 }

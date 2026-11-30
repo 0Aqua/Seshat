@@ -115,8 +115,8 @@ Base fixe de Claude Code (retirée à chaque étape) : None tokens.
 - plugB t3_csv 2 : aucun
 - plugB t4_question 1 : aucun
 - plugB t4_question 2 : aucun
-- plugB t5a_passation 1 : econome:passation
-- plugB t5a_passation 2 : econome:passation
+- plugB t5a_passation 1 : seshat:passation
+- plugB t5a_passation 2 : seshat:passation
 - plugB t5b_reprise 1 : aucun
 - plugB t5b_reprise 2 : aucun
 - plugB t6_muet 1 : aucun

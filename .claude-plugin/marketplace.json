@@ -1,6 +1,6 @@
 {
   "name": "seshat",
-  "description": "Seshat : règles de travail mesurées pour coder avec Claude, en français.",
+  "description": "Seshat: measured work rules for coding with Claude.",
   "owner": {
     "name": "0Aqua",
     "url": "https://github.com/0Aqua"
@@ -9,7 +9,7 @@
     {
       "name": "seshat",
       "source": "./plugins/seshat",
-      "description": "Règles de travail en français pour Claude Code : vérifier, noter, livrer, et passer à une conversation neuve au bon moment. Mesuré sur près de 300 conversations."
+      "description": "Work rules for Claude Code: verify, take notes, deliver, and move to a fresh conversation at the right moment. Replies in the user's language. Measured on about 300 conversations."
     }
   ]
 }

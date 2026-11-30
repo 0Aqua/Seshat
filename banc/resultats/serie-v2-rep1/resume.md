@@ -110,7 +110,7 @@ Base fixe de Claude Code (retirée à chaque étape) : 37709 tokens.
 - plugB t2_bug 1 : aucun
 - plugB t3_csv 1 : aucun
 - plugB t4_question 1 : aucun
-- plugB t5a_passation 1 : econome:npassation+econome:passation
+- plugB t5a_passation 1 : seshat:npassation+seshat:passation
 - plugB t5b_reprise 1 : aucun
 - plugB t6_muet 1 : aucun
 - plugB t7_niveau 1 : aucun

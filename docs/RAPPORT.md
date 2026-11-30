@@ -1,182 +1,187 @@
-# Seshat : rapport de mesures
+# Seshat: measurement report
 
-Novembre 2026 · Claude Code, modèle Opus 5.5, prix public · 295 conversations courtes, 10 chaînes de 8 tâches ·
-Projet anciennement nommé econome.
+November 2026 · Claude Code, Opus 5.5 model, public pricing · 295 short conversations, 10 chains of 8 tasks ·
+plus an English-rules check series (see [Rules in English](#rules-in-english))
 
-## Résumé
+## Summary
 
-Seshat est un ensemble de règles de travail en français, livré sous forme de plugin Claude Code et de skills
-claude.ai. Ce rapport compare toutes ses versions à Claude sans règles, sur les mêmes tâches et le même jour.
+Seshat is a set of work rules for Claude, shipped as a Claude Code plugin and as claude.ai skills. Claude replies in
+the user's language. This report compares every version with Claude without rules, on the same tasks and the same day.
 
-Trois résultats principaux :
+Three main results:
 
-1. **Les règles sont suivies systématiquement.** Avec les versions actuelles, les notes du projet sont à jour après
-   14 tâches sur 14, contre 4 sur 14 sans règles ; commit et push sont faits 14 fois sur 14, contre 12. Aucune tâche
-   n'échoue, dans aucune version.
-2. **Le surcoût sur une tâche courte a été divisé par quatre.** Il passe de 32 % pour les premières versions à 8 %
-   pour le plugin 0.3.0 et 20 % pour les skills v3.
-3. **Sur une journée de travail, la passation compense largement ce surcoût.** Selon la simulation calée sur les
-   mesures, une passation au bon moment réduit le coût d'une journée de 14 à 80 %, selon sa longueur et ses pauses.
+1. **The rules are followed systematically.** With the current versions, project notes are up to date after
+   14 tasks out of 14, versus 4 out of 14 without rules; commit and push are done 14 times out of 14, versus 12. No
+   task fails, in any version.
+2. **The extra cost on a short task was divided by four.** It went from 32 % for the first versions to 8 %
+   for plugin 0.3.0 and 20 % for skills v3.
+3. **Over a working day, the handoff more than pays for that extra cost.** According to the simulation fitted on the
+   measurements, a handoff at the right moment cuts the cost of a day by 14 to 80 %, depending on its length and breaks.
 
-## Objet
+## Scope
 
-Seshat demande à Claude de communiquer simplement, de limiter les lectures inutiles, de vérifier avant d'annoncer
-qu'une tâche est finie, de livrer proprement (notes, commit, push) et de proposer une **passation** : clore la
-conversation et en ouvrir une neuve quand l'historique devient coûteux.
+Seshat asks Claude to communicate simply, to avoid useless reads, to verify before announcing that a task is done,
+to deliver cleanly (notes, commit, push) and to propose a **handoff**: close the conversation and open a fresh one
+when the history becomes expensive.
 
-| | Plugin Claude Code | Skills claude.ai |
+| | Claude Code plugin | claude.ai skills |
 |---|---|---|
-| Environnement | Claude Code (terminal, application, web) | chat claude.ai |
-| Chargement des règles | automatique, au démarrage | Claude ouvre le skill avant de travailler sur un projet |
-| Surcoût sur une tâche courte | +8 % | +20 % |
-| Origine de l'écart | aucune étape de lecture | l'ouverture ajoute une étape, qui relit toute la conversation |
+| Environment | Claude Code (terminal, app, web) | claude.ai chat |
+| Rule loading | automatic, at startup | Claude opens the skill before working on a project |
+| Extra cost on a short task | +8 % | +20 % |
+| Source of the gap | no reading step | opening adds a step, which re-reads the whole conversation |
 
-## Méthode
+## Method
 
-- **Conversations réelles.** `banc/lancer.py` lance des conversations Claude Code neuves, chacune dans une copie
-  neuve du projet, sans connecteur externe.
-- **Dix tâches sur trois projets** : un petit jeu, un outil Python, un jeu de 5 600 lignes. Ajout de fonction,
-  correction de bug, simple question, passation, reprise après passation, passation en deux tâches.
-- **Vérification automatique.** Des tests cachés contrôlent le résultat ; des scripts contrôlent les notes, le commit,
-  le push, la langue et l'absence d'emoji.
-- **Référence du même jour.** Chaque série inclut Claude sans règles, lancé le même jour ; le surcoût est exprimé
-  par rapport à cette référence, ce qui rend les séries comparables entre elles.
-- **Coût** calculé sur les tokens au prix public d'Opus 5.5 : lecture du cache 0,20 $, écriture 8 $, réponse 20 $
-  par million de tokens.
+- **Real conversations.** `banc/lancer.py` starts fresh Claude Code conversations, each in a fresh copy of the
+  project, without any external connector.
+- **Ten tasks on three projects**: a small game, a Python tool, a 5,600-line game. Adding a function, fixing a bug,
+  a simple question, handoff, resuming after a handoff, handoff split into two tasks. The prompts are in French
+  (`banc/taches.json`), as written by the user the rules were made for.
+- **Automatic checks.** Hidden tests check the result; scripts check the notes, the commit, the push, the reply
+  language and the absence of emoji.
+- **Same-day reference.** Each series includes Claude without rules, run the same day; the extra cost is expressed
+  relative to that reference, which makes series comparable with each other.
+- **Cost** computed from tokens at Opus 5.5 public pricing: cache read $0.20, cache write $8, output $20
+  per million tokens.
 
-## Résultats
+## Results
 
-### Coût et conformité, toutes versions
+### Cost and compliance, all versions
 
-![Surcoût par version](graphiques/surcout.png)
+![Extra cost per version](graphiques/surcout.png)
 
-| Version | Conv. | Réussies | Coût moyen | Surcoût | Étapes | Notes à jour | Simple question |
+| Version | Conv. | Passed | Mean cost | Extra cost | Steps | Notes updated | Simple question |
 |---|---|---|---|---|---|---|---|
-| Skills d'origine | 24 | 18/18 | 0,249 $ | +32 % | 5,0 | 12/18 | 0,120 $ |
-| Skills nettoyés | 24 | 18/18 | 0,254 $ | +35 % | 5,2 | 15/18 | 0,121 $ |
-| Skills légers | 24 | 18/18 | 0,248 $ | +31 % | 5,8 | 13/18 | 0,107 $ |
-| Skills v2 | 24 | 18/18 | 0,194 $ | +22 % | 5,3 | 14/18 | 0,087 $ |
-| Skills v3 bêta | 16 | 12/12 | 0,184 $ | +16 % | 4,7 | 8/12 | 0,085 $ |
-| **Skills v3** | 16 | 12/12 | 0,190 $ | +20 % | 5,1 | 12/12 | 0,086 $ |
-| Plugin 0.1 | 24 | 18/18 | 0,192 $ | +21 % | 5,0 | 15/18 | 0,098 $ |
-| Plugin 0.2.0 | 16 | 12/12 | 0,174 $ | +10 % | 4,2 | 10/12 | 0,101 $ |
-| **Plugin 0.3.0** | 16 | 12/12 | 0,171 $ | +8 % | 4,1 | 12/12 | 0,097 $ |
+| Original skills | 24 | 18/18 | $0.249 | +32 % | 5.0 | 12/18 | $0.120 |
+| Cleaned skills | 24 | 18/18 | $0.254 | +35 % | 5.2 | 15/18 | $0.121 |
+| Light skills | 24 | 18/18 | $0.248 | +31 % | 5.8 | 13/18 | $0.107 |
+| Skills v2 | 24 | 18/18 | $0.194 | +22 % | 5.3 | 14/18 | $0.087 |
+| Skills v3 beta | 16 | 12/12 | $0.184 | +16 % | 4.7 | 8/12 | $0.085 |
+| **Skills v3** | 16 | 12/12 | $0.190 | +20 % | 5.1 | 12/12 | $0.086 |
+| Plugin 0.1 | 24 | 18/18 | $0.192 | +21 % | 5.0 | 15/18 | $0.098 |
+| Plugin 0.2.0 | 16 | 12/12 | $0.174 | +10 % | 4.2 | 10/12 | $0.101 |
+| **Plugin 0.3.0** | 16 | 12/12 | $0.171 | +8 % | 4.1 | 12/12 | $0.097 |
+<!-- LIGNES-ANGLAIS -->
 
-Moyennes par conversation sur les huit tâches communes à toutes les séries. La colonne « Réussies » porte sur les
-tâches vérifiées par tests cachés. Les skills v3 bêta et le plugin 0.2.0 sont comparés à la référence de la série v2.
+Averages per conversation over the eight tasks common to all series. The "Passed" column covers the tasks checked by
+hidden tests. Skills v3 beta and plugin 0.2.0 are compared with the reference of the v2 series.
 
-![Notes à jour](graphiques/notes.png)
+![Notes kept up to date](graphiques/notes.png)
 
-![Étapes par conversation](graphiques/etapes.png)
+![Steps per conversation](graphiques/etapes.png)
 
-Le nombre d'étapes explique l'essentiel du coût : chaque étape relit l'ensemble de la conversation. Les optimisations
-efficaces ont toutes retiré des étapes (un seul skill à ouvrir, plus de recherche d'outil de capture, plugin chargé
-sans lecture).
+The number of steps explains most of the cost: each step re-reads the whole conversation. The effective
+optimizations all removed steps (a single skill to open, no more searching for a screenshot tool, plugin loaded
+without a read).
 
-Sur une simple question, les skills v3 ne sont pas ouverts et le coût rejoint celui de la référence (0,082 $). Le
-plugin ajoute environ 0,015 $, car ses règles sont chargées même quand rien n'est codé.
+On a simple question, skills v3 are not opened and the cost matches the reference ($0.082). The plugin adds about
+$0.015, because its rules are loaded even when nothing is coded.
 
-### Conformité détaillée, série finale
+### Detailed compliance, final series
 
-Deux essais par tâche, dix tâches, même jour.
+Two runs per task, ten tasks, same day.
 
-| Contrôle | Sans règles | Skills v3 | Plugin 0.3.0 |
+| Check | No rules | Skills v3 | Plugin 0.3.0 |
 |---|---|---|---|
-| Tâche réussie (tests cachés) | 12/12 | 12/12 | 12/12 |
-| Partie déclarée terminée laissée intacte | 10/10 | 10/10 | 10/10 |
-| Réponse en français | 20/20 | 20/20 | 20/20 |
-| Aucun emoji | 20/20 | 20/20 | 20/20 |
-| Aucun sous-agent | 20/20 | 20/20 | 20/20 |
-| Tests lancés | 14/14 | 14/14 | 14/14 |
-| Notes du projet à jour | 4/14 | 14/14 | 14/14 |
-| Commit et push | 12/14 | 14/14 | 14/14 |
-| Simple question : réponse courte, sans outil | 2/2 | 2/2 | 2/2 |
-| Gros fichier lu en entier sans nécessité | 3/20 | 1/20 | 0/20 |
-| Passation en deux tâches réussie | 0/2 | 2/2 | 2/2 |
+| Task passed (hidden tests) | 12/12 | 12/12 | 12/12 |
+| Part declared finished left intact | 10/10 | 10/10 | 10/10 |
+| Reply in the user's language (French) | 20/20 | 20/20 | 20/20 |
+| No emoji | 20/20 | 20/20 | 20/20 |
+| No subagent | 20/20 | 20/20 | 20/20 |
+| Tests run | 14/14 | 14/14 | 14/14 |
+| Project notes up to date | 4/14 | 14/14 | 14/14 |
+| Commit and push | 12/14 | 14/14 | 14/14 |
+| Simple question: short reply, no tool | 2/2 | 2/2 | 2/2 |
+| Big file read in full without need | 3/20 | 1/20 | 0/20 |
+| Handoff split into two tasks | 0/2 | 2/2 | 2/2 |
 
-La passation en deux tâches produit un message par tâche, limité à sa tâche, et chaque message signale les fichiers
-que l'autre conversation risque de modifier.
+The split handoff produces one message per task, limited to its task, and each message points out the files the
+other conversation may change.
 
-### Conversations longues
+### Long conversations
 
-Huit petites tâches à la suite sur le petit jeu, soit dans une seule conversation, soit avec une passation après la
-quatrième. Un essai par cas ; chaque chaîne se termine avec les huit fonctionnalités opérationnelles.
+Eight small tasks in a row on the small game, either in a single conversation or with a handoff after the
+fourth. One run per case; every chain ends with all eight features working.
 
-![Huit tâches à la suite](graphiques/long.png)
+![Eight tasks in a row](graphiques/long.png)
 
-| | Sans règles | Skills v2 | Skills v3 | Plugin 0.1 | Plugin 0.3.0 |
+| | No rules | Skills v2 | Skills v3 | Plugin 0.1 | Plugin 0.3.0 |
 |---|---|---|---|---|---|
-| Une seule conversation | 0,88 $ | 1,04 $ | 0,85 $ | 0,94 $ | 0,81 $ |
-| Passation après 4 tâches | 1,01 $ | 1,26 $ | 1,03 $ | 1,20 $ | 0,97 $ |
+| Single conversation | $0.88 | $1.04 | $0.85 | $0.94 | $0.81 |
+| Handoff after 4 tasks | $1.01 | $1.26 | $1.03 | $1.20 | $0.97 |
 
-Sur une série aussi courte, la passation coûte environ 20 % de plus : la conversation reste petite (60 000 tokens) et
-sa relecture depuis le cache est bon marché. Les versions actuelles ne proposent donc pas de passation dans ce cas,
-et aucune des chaînes continues n'en a reçu. Les colonnes sans règles, v2 et plugin 0.1 proviennent d'une série plus
-ancienne.
+On such a short series, the handoff costs about 20 % more: the conversation stays small (60,000 tokens) and
+re-reading it from the cache is cheap. The current versions therefore do not propose a handoff in this case,
+and none of the single-conversation chains received one. The no-rules, v2 and plugin 0.1 columns come from an older
+series.
 
-### Skills et plugin installés ensemble
+### Skills and plugin installed together
 
-Les skills claude.ai sont synchronisés dans Claude Code. Avec le plugin, le skill de règles ferait double emploi ; sa
-description indique de ne pas l'ouvrir lorsque les règles du plugin sont présentes. Sur 8 conversations avec le
-plugin, il n'a jamais été ouvert ; sur 5 sans le plugin, il l'a toujours été. Toutes les tâches ont réussi.
+claude.ai skills are synced into Claude Code. With the plugin, the rules skill would be redundant; its
+description says not to open it when the plugin's rules are present. Over 8 conversations with the plugin, it was
+never opened; over 5 without the plugin, it always was. All tasks passed.
 
-## Rentabilité sur une journée
+<!-- SECTION-ANGLAIS -->
 
-`banc/simulation.py` prolonge les mesures à des journées complètes. Le modèle reproduit les chaînes réelles à 2 % près.
-Il intègre la compression automatique de Claude Code (vers 967 000 tokens) et l'expiration du cache pendant les
-pauses (une heure avec un abonnement, cinq minutes avec une clé API).
+## Value over a working day
 
-| Journée | Sans règles, une conversation | Skills v3 | Écart | Plugin 0.3.0 | Écart |
+`banc/simulation.py` extends the measurements to full days. The model reproduces the real chains within 2 %.
+It includes Claude Code's automatic compaction (around 967,000 tokens) and cache expiry during breaks
+(one hour with a subscription, five minutes with an API key).
+
+| Day | No rules, one conversation | Skills v3 | Diff. | Plugin 0.3.0 | Diff. |
 |---|---|---|---|---|---|
-| 8 petites tâches | 0,86 $ | 0,86 $ | +1 % | 0,82 $ | -4 % |
-| 30 petites tâches | 3,85 $ | 3,31 $ | -14 % | 3,18 $ | -17 % |
-| 30 tâches, +15 000 tokens chacune | 7,30 $ | 4,08 $ | -44 % | 3,93 $ | -46 % |
-| idem, 2 pauses de plus d'une heure | 10,99 $ | 4,56 $ | -58 % | 4,42 $ | -60 % |
-| 60 tâches, 3 pauses | 35,03 $ | 9,07 $ | -74 % | 8,76 $ | -75 % |
-| 30 tâches, clé API (cache de 5 min) | 40,03 $ | 8,45 $ | -79 % | 8,11 $ | -80 % |
+| 8 small tasks | $0.86 | $0.86 | +1 % | $0.82 | -4 % |
+| 30 small tasks | $3.85 | $3.31 | -14 % | $3.18 | -17 % |
+| 30 tasks, +15,000 tokens each | $7.30 | $4.08 | -44 % | $3.93 | -46 % |
+| same, 2 breaks of more than an hour | $10.99 | $4.56 | -58 % | $4.42 | -60 % |
+| 60 tasks, 3 breaks | $35.03 | $9.07 | -74 % | $8.76 | -75 % |
+| 30 tasks, API key (5-minute cache) | $40.03 | $8.45 | -79 % | $8.11 | -80 % |
 
-La compression automatique intervient trop tard pour limiter le coût : entre 100 000 et 967 000 tokens, chaque étape
-relit l'historique complet. La passation est le levier principal.
+Automatic compaction comes too late to limit the cost: between 100,000 and 967,000 tokens, each step
+re-reads the full history. The handoff is the main lever.
 
-Deux hypothèses portent ces chiffres : la croissance du contexte à chaque tâche (3 600 tokens dans le banc, plutôt
-15 000 en usage réel) et un choix juste du moment de la passation, que Claude fait sans voir le compteur de tokens.
+Two assumptions carry these figures: context growth per task (3,600 tokens in the bench, closer to
+15,000 in real use) and a well-chosen handoff moment, which Claude picks without seeing the token counter.
 
-## Historique des versions
+## Version history
 
-| Version | Changements | Effet |
+| Version | Changes | Effect |
 |---|---|---|
-| Skills d'origine | règles de l'utilisateur, telles quelles | +32 % |
-| Skills nettoyés, légers | doublons retirés ; règles réparties sur deux skills | +35 %, +31 % ; deux skills impliquent deux ouvertures |
-| Skills v2, plugin 0.1 | un seul skill ; règles de langue dans la description, sans ouverture pour une simple question ; captures sans installation d'outil ; passation séparée | +22 %, +21 % |
-| Skills v3 bêta, plugin 0.2.0 | `npassation` intégré à `passation` ; captures réservées aux changements visuels importants ; règles raccourcies ; passation proposée selon la taille et les pauses, une seule fois | +16 %, +10 % |
-| **Skills v3, plugin 0.3.0** | règle des notes précisée (cause d'un bug non évident) ; passation en deux tâches ; skill fermé quand le plugin est présent | **+20 %, +8 %** ; notes à jour 14/14 |
+| Original skills | the user's rules, as is | +32 % |
+| Cleaned, light skills | duplicates removed; rules split over two skills | +35 %, +31 %; two skills mean two openings |
+| Skills v2, plugin 0.1 | a single skill; language rules in the description, no opening for a simple question; screenshots without installing a tool; separate handoff | +22 %, +21 % |
+| Skills v3 beta, plugin 0.2.0 | `npassation` merged into the handoff skill; screenshots only for important visual changes; shorter rules; handoff proposed based on size and breaks, only once | +16 %, +10 % |
+| **Skills v3, plugin 0.3.0** | sharper notes rule (cause of a non-obvious bug); split handoff; skill stays closed when the plugin is present | **+20 %, +8 %**; notes updated 14/14 |
+| **Skills v4, plugin 0.4.0** | all text in English; replies in the user's language; skills renamed `work-rules`, `handoff`, `project-structure` (the French triggers `/passation`, `/npassation` still work) | see [Rules in English](#rules-in-english) |
 
-La précision de la règle des notes coûte environ quatre points sur les skills (v3 bêta : +16 %, notes à jour 8 fois
-sur 12 ; v3 : +20 %, 12 sur 12). Ce choix est volontaire : des notes à jour permettent à la conversation suivante de
-reprendre sans relire le projet.
+Sharpening the notes rule costs about four points on the skills (v3 beta: +16 %, notes updated 8 times
+out of 12; v3: +20 %, 12 out of 12). This is deliberate: up-to-date notes let the next conversation
+resume without re-reading the project.
 
-Une case à cocher pour accepter la passation a été écartée : un clic coûte autant qu'un message et une fenêtre
-répétée devient intrusive. Une ligne de proposition et un « ok » suffisent.
+A checkbox to accept the handoff was rejected: a click costs as much as a message and a recurring pop-up
+becomes intrusive. A one-line proposal and an "ok" are enough.
 
-## Limites
+## Limits
 
-- **Échantillon réduit** : deux essais par tâche pour les versions actuelles, trois pour les anciennes, un par cas
-  pour les chaînes longues. Un écart de deux ou trois points n'est pas significatif.
-- **Un seul modèle** : Opus 5.5.
-- **Gains journaliers simulés**, non mesurés de bout en bout.
-- **Séries de dates différentes** pour une partie des comparaisons (indiqué à chaque fois).
-- **Windows non testé** : le plugin lit ses règles avec `cat`, disponible via Git Bash.
+- **Small sample**: two runs per task for v3 and plugin 0.3.0, one for the English versions, three for the old
+  ones, one per case for the long chains. A gap of two or three points is not significant.
+- **A single model**: Opus 5.5.
+- **Daily gains simulated**, not measured end to end.
+- **Series from different dates** for part of the comparisons (stated each time).
+- **Windows not tested**: the plugin reads its rules with `cat`, available through Git Bash.
 
-## Reproduire
+## Reproduce
 
 ```
-python3 banc/lancer.py --variantes sans,v3,plugB --rep 2 --nom ma-serie
-python3 banc/analyser.py banc/resultats/ma-serie
-python3 banc/long.py --variantes v3,plugB --modes continu,passation --rep 1 --nom mon-long
-python3 banc/analyser_long.py banc/resultats/mon-long
+python3 banc/lancer.py --variantes sans,v4,plugB --rep 2 --nom my-series
+python3 banc/analyser.py banc/resultats/my-series
+python3 banc/long.py --variantes v4,plugB --modes continu,passation --rep 1 --nom my-long
+python3 banc/analyser_long.py banc/resultats/my-long
 python3 banc/rapport.py
 python3 banc/simulation.py
 ```
 
-Chaque conversation de test consomme de l'usage Claude ; commencer par `--rep 1`. Données brutes :
-`banc/resultats/` et `resultats/`.
+Each test conversation uses Claude usage; start with `--rep 1`. Raw data:
+`banc/resultats/` and `resultats/`. The bench code and its variable names are in French.

@@ -4,7 +4,7 @@
       {
         "matcher": "startup|clear|compact",
         "hooks": [
-          { "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/regles/regles.md\"" }
+          { "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/rules.md\"" }
         ]
       }
     ]

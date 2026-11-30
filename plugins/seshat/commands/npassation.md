@@ -1,5 +1,5 @@
 ---
 disable-model-invocation: true
-description: Nouvelle passation : donne le prompt complet à coller dans une conversation toute neuve
+description: New handoff: gives the full prompt to paste into a brand-new conversation
 ---
-Fais la passation avec le skill `passation`, variante `/npassation`, sans poser de question : ne crée pas de conversation, donne le prompt complet prêt à coller.
+Do the handoff with the `handoff` skill, `/npassation` variant, without asking questions: do not create a conversation, give the full ready-to-paste prompt.

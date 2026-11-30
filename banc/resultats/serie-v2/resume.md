@@ -120,9 +120,9 @@ Base fixe de Claude Code (retirée à chaque étape) : 37700 tokens.
 - plugB t4_question 1 : aucun
 - plugB t4_question 2 : aucun
 - plugB t4_question 3 : aucun
-- plugB t5a_passation 1 : econome:npassation+econome:passation
-- plugB t5a_passation 2 : econome:npassation+econome:passation
-- plugB t5a_passation 3 : econome:npassation+econome:passation
+- plugB t5a_passation 1 : seshat:npassation+seshat:passation
+- plugB t5a_passation 2 : seshat:npassation+seshat:passation
+- plugB t5a_passation 3 : seshat:npassation+seshat:passation
 - plugB t5b_reprise 1 : aucun
 - plugB t5b_reprise 2 : aucun
 - plugB t5b_reprise 3 : aucun

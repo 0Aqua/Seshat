@@ -136,8 +136,8 @@ les skills (bêta +16 %, notes 8/12). Test long (long-finale) : 0,85 $ et 0,81 $
 sur 8 petites tâches (correct). Simulation recalée (profils v3 et plugin) : -44 à -80 % sur une vraie journée.
 Rapport complet : docs/RAPPORT.md et docs/RAPPORT.pdf.
 
-## Renommage (Seshat)
+## En-tête Seshat
 
-Projet renommé econome -> Seshat. Seul l'en-tête des règles du plugin change (« Règles de travail Seshat (plugin) »),
+L'en-tête des règles du plugin devient (« Règles de travail Seshat (plugin) »),
 repris dans la description du skill. Revérifié (serie-mixte-seshat, 3 conversations) : règles chargées, skill fermé avec
 le plugin, tâches réussies.

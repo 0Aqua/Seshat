@@ -1,5 +1,5 @@
 ---
 disable-model-invocation: true
-description: Passation vers une nouvelle conversation (notes, tests, commit, puis message de reprise)
+description: Handoff to a new conversation (notes, tests, commit, then resume message)
 ---
-Fais la passation complète avec le skill `passation`, sans poser de question.
+Do the full handoff with the `handoff` skill, without asking questions.

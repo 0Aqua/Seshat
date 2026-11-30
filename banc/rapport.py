@@ -14,15 +14,17 @@ RACINE = os.path.dirname(R)
 SORTIE = os.path.join(RACINE, "docs", "graphiques")
 # (nom affiché, famille, fichier mesures, variante, fichier du « sans » de référence)
 VERSIONS = [
-    ("Skills d'origine", "skills", "resultats/mesures.csv", "orig", "resultats/mesures.csv"),
-    ("Skills nettoyés", "skills", "resultats/mesures.csv", "net", "resultats/mesures.csv"),
-    ("Skills légers", "skills", "resultats/mesures.csv", "leger", "resultats/mesures.csv"),
+    ("Original skills", "skills", "resultats/mesures.csv", "orig", "resultats/mesures.csv"),
+    ("Cleaned skills", "skills", "resultats/mesures.csv", "net", "resultats/mesures.csv"),
+    ("Light skills", "skills", "resultats/mesures.csv", "leger", "resultats/mesures.csv"),
     ("Skills v2", "skills", "banc/resultats/serie-v2/mesures.csv", "v2", "banc/resultats/serie-v2/mesures.csv"),
-    ("Skills v3 bêta", "skills", "banc/resultats/serie-v3/mesures.csv", "v3", "banc/resultats/serie-v2/mesures.csv"),
+    ("Skills v3 beta", "skills", "banc/resultats/serie-v3/mesures.csv", "v3", "banc/resultats/serie-v2/mesures.csv"),
     ("Skills v3", "skills", "banc/resultats/serie-finale/mesures.csv", "v3", "banc/resultats/serie-finale/mesures.csv"),
+    ("Skills v4 (English)", "skills", "banc/resultats/serie-anglais/mesures.csv", "v4", "banc/resultats/serie-anglais/mesures.csv"),
     ("Plugin 0.1", "plugin", "banc/resultats/serie-v2/mesures.csv", "plugB", "banc/resultats/serie-v2/mesures.csv"),
     ("Plugin 0.2.0", "plugin", "banc/resultats/serie-v3/mesures.csv", "plugB", "banc/resultats/serie-v2/mesures.csv"),
     ("Plugin 0.3.0", "plugin", "banc/resultats/serie-finale/mesures.csv", "plugB", "banc/resultats/serie-finale/mesures.csv"),
+    ("Plugin 0.4.0 (English)", "plugin", "banc/resultats/serie-anglais/mesures.csv", "plugB", "banc/resultats/serie-anglais/mesures.csv"),
 ]
 COULEURS = {"sans": "#257de0", "skills": "#f47230", "plugin": "#008a17"}  # palette validée (dataviz)
 ENCRE, ENCRE2, GRILLE = "#1f1f1f", "#6b6b6b", "#e6e6e6"
@@ -66,7 +68,7 @@ def style(ax, titre, unite):
 
 
 def legende(ax, familles):
-    noms = {"sans": "Sans règles", "skills": "Skills claude.ai", "plugin": "Plugin Claude Code"}
+    noms = {"sans": "No rules", "skills": "Skills claude.ai", "plugin": "Claude Code plugin"}
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=COULEURS[f], label=noms[f]) for f in familles], frameon=False, ncol=len(familles),
               loc="upper center", bbox_to_anchor=(0.5, -0.16), labelcolor=ENCRE2)
@@ -82,7 +84,7 @@ def barres_h(res, cle, titre, unite, fichier, fmt, ref=None):
     ax.set_yticks(list(ys), [r["nom"] for r in res], color=ENCRE)
     if ref is not None:
         ax.axvline(ref, color=COULEURS["sans"], linewidth=2)
-        ax.text(ref, len(res) - 0.4, " sans règles", color=COULEURS["sans"], fontsize=9, va="bottom")
+        ax.text(ref, len(res) - 0.4, " no rules", color=COULEURS["sans"], fontsize=9, va="bottom")
     ax.set_xlim(0, max(vals + [ref or 0]) * 1.15)
     style(ax, titre, unite)
     legende(ax, sorted({r["famille"] for r in res}, key=list(COULEURS).index))
@@ -100,7 +102,7 @@ def long_test():
             lignes_l += [dict(l, serie=nom) for l in csv.DictReader(open(f))]
     if not lignes_l:
         return []
-    noms = {("long-v2", "sans"): "Sans règles", ("long-v2", "v2"): "Skills v2", ("long-finale", "v3"): "Skills v3",
+    noms = {("long-v2", "sans"): "No rules", ("long-v2", "v2"): "Skills v2", ("long-finale", "v3"): "Skills v3",
             ("long-v2", "plugB"): "Plugin 0.1", ("long-finale", "plugB"): "Plugin 0.3.0"}
     fam = {"sans": "sans", "v2": "skills", "v3": "skills", "plugB": "plugin"}
     groupes = {}
@@ -114,11 +116,11 @@ def long_test():
     for i, (nom, f, c, p) in enumerate(res[::-1]):
         ax.barh(i + 0.19, c, height=0.36, color=COULEURS[f], edgecolor="white", linewidth=2)
         ax.barh(i - 0.19, p, height=0.36, color=COULEURS[f], alpha=0.45, edgecolor="white", linewidth=2)
-        ax.text(c + 0.01, i + 0.19, f"{c:.2f} $ en continu", va="center", fontsize=8, color=ENCRE)
-        ax.text(p + 0.01, i - 0.19, f"{p:.2f} $ avec passation", va="center", fontsize=8, color=ENCRE)
+        ax.text(c + 0.01, i + 0.19, f"{c:.2f} $ single conversation", va="center", fontsize=8, color=ENCRE)
+        ax.text(p + 0.01, i - 0.19, f"{p:.2f} $ with handoff", va="center", fontsize=8, color=ENCRE)
     ax.set_yticks(range(len(res)), [r[0] for r in res[::-1]], color=ENCRE)
     ax.set_xlim(0, max(max(r[2], r[3]) for r in res) * 1.45)
-    style(ax, "8 petites tâches à la suite : coût total", "USD (prix public)")
+    style(ax, "8 small tasks in a row: total cost", "USD (public price)")
     fig.tight_layout()
     fig.savefig(os.path.join(SORTIE, "long.png"))
     plt.close(fig)
@@ -128,19 +130,19 @@ def long_test():
 def main():
     os.makedirs(SORTIE, exist_ok=True)
     res = mesurer()
-    barres_h(res, lambda r: r["surcout"], "Surcoût par conversation, contre « sans règles » du même jour",
-             "% de coût en plus (moins = mieux)", "surcout.png", lambda v: f"+{v:.0f} %")
+    barres_h(res, lambda r: r["surcout"], "Extra cost per conversation, vs. \"no rules\" on the same day",
+             "% extra cost (lower = better)", "surcout.png", lambda v: f"{v:+.0f} %")
     sans_notes = res[-1]["notes_sans"]
-    barres_h(res, lambda r: 100 * r["notes"][0] / r["notes"][1], "Notes du projet tenues à jour",
-             "% des tâches de code (plus = mieux)", "notes.png", lambda v: f"{v:.0f} %",
+    barres_h(res, lambda r: 100 * r["notes"][0] / r["notes"][1], "Project notes kept up to date",
+             "% of coding tasks (higher = better)", "notes.png", lambda v: f"{v:.0f} %",
              ref=100 * sans_notes[0] / sans_notes[1])
-    barres_h(res, lambda r: r["etapes"], "Étapes par conversation (chaque étape relit toute la conversation)",
-             "étapes en moyenne (moins = mieux)", "etapes.png", lambda v: f"{v:.1f}")
-    print("| version | conv. | réussies | coût moyen | surcoût | étapes | notes à jour | simple question |")
+    barres_h(res, lambda r: r["etapes"], "Steps per conversation (each step re-reads the whole conversation)",
+             "average steps (lower = better)", "etapes.png", lambda v: f"{v:.1f}")
+    print("| version | conv. | passed | mean cost | extra cost | steps | notes updated | simple question |")
     print("|---|---|---|---|---|---|---|---|")
     for r in res:
         q = f"{r['question']:.3f} $" if r["question"] else "-"
-        print(f"| {r['nom']} | {r['n']} | {r['reussi'][0]}/{r['reussi'][1]} | {r['cout']:.3f} $ | +{r['surcout']:.0f} % | "
+        print(f"| {r['nom']} | {r['n']} | {r['reussi'][0]}/{r['reussi'][1]} | {r['cout']:.3f} $ | {r['surcout']:+.0f} % | "
               f"{r['etapes']:.1f} | {r['notes'][0]}/{r['notes'][1]} | {q} |")
     for nom, f, c, p in long_test():
         print(f"long | {nom} | continu {c:.3f} $ | passation {p:.3f} $")

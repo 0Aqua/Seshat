@@ -1,6 +1,6 @@
 # Seshat
 
-Seshat (ex-econome) : plugin Claude Code et skills claude.ai en français (règles de travail) + banc de test qui les mesure.
+Seshat : plugin Claude Code et skills claude.ai en français (règles de travail) + banc de test qui les mesure.
 
 - Plugin : `plugins/seshat/` (règles injectées par hook : `regles/regles.md`). Skills claude.ai : `skills-claude-ai/v3/` (v2 = version mesurée, gardée pour comparer).
 - Banc : `banc/` (lancer.py lance des conversations neuves, analyser.py mesure, graphiques.py dessine).

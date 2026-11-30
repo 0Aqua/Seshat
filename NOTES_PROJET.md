@@ -1,4 +1,4 @@
-# Notes du projet Seshat (ex-econome)
+# Notes du projet Seshat
 
 ## État
 - PROCHAINE ÉTAPE (décidée) : tout passer en anglais sans rien perdre. Règle de langue -> « reply in the user's language »
@@ -11,7 +11,7 @@
 - Utilisateur : laptop et fixe via navigateur (claude.ai/code = cloud, chat = skills) ; rien à installer sur les PC.
   Script de démarrage cloud (env Default) installe Seshat pour tous les dépôts. Licence MIT gardée (comme caveman, superpowers).
   Reste à faire par l'utilisateur sur GitHub : description et topics (je n'ai pas le droit de modifier les réglages du dépôt).
-- Renommé econome -> Seshat (nov. 2026) : plugin plugins/seshat, installation `seshat@seshat`, dépôt 0Aqua/seshat (public). En-tête des règles du plugin : « Règles de travail Seshat (plugin) », cité tel quel dans la description du skill regles-de-travail (ne pas changer l'un sans l'autre). Revérifié : serie-mixte-seshat.
+- Seshat : plugin plugins/seshat, installation `seshat@seshat`, dépôt 0Aqua/seshat (public). En-tête des règles du plugin : « Règles de travail Seshat (plugin) », cité tel quel dans la description du skill regles-de-travail (ne pas changer l'un sans l'autre). Revérifié : serie-mixte-seshat.
 - Mesuré (108 conversations, Opus 5.5) : skills d'origine / nettoyés / légers contre « sans ». Voir README, ANALYSE.md, resultats/.
 - Mesuré aussi (nov. 2026) : v2 et plugin (banc/resultats/serie-v2, 81 conv.) + test long (banc/resultats/long-v2). Chiffres dans README et ANALYSE.md.
 - Skills installés sur claude.ai = v2 du dépôt (vérifié).

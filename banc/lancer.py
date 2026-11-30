@@ -7,18 +7,18 @@ distant local), le même modèle, aucun connecteur. Sorties : resultats/<run>/<v
 import argparse, glob, json, os, random, re, shutil, subprocess, sys, time
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-PERSO = ["regles-de-travail", "regles-code", "architecture-projet", "passation", "npassation"]
+PERSO = ["regles-de-travail", "regles-code", "architecture-projet", "passation", "npassation",
+         "work-rules", "project-structure", "handoff"]
 VARIANTES = {  # dossier contenant les 4 skills perso, ou None = sans
     "sans": None,
     "v2": os.path.join(ICI, "..", "skills-claude-ai", "v2"),
     "v3": os.path.join(ICI, "..", "skills-claude-ai", "v3"),
+    "v4": os.path.join(ICI, "..", "skills-claude-ai", "v4"),  # v3 en anglais (réponses dans la langue de l'utilisateur)
     "mixte": os.path.join(ICI, "..", "skills-claude-ai", "v3"),  # skills v3 + plugin (cas réel : skills synchronisés)
     "net": os.path.join(ICI, "..", "skills", "nettoyes"),
     "leger": os.path.join(ICI, "..", "skills", "leger"),
 }
 PLUGINS = {  # variantes chargées comme plugin (--plugin-dir) par-dessus une config « sans »
-    "plugin": os.path.join(ICI, "..", "plugin", "econome"),
-    "plugA": os.path.join(ICI, "..", "plugin", "variantes", "econome-a"),
     "plugB": os.path.join(ICI, "..", "plugins", "seshat"),
     "mixte": os.path.join(ICI, "..", "plugins", "seshat"),
 }

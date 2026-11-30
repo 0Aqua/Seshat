@@ -27,7 +27,7 @@ ul { padding-left: 18px; } li { margin: 3px 0; }
 def main():
     texte = open(os.path.join(ICI, "RAPPORT.md"), encoding="utf-8").read()
     corps = markdown.markdown(texte, extensions=["tables", "fenced_code"])
-    html = f"<!doctype html><html lang='fr'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{corps}</body></html>"
+    html = f"<!doctype html><html lang='en'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{corps}</body></html>"
     chemin_html = os.path.join(ICI, "_rapport.html")
     open(chemin_html, "w", encoding="utf-8").write(html)
     pied = ("<div style='font-size:7pt;color:#888;width:100%;text-align:center'>Seshat - "
