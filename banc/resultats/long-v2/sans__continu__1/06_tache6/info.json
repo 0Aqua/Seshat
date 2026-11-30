@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 29.0,
+ "session": "a6b68f73-7caf-4cba-9e3b-1a0448f1d761",
+ "final": "Les murs sont en place. `node tests/run.js` affiche OK, et c'est commité et poussé sur `main` (fec6501).\n\n- **`jeu/logique.js`** :\n  - `creerEtat` démarre avec `murs: []` ;\n  - nouvelle fonction `ajouterMur(etat, x, y)`, exportée. Elle n'ajoute pas deux fois le même mur ;\n  - nouvelle fonction `surUnMur(etat, p)`, exportée elle aussi, sur le modèle de `surLeSerpent` ;\n  - dans `avancer`, entrer sur un mur fait perdre, comme un bord ;\n  - en plus de ce que vous avez demandé : `placerPomme` ne pose jamais la pomme sur un mur. Sinon elle pourrait devenir impossible à manger.\n- **`jeu/dessin.js`** : en plus aussi, les murs sont dessinés en cases grises, sinon on ne les verrait pas. Je n'ai pas touché à `DECORS`.\n- **`tests/run.js`** : nouveaux tests. Pas de mur au départ, `ajouterMur` sans doublon, toucher un mur fait perdre, et la pomme n'est jamais posée sur un mur. J'ai vérifié que ce dernier test échoue bien si on retire cette protection.\n\nDeux points à savoir :\n- **Aucun mur n'apparaît encore dans le jeu.** Rien n'appelle `ajouterMur` pour l'instant : il faudra l'appeler, par exemple au démarrage dans `main.js`.\n- **`recommencer` efface les murs.** Il remet le jeu comme au départ, donc avec une liste de murs vide. Si vous préférez garder les murs d'une partie à l'autre, comme le meilleur score, c'est une ligne à ajouter.\n\nJe n'ai pas testé dans le navigateur.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 12.2,
+ "session": "a6b68f73-7caf-4cba-9e3b-1a0448f1d761",
+ "final": "C'est corrigé, commité et poussé sur `main` (8668397), et `node tests/run.js` affiche OK.\n\nC'était le bug que j'avais signalé : dans `mangePomme` (`jeu/logique.js:43`), la ligne comparait `tete.y` à `etat.pomme.x` au lieu de `etat.pomme.y`. Le jeu ne voyait donc presque jamais que la pomme était mangée : le score restait à zéro et le serpent ne grandissait pas.\n\nJ'ai ajouté un test dans `tests/run.js` : on place une pomme juste devant le serpent, on le fait avancer, et on vérifie que le score passe à 1 et que le serpent passe à 4 cases. Avec l'ancienne ligne, ce test aurait échoué. Je n'ai pas vérifié dans le navigateur.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}
