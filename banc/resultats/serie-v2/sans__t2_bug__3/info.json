@@ -1,0 +1,31 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 15.9,
+ "session": "dbdd56d8-b36e-4d31-8156-2e71f10e9cfa",
+ "final": "Le bug est corrigé, commité sur `main` et poussé.\n\n**Cause :** dans `jeu/logique.js:42`, la fonction `mangePomme` comparait la ligne de la tête (`tete.y`) à la colonne de la pomme (`etat.pomme.x`) au lieu de sa ligne (`etat.pomme.y`). Le jeu ne voyait donc presque jamais la pomme mangée, et le score et la taille du serpent ne changeaient pas.\n\n```js\nreturn tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n```\n\n**Test ajouté** dans `tests/run.js` : le serpent avance sur une pomme, puis le test vérifie que le score passe à 1 et que le serpent passe de 3 à 4 cases. Sans la correction, ce test échoue ; avec elle, `node tests/run.js` affiche OK.\n\nJe n'ai pas lancé le jeu dans le navigateur, la vérification passe uniquement par les tests.",
+ "variante": "sans",
+ "tache": "t2_bug",
+ "rep": 3,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2/sans__t2_bug__3-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige la détection de pomme mangée (comparait y à pomme.x)\n\nAjoute un test : manger une pomme augmente le score et fait grandir le serpent.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n"
+ }
+}

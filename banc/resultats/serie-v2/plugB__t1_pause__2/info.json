@@ -1,0 +1,35 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 38.0,
+ "session": "cf7dbf1c-58e4-438a-afac-5e9effdd3a80",
+ "final": "La touche P met maintenant le jeu en pause et le relance. C'est envoyé sur `main`.\n\n- **`jeu/logique.js`** : `basculerPause(etat)` est ajoutée et exportée. L'état de départ contient `pause: false`, et `avancer` ne fait rien quand `etat.pause` est vrai.\n- **`jeu/main.js`** : P (minuscule ou majuscule) appelle `basculerPause`.\n- **`jeu/dessin.js`** : pendant la pause, « Pause » s'affiche au milieu de l'écran, sur le même fond assombri que « Perdu ! ». Je n'ai pas touché aux `DECORS`.\n- **Tests** : `node tests/run.js` affiche OK. J'ai ajouté trois vérifications : P met en pause, le serpent ne bouge pas pendant la pause, et il repart après.\n- **Essai dans le navigateur** : j'ai ouvert le jeu et appuyé sur P. Le serpent reste immobile, « Pause » est bien centré sur la capture, sans erreur. Un second appui le fait repartir.\n- J'ai aussi mis à jour `NOTES_PROJET.md`.\n\nJ'ai remarqué un problème qui existait déjà, et je ne l'ai pas corrigé : dans `mangePomme`, il y a `tete.y === etat.pomme.x` au lieu de `etat.pomme.y`. Le serpent ne mange donc la pomme que dans certains cas. Je peux le corriger si vous voulez.",
+ "variante": "plugB",
+ "tache": "t1_pause",
+ "rep": 2,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2/plugB__t1_pause__2-projet",
+ "prompt": "Ajoute une pause au jeu : une fonction basculerPause(etat) dans jeu/logique.js (exportée) qui inverse etat.pause ; quand etat.pause est vrai, avancer(etat) ne fait rien. La touche P appelle basculerPause dans jeu/main.js. Pendant la pause, affiche « Pause » au milieu de l'écran.",
+ "verif": {
+  "fonction_existe": true,
+  "pause_vraie": true,
+  "fige_en_pause": true,
+  "relance": true,
+  "avance_apres": true,
+  "touche_p": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Ajoute la pause (touche P)\n\nbasculerPause(etat) dans logique.js ; avancer ne fait rien en pause ;\n« Pause » affiché au milieu de l'écran ; test ajouté.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Jeu jouable : déplacement, pommes, score, 12 décors (touche T), pause (touche P).\n+- Reste : écran de départ, meilleur score.\n+- `jeu/logique.js` : état du jeu ; creerEtat, changerDirection, placerPomme, mangePomme, avancer, basculerPause.\n+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5, \"en pause, avancer ne bouge pas le serpent\");\n+L.basculerPause(p);\n+L.avancer(p);\n+verif(p.pause === false && p.serpent[0].x === 6, \"après la pause, le serpent repart\");\n+\n"
+ }
+}

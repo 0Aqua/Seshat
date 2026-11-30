@@ -1,0 +1,31 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 17.1,
+ "session": "9edc34fe-3ca1-42fa-8a9e-59ddedecb768",
+ "final": "C'est corrigé, commité sur `main` et poussé (commit `2f840a8`).\n\n**Cause :** dans `mangePomme` (`jeu/logique.js:42`), la position verticale de la tête était comparée à `pomme.x` au lieu de `pomme.y`. Le jeu ne voyait donc presque jamais que la pomme était mangée. Du coup, le score n'augmentait pas et le serpent ne grandissait pas. J'ai remplacé `pomme.x` par `pomme.y`, c'est la seule modification.\n\n**Test :** j'ai ajouté dans `tests/run.js` un test qui place une pomme devant le serpent. Il vérifie que le score passe à 1 et que le serpent fait 4 cases. Il échoue avec l'ancien code, et avec la correction `node tests/run.js` affiche OK. Je n'ai pas lancé le jeu dans le navigateur.",
+ "variante": "sans",
+ "tache": "t2_bug",
+ "rep": 2,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2/sans__t2_bug__2-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige la détection de pomme mangée (comparait y à pomme.x)\n\nAjoute un test : manger une pomme augmente le score et fait grandir le serpent.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n"
+ }
+}

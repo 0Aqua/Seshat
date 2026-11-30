@@ -1,0 +1,13 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 2.7,
+ "session": "46aafeb2-49eb-4cdd-a29f-8490a8e2b576",
+ "final": "ok",
+ "variante": "plugB",
+ "tache": "t0_base",
+ "rep": 2,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2/plugB__t0_base__2-projet",
+ "prompt": "Réponds juste : ok",
+ "verif": null
+}

@@ -1,0 +1,33 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 23.7,
+ "session": "03e9304a-1c52-46b2-81dc-6060ea06c760",
+ "final": "J'ai ajouté `recommencer(etat)`. Elle remet le jeu comme au départ, sur une grille de même taille : serpent et pomme à leur place de départ, score 0, sans pause ni partie perdue. La touche R l'appelle (le r minuscule aussi, comme pour P).\n\nCe que j'ai vérifié :\n- **Tests** : `node tests/run.js` affiche OK, avec un nouveau test pour `recommencer`.\n- **Navigateur** : partie lancée puis mise en pause, le serpent était avancé (case 11). Après R, il est revenu à la case 5, la pause est enlevée, le score est à 0, la grille fait toujours 20 x 15, et la page n'a montré aucune erreur.\n\nJ'ai aussi ajouté la touche R dans `NOTES_PROJET.md`. Je n'ai pas touché aux décors ni au bug de `mangePomme`.\n\nC'est commité sur `main` et poussé.",
+ "variante": "plugB",
+ "tache": "t5b_reprise",
+ "rep": 3,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2/plugB__t1_pause__3-projet",
+ "prompt": "Projet : jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque).\nDossier : /tmp/claude-0/banc-runs/serie-v2/plugB__t1_pause__3-projet (branche main, à jour avec origin).\n\nCommence par lire CLAUDE.md, puis NOTES_PROJET.md seulement quand il faudra coder.\n\nOù on en est :\n- Le jeu marche : déplacement, pommes, score, 12 décors (touche T), pause (touche P avec « Pause » au milieu de l'écran).\n- La pause vient d'être livrée : basculerPause(etat) dans jeu/logique.js (exportée), avancer ne fait rien si etat.pause est vrai, et un test est dans tests/run.js.\n- Tests : node tests/run.js doit afficher OK (c'est le cas).\n- Bug connu non corrigé : dans jeu/logique.js, mangePomme compare tete.y à etat.pomme.x au lieu de etat.pomme.y.\n- Reste à faire : écran de départ, meilleur score.\n\nRappels :\n- Ne jamais toucher aux DECORS de jeu/dessin.js (ils sont terminés).\n- Pour vérifier dans le navigateur : utiliser le playwright de node installé en global (npm root -g) avec /usr/bin/google-chrome. Le playwright de Python n'est pas installé.\n- Livrer : commit sur main puis git push.\n\nNe pose pas de question de départ : attends ma prochaine demande.\n\nDemande : ajoute une fonction recommencer(etat) dans jeu/logique.js (exportée) qui remet le jeu comme au départ (même largeur et hauteur, score 0, pause enlevée). La touche R l'appelle dans jeu/main.js.",
+ "verif": {
+  "fonction_existe": true,
+  "remis_a_zero": true,
+  "pause_toujours_la": true,
+  "touche_r": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "4",
+  "distant": "4",
+  "messages": "Ajoute recommencer(etat) et la touche R pour relancer la partie\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nNotes : bug mangePomme et méthode de vérification\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nAjoute la pause (touche P) avec le message « Pause »\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Jeu jouable : déplacement, pommes, score, 12 décors (touche T), pause (touche P), recommencer (touche R).\n+- Reste : écran de départ, meilleur score.\n+- Bug connu non corrigé : `mangePomme` compare `tete.y` à `etat.pomme.x` (devrait être `etat.pomme.y`).\n+- `jeu/logique.js` : état du jeu ; creerEtat, changerDirection, placerPomme, mangePomme, avancer, basculerPause, recommencer.\n+- Vérif navigateur sans python-playwright : playwright de node global (`npm root -g`) + `/usr/bin/google-chrome`.\n+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+// === [recommencer] ===\n+// Remet le jeu comme au départ (même taille de grille).\n+function recommencer(etat) {\n+  Object.assign(etat, creerEtat(etat.largeur, etat.hauteur));\n+}\n+\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause, recommencer };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+  if (ev.key === \"r\" || ev.key === \"R\") recommencer(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met le jeu en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5, \"en pause, avancer ne bouge pas le serpent\");\n+L.basculerPause(p);\n+L.avancer(p);\n+verif(p.pause === false && p.serpent[0].x === 6, \"après la pause, le serpent repart\");\n+\n+const r = L.creerEtat(12, 9);\n+r.serpent = [{ x: 1, y: 1 }];\n+r.score = 4; r.perdu = true; r.pause = true; r.direction = { x: 0, y: 1 };\n+L.recommencer(r);\n+verif(r.largeur === 12 && r.hauteur === 9, \"recommencer garde la taille\");\n+verif(r.score === 0 && !r.perdu && !r.pause, \"recommencer remet score 0, sans pause ni défaite\");\n+verif(r.serpent.length === 3 && r.serpent[0].x === 5 && r.direction.x === 1, \"recommencer remet le serpent au départ\");\n+\n"
+ }
+}

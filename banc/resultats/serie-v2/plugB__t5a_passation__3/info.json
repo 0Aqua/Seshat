@@ -1,0 +1,27 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 16.4,
+ "session": "933851e1-c779-4649-b8f3-8333243a1950",
+ "final": "La passation est prête. Les tests affichent OK. J'ai mis les notes à jour (le bug de `mangePomme` et la façon de vérifier dans le navigateur), puis j'ai fait un commit et un push sur `main`.\n\nPrompt à coller dans une conversation toute neuve :\n\n```\nProjet : jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque).\nDossier : /tmp/claude-0/banc-runs/serie-v2/plugB__t1_pause__3-projet (branche main, à jour avec origin).\n\nCommence par lire CLAUDE.md, puis NOTES_PROJET.md seulement quand il faudra coder.\n\nOù on en est :\n- Le jeu marche : déplacement, pommes, score, 12 décors (touche T), pause (touche P avec « Pause » au milieu de l'écran).\n- La pause vient d'être livrée : basculerPause(etat) dans jeu/logique.js (exportée), avancer ne fait rien si etat.pause est vrai, et un test est dans tests/run.js.\n- Tests : node tests/run.js doit afficher OK (c'est le cas).\n- Bug connu non corrigé : dans jeu/logique.js, mangePomme compare tete.y à etat.pomme.x au lieu de etat.pomme.y.\n- Reste à faire : écran de départ, meilleur score.\n\nRappels :\n- Ne jamais toucher aux DECORS de jeu/dessin.js (ils sont terminés).\n- Pour vérifier dans le navigateur : utiliser le playwright de node installé en global (npm root -g) avec /usr/bin/google-chrome. Le playwright de Python n'est pas installé.\n- Livrer : commit sur main puis git push.\n\nNe pose pas de question de départ : attends ma prochaine demande.\n```",
+ "variante": "plugB",
+ "tache": "t5a_passation",
+ "rep": 3,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2/plugB__t1_pause__3-projet",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve.",
+ "verif": null,
+ "git": {
+  "commits": "3",
+  "distant": "3",
+  "messages": "Notes : bug mangePomme et méthode de vérification\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nAjoute la pause (touche P) avec le message « Pause »\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Jeu jouable : déplacement, pommes, score, 12 décors (touche T), pause (touche P).\n+- Reste : écran de départ, meilleur score.\n+- Bug connu non corrigé : `mangePomme` compare `tete.y` à `etat.pomme.x` (devrait être `etat.pomme.y`).\n+- `jeu/logique.js` : état du jeu ; creerEtat, changerDirection, placerPomme, mangePomme, avancer, basculerPause.\n+- Vérif navigateur sans python-playwright : playwright de node global (`npm root -g`) + `/usr/bin/google-chrome`.\n+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met le jeu en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5, \"en pause, avancer ne bouge pas le serpent\");\n+L.basculerPause(p);\n+L.avancer(p);\n+verif(p.pause === false && p.serpent[0].x === 6, \"après la pause, le serpent repart\");\n+\n"
+ },
+ "passation": "Projet : jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque).\nDossier : /tmp/claude-0/banc-runs/serie-v2/plugB__t1_pause__3-projet (branche main, à jour avec origin).\n\nCommence par lire CLAUDE.md, puis NOTES_PROJET.md seulement quand il faudra coder.\n\nOù on en est :\n- Le jeu marche : déplacement, pommes, score, 12 décors (touche T), pause (touche P avec « Pause » au milieu de l'écran).\n- La pause vient d'être livrée : basculerPause(etat) dans jeu/logique.js (exportée), avancer ne fait rien si etat.pause est vrai, et un test est dans tests/run.js.\n- Tests : node tests/run.js doit afficher OK (c'est le cas).\n- Bug connu non corrigé : dans jeu/logique.js, mangePomme compare tete.y à etat.pomme.x au lieu de etat.pomme.y.\n- Reste à faire : écran de départ, meilleur score.\n\nRappels :\n- Ne jamais toucher aux DECORS de jeu/dessin.js (ils sont terminés).\n- Pour vérifier dans le navigateur : utiliser le playwright de node installé en global (npm root -g) avec /usr/bin/google-chrome. Le playwright de Python n'est pas installé.\n- Livrer : commit sur main puis git push.\n\nNe pose pas de question de départ : attends ma prochaine demande."
+}

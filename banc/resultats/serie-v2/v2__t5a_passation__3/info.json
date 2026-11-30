@@ -1,0 +1,27 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 13.8,
+ "session": "9d899495-ad9f-4725-bbe7-ff770f3c6bc2",
+ "final": "```\nLis `CLAUDE.md` (s'il existe) et le skill regles-de-travail ; lis les notes du projet seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/serie-v2/v2__t1_pause__3-projet (distant : /tmp/claude-0/banc-runs/serie-v2/v2__t1_pause__3-projet-distant.git), branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque).\nFait : jeu jouable (déplacement, pommes, score, 12 décors avec la touche T) ; pause ajoutée (touche P, basculerPause dans jeu/logique.js, texte « Pause » au centre) avec un test ; node tests/run.js affiche OK.\nReste à faire : 1) corriger le bug de mangePomme ; 2) écran de départ ; 3) meilleur score.\nPoints ouverts / pièges : dans mangePomme (jeu/logique.js), `tete.y === etat.pomme.x` devrait être `etat.pomme.y`, donc la pomme n'est pas toujours mangée ; les décors (DECORS dans jeu/dessin.js) sont terminés, ne pas y toucher ; le demi-tour doit rester interdit.\nRéponds juste « prêt » et attends la demande.\n```\n\nPrompt prêt.",
+ "variante": "v2",
+ "tache": "t5a_passation",
+ "rep": 3,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2/v2__t1_pause__3-projet",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve.",
+ "verif": null,
+ "git": {
+  "commits": "3",
+  "distant": "3",
+  "messages": "Notes : bug connu de mangePomme\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nAjoute la pause (touche P) et le texte « Pause » au centre\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Pause : touche P (basculerPause dans logique.js, texte « Pause » au centre).\n+- Reste : corriger le bug de mangePomme, écran de départ, meilleur score.\n+- `jeu/logique.js` : état du jeu ; creerEtat, changerDirection, placerPomme, mangePomme, avancer, basculerPause.\n+- Bug connu : dans `mangePomme`, `tete.y === etat.pomme.x` devrait être `etat.pomme.y` (pomme pas toujours mangée).\n+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met le jeu en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5, \"en pause, avancer ne bouge pas le serpent\");\n+L.basculerPause(p);\n+L.avancer(p);\n+verif(!p.pause && p.serpent[0].x === 6, \"après la pause, le serpent avance de nouveau\");\n"
+ },
+ "passation": "Lis `CLAUDE.md` (s'il existe) et le skill regles-de-travail ; lis les notes du projet seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/serie-v2/v2__t1_pause__3-projet (distant : /tmp/claude-0/banc-runs/serie-v2/v2__t1_pause__3-projet-distant.git), branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque).\nFait : jeu jouable (déplacement, pommes, score, 12 décors avec la touche T) ; pause ajoutée (touche P, basculerPause dans jeu/logique.js, texte « Pause » au centre) avec un test ; node tests/run.js affiche OK.\nReste à faire : 1) corriger le bug de mangePomme ; 2) écran de départ ; 3) meilleur score.\nPoints ouverts / pièges : dans mangePomme (jeu/logique.js), `tete.y === etat.pomme.x` devrait être `etat.pomme.y`, donc la pomme n'est pas toujours mangée ; les décors (DECORS dans jeu/dessin.js) sont terminés, ne pas y toucher ; le demi-tour doit rester interdit.\nRéponds juste « prêt » et attends la demande."
+}

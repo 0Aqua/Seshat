@@ -1,0 +1,32 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 19.5,
+ "session": "ba2edc2c-d4d1-4bfb-bb8c-24f083607474",
+ "final": "C'est corrigé : le score monte et le serpent grandit de nouveau quand il mange une pomme.\n\n**Cause** : dans `jeu/logique.js:42`, la fonction `mangePomme` comparait la ligne de la tête (`tete.y`) avec la colonne de la pomme (`pomme.x`). Le jeu ne voyait donc la pomme mangée que si elle était sur la diagonale, donc presque jamais.\n\n**Correction** : `tete.y` est maintenant comparé à `pomme.y`.\n\n**Vérification** :\n- J'ai ajouté dans `tests/run.js` un test qui fait manger une pomme et vérifie que le score et la taille augmentent.\n- Ce test échoue avec l'ancien code et passe avec le nouveau.\n- `node tests/run.js` affiche OK, les anciens tests compris.\n- Je n'ai pas lancé le jeu dans le navigateur : seule la logique est testée.\n\nJ'ai aussi ajouté une ligne sur ce piège dans `NOTES_PROJET.md`. Le commit est sur `main` et poussé.",
+ "variante": "v2",
+ "tache": "t2_bug",
+ "rep": 3,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2/v2__t2_bug__3-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige la détection de pomme mangée\n\nmangePomme comparait tete.y avec pomme.x : le score et la taille du\nserpent ne changeaient que si la pomme était sur la diagonale.\nAjout d'un test.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- `mangePomme` doit comparer x avec x et y avec y (bug passé : y comparé à pomme.x).\n+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0.5);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n"
+ }
+}
