@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 18.9,
+ "session": "0006b22c-9724-446e-9018-91fc9cea6ea5",
+ "final": "Le meilleur score est en place et s'affiche en haut à gauche, sur la même ligne que le score : « Score : 3   Meilleur : 5 ». Les tests passent (`node tests/run.js` affiche OK) et le commit est poussé sur `main`. Je n'ai pas vérifié l'affichage dans le navigateur.\n\n- **`jeu/logique.js`** : `creerEtat` part avec `meilleur: 0`. Quand le serpent mange une pomme et que le score dépasse `etat.meilleur`, le meilleur score prend sa valeur. Avec `recommencer`, le score revient à 0 mais le meilleur score est gardé.\n- **`jeu/dessin.js`** : seul `dessinerScore` change, il affiche aussi le meilleur score. Je n'ai pas touché aux décors.\n- **`tests/run.js`** : j'ai ajouté des tests. Le meilleur score vaut 0 au départ, suit le score quand celui-ci le dépasse, reste après `recommencer` et ne change pas quand le score est égal ou plus bas.\n\nJ'ai modifié un test de l'étape précédente. Il vérifiait que `recommencer` ne créait pas de meilleur score là où il n'y en avait pas. Comme `meilleur` vaut maintenant 0 dès le départ, ce test vérifie désormais qu'il reste à 0.\n\nLe meilleur score n'est pas sauvegardé : il revient à 0 quand on recharge la page.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}

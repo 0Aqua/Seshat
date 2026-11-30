@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 11.2,
+ "session": "0006b22c-9724-446e-9018-91fc9cea6ea5",
+ "final": "C'est corrigé et poussé sur `main`. Les tests passent (`node tests/run.js` affiche OK), mais je n'ai pas joué une partie dans le navigateur pour le voir.\n\nC'était le bug signalé à l'étape précédente. Dans `mangePomme` (`jeu/logique.js`), la position verticale de la tête était comparée à la position horizontale de la pomme au lieu de sa position verticale. Le serpent ne mangeait donc une pomme que si elle avait la même valeur en x et en y, ce qui n'arrive presque jamais. C'est le cas de la première pomme, placée en (8, 5).\n\nJ'ai ajouté un test dans `tests/run.js`. Il place une pomme juste devant le serpent et vérifie que le score passe à 1 et que le serpent fait 4 cases. Ce test aurait échoué avant la correction.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

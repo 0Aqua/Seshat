@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 25.1,
+ "session": "2ce7c230-a3fc-47a8-810e-8efd4a32ec43",
+ "final": "La touche B active ou désactive les bords ouverts : sortir d'un côté fait revenir de l'autre côté au lieu de perdre. C'est commité sur `main` (dd40874) et poussé. `node tests/run.js` affiche OK, mais je n'ai toujours rien testé dans un navigateur.\n\n**Ce qui a changé :**\n- **`jeu/logique.js`** :\n  - `creerEtat` crée `bordsOuverts: false`.\n  - La nouvelle fonction `basculerBords(etat)`, exportée, inverse cette valeur.\n  - Dans `avancer`, quand les bords sont ouverts, la tête qui sort d'un côté réapparaît de l'autre côté. Si un mur ou le corps du serpent se trouve sur cette case, on perd quand même.\n- **`jeu/main.js`** : les touches B et b appellent `basculerBords`.\n- **`tests/run.js`** : 10 nouveaux tests. Ils couvrent l'activation et la désactivation, la sortie par chacun des quatre côtés, la défaite avec les bords fermés, le mur de l'autre côté et recommencer.\n\n**Un choix que j'ai fait :** R (recommencer) garde l'option bords ouverts, comme le meilleur score, pour qu'on ne la perde pas à chaque partie. Les murs, eux, sont toujours effacés par R. Si tu préfères que R referme aussi les bords, c'est un petit changement.\n\n**Ce qui manque :** rien à l'écran n'indique si les bords sont ouverts, comme pour la pause. Je peux ajouter un petit indicateur si tu veux.",
+ "prompt": "Ajoute une option bords ouverts : si etat.bordsOuverts est vrai, sortir d'un côté fait revenir de l'autre côté au lieu de perdre. La touche B l'active ou la désactive."
+}
