@@ -1,0 +1,32 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 18.6,
+ "session": "cf72dfb8-53b3-4591-bb45-62a32919c7c6",
+ "final": "C'est corrigé et envoyé sur `main`.\n\n**Cause :** dans `jeu/logique.js:42`, la fonction qui vérifie si le serpent mange la pomme comparait la ligne de la tête (`y`) à la colonne de la pomme (`x`). Le jeu ne voyait donc presque jamais le serpent manger : le score ne montait pas et le serpent ne grandissait pas. La comparaison utilise maintenant `y` des deux côtés.\n\n**Vérification :** j'ai ajouté un test où le serpent mange une pomme placée en x=6, y=5. Le test vérifie que le score passe à 1 et que le serpent fait 4 cases. Sur l'ancien code, ce test échoue ; avec la correction, `node tests/run.js` affiche OK et les anciens tests passent toujours. Je n'ai pas lancé le jeu dans un navigateur.\n\nJ'ai aussi ajouté une ligne sur ce piège dans `NOTES_PROJET.md`.",
+ "variante": "plugB",
+ "tache": "t2_bug",
+ "rep": 2,
+ "projet": "/tmp/claude-0/banc-runs/serie-v3/plugB__t2_bug__2-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige mangePomme : comparer tete.y à pomme.y (score et croissance)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- `mangePomme` doit comparer x avec x et y avec y (bug corrigé : y était comparé à pomme.x).\n+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0.5);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n"
+ }
+}

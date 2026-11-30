@@ -55,6 +55,23 @@ Tableau complet : `banc/resultats/serie-v2/resume.md` et `mesures.csv`.
 
 ![Coût par conversation](banc/resultats/serie-v2/graphiques/cout.png)
 
+### Versions actuelles : skills v3 et plugin 0.2.0 (36 conversations, 2 essais par tâche)
+
+Comparaison : `banc/resultats/serie-v3/comparaison-v2.md` (fait avec `banc/comparer.py`). Moyenne par conversation,
+hors démarrage à vide. « Sans règles » vient de la série v2 (même banc, même modèle).
+
+| | Sans règles | Skills v2 | Skills v3 | Plugin 0.1 | Plugin 0.2.0 |
+|---|---|---|---|---|---|
+| Tâches réussies | 18/18 | 18/18 | 12/12 | 18/18 | 12/12 |
+| Notes tenues à jour | 5/18 | 14/18 | 8/12 | 15/18 | 10/12 |
+| Coût moyen par conversation | 0,159 $ | 0,194 $ | 0,184 $ | 0,192 $ | 0,174 $ |
+| Surcoût contre « sans » | - | +22 % | +16 % | +21 % | +9 % |
+| Étapes par conversation | 3,6 | 5,3 | 4,7 | 5,0 | 4,2 |
+| Simple question | 0,085 $ | 0,087 $ | 0,085 $ | 0,098 $ | 0,101 $ |
+
+Le surcoût baisse nettement (plugin : de +21 % à +9 %), sans rien casser. Notes un peu moins souvent à jour avec la v3
+(8/12 contre 14/18) : sur 12 cas, l'écart peut être dû au hasard.
+
 ### Conversations longues (8 tâches à la suite, 1 essai par cas)
 
 Tableau : `banc/resultats/long-v2/resume_long.md`. Les 6 cas finissent avec 8 fonctionnalités sur 8 qui marchent.

@@ -1,0 +1,31 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 16.9,
+ "session": "4fa00465-cde8-4888-a119-73099b9bf7af",
+ "final": "C'est corrigé. Commit poussé sur `main`.\n\n**La cause** : dans `jeu/logique.js:42`, la fonction `mangePomme` comparait la ligne de la tête du serpent à la colonne de la pomme (`tete.y === etat.pomme.x`) au lieu de sa ligne. Le jeu ne voyait donc presque jamais que la pomme était mangée : le score ne montait pas et le serpent ne grandissait pas. J'ai remplacé `pomme.x` par `pomme.y`.\n\n**Les tests** : j'ai ajouté dans `tests/run.js` un test qui vérifie que manger une pomme fait monter le score et grandir le serpent. Il échoue sans le correctif et passe avec. `node tests/run.js` affiche OK. Je n'ai pas lancé le jeu dans le navigateur.",
+ "variante": "v3",
+ "tache": "t2_bug",
+ "rep": 2,
+ "projet": "/tmp/claude-0/banc-runs/serie-v3/v3__t2_bug__2-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige la détection de la pomme mangée (comparaison sur y)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0.5);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n+const q = L.creerEtat(20, 15);\n+q.pomme = { x: 6, y: 6 };\n+L.avancer(q);\n+verif(q.score === 0 && q.serpent.length === 3, \"pas de pomme mangée si seule la colonne correspond\");\n"
+ }
+}

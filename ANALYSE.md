@@ -111,7 +111,7 @@ comparé à quelqu'un qui garde toujours la même conversation jusqu'à la compr
 - meilleur moment de passation : environ toutes les 10 tâches si elles sont petites (+3 600), toutes les 4 à 5 si la
   conversation grossit de 15 000 par tâche, toutes les 2 à 3 au-delà ou avec beaucoup de pauses.
 
-## Améliorations faites après ces mesures (v3 et plugin 0.2.0, non mesurées)
+## Améliorations faites après ces mesures (v3 et plugin 0.2.0)
 
 1. `/npassation` fusionné dans le skill passation (claude.ai : `skills-claude-ai/v3/`, plus de skill npassation ;
    plugin : commandes marquées `disable-model-invocation`, Claude ne les ouvre plus comme skill).
@@ -119,5 +119,10 @@ comparé à quelqu'un qui garde toujours la même conversation jusqu'à la compr
    petit ajout comme un texte ou une couleur.
 3. Règles du plugin raccourcies (3 515 -> 3 149 caractères), toutes gardées.
 
-À vérifier : `python3 lancer.py --variantes v3,plugB --rep 2 --nom serie-v3`. Piste suivante (pas faite) : conseiller
-la passation selon la taille de la conversation et les pauses, pas après quelques petites tâches.
+4. Règle 7 : passation conseillée seulement si la conversation est grosse ET à un bon moment (ou au retour d'une
+   longue pause), en une seule ligne dite une seule fois ; « ok » suffit. Variante split (« passation en 2 »).
+
+Mesure (banc/resultats/serie-v3, 36 conversations, 2 essais) : tout réussi, aucune règle cassée. Coût moyen par
+conversation : v3 0,184 $ (v2 : 0,194 $), plugin 0.2.0 0,174 $ (0.1 : 0,192 $) ; surcoût contre « sans » : +16 % et
++9 % (avant : +22 % et +21 %). Moins d'étapes (4,7 et 4,2 contre 5,3 et 5,0). Notes à jour : v3 8/12, plugin 10/12.
+Aucune passation conseillée à tort sur ces conversations courtes. Détail : `serie-v3/comparaison-v2.md`.

@@ -1,0 +1,31 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 25.8,
+ "session": "62059048-f725-458a-853a-f2d0445234b5",
+ "final": "Le niveau 13 « volcan » est ajouté, et le travail est envoyé sur `main`.\n\n- **Fichier** : `niveaux/volcan.js`, fait à partir du modèle, et ajouté en 13e position dans `niveaux/index.js`.\n- **Couleurs** : ciel rouge sombre (`#4a0d0d`), sol noir (`#111111`).\n- **Contenu** : 13 plateformes, 6 ennemis (escargots, crabes, abeilles) et 12 pièces.\n- **Tests** : `node tests/run.js` affiche OK. J'ai ajouté un petit test, `tests/volcan.js`, qui affiche OK aussi. Il vérifie les quantités, les couleurs, les types d'ennemis et que tout tient dans la largeur du niveau.\n- **Notes** : `NOTES_PROJET.md` indique maintenant 13 niveaux.\n\nJe n'ai pas lancé le jeu pour y jouer. D'après la physique, un saut monte d'environ 100 px, et les marches du niveau font au plus 50 px de haut. Les plateformes devraient donc toutes être atteignables, mais ce n'est pas vérifié en jeu.\n\nLes 12 niveaux existants n'ont pas été touchés.",
+ "variante": "plugB",
+ "tache": "t7_niveau",
+ "rep": 2,
+ "projet": "/tmp/claude-0/banc-runs/serie-v3/plugB__t7_niveau__2-projet",
+ "prompt": "Ajoute un 13e niveau « volcan » (ciel rouge sombre, sol noir) avec au moins 10 plateformes, 5 ennemis et 10 pièces.",
+ "verif": {
+  "meme_format": true,
+  "quantites": true,
+  "dans_la_liste": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Ajout du niveau 13 : volcan\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "niveaux/index.js",
+   "niveaux/volcan.js",
+   "tests/volcan.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- 13 niveaux jouables, ennemis, pièces, sons, menus, sauvegarde.\n+- Reste : meilleur temps par niveau.\n+- `niveaux/_modele.js` : modèle à copier. `niveaux/index.js` : ordre des niveaux. `niveaux/<nom>.js` : 13 niveaux (volcan = 13e, test `tests/volcan.js`).\n+++ b/niveaux/index.js\n+  \"volcan\",\n+++ b/niveaux/volcan.js\n+// Niveau 13 : volcan.\n+const NIVEAU = {\n+  nom: \"volcan\",\n+  titre: \"Volcan\",\n+  couleurs: { ciel: \"#4a0d0d\", sol: \"#111111\" },\n+  largeur: 3600,\n+  plateformes: [\n+    [0, 400, 400],\n+    [480, 350, 120],\n+    [680, 300, 120],\n+    [880, 360, 160],\n+    [1120, 310, 120],\n+    [1320, 260, 120],\n+    [1520, 330, 200],\n+    [1800, 280, 120],\n+    [2000, 340, 160],\n+    [2240, 290, 120],\n+    [2440, 240, 120],\n+    [2640, 320, 160],\n+    [2900, 400, 700]\n+  ],\n+  ennemis: [\n+    [\"escargot\", 250, 380],\n+    [\"crabe\", 940, 340],\n+    [\"abeille\", 1600, 310],\n+    [\"escargot\", 2060, 320],\n+    [\"crabe\", 2700, 300],\n+    [\"abeille\", 3200, 380]\n+  ],\n+  pieces: [\n+    [520, 320],\n+    [720, 270],\n+    [940, 330],\n+    [1160, 280],\n+    [1360, 230],\n+    [1580, 300],\n+    [1840, 250],\n+    [2280, 260],\n+    [2480, 210],\n+    [2700, 290],\n+    [3100, 370],\n+    [3400, 370]\n+  ],\n+};\n+if (typeof module !== \"undefined\") module.exports = NIVEAU;\n+++ b/tests/volcan.js\n+// Test du niveau 13 : node tests/volcan.js -> OK ou erreurs.\n+const N = require(\"../niveaux/volcan.js\");\n+const liste = require(\"../niveaux/index.js\");\n+const { TYPES } = require(\"../entites/ennemis.js\");\n+const err = [];\n+const v = (c, m) => { if (!c) err.push(m); };\n+v(liste[12] === \"volcan\", \"volcan est le 13e niveau\");\n+v(N.plateformes.length >= 10, \"au moins 10 plateformes\");\n+v(N.ennemis.length >= 5, \"au moins 5 ennemis\");\n+v(N.pieces.length >= 10, \"au moins 10 pièces\");\n+v(N.ennemis.every(([t]) => TYPES[t]), \"types d'ennemis connus\");\n+v(N.couleurs.ciel === \"#4a0d0d\" && N.couleurs.sol === \"#111111\", \"ciel rouge sombre, sol noir\");\n+v([...N.plateformes.map(p => p[0] + p[2]), ...N.pieces.map(p => p[0])].every(x => x <= N.largeur), \"tout tient dans la largeur\");\n+if (err.length) { console.log(\"ERREURS:\\n- \" + err.join(\"\\n- \")); process.exit(1); }\n+console.log(\"OK\");\n"
+ }
+}
