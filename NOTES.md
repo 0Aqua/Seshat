@@ -14,6 +14,7 @@
 - Mesuré : series-english (30 conv., --rep 1) : réponses en français 20/20 avec règles (sans : 9/10), surcoût v4 +16 %
   (v3 +20 %), plugin 0.4.0 +8 % (0.3.0 +8 %), notes 6/7 chacun (plugin : t6_muet cause simple non notée ; v4 : t3_csv
   option --csv non notée = vrai oubli). Publié dans README, REPORT.md/.fr.md partie 3, ANALYSIS.md. Règles non modifiées.
+- Reste possible : vérifier en vrai skills v4 + plugin 0.4.0 ensemble (variante mixte, ~3 conv., accord avant ; en v3 + 0.3.0 : skill jamais ouvert avec plugin). Branche `anglais` fusionnée, à supprimer sur GitHub par l'utilisateur (permissions).
 - Reste possible : 2e essai de series-english (--start 2 --rep 2, copier d'abord les dossiers rep 1) pour confirmer les notes.
 - Utilisateur : laptop et fixe via navigateur (claude.ai/code = cloud, chat = skills) ; rien à installer sur les PC.
   Script de démarrage cloud (env Default) installe Seshat pour tous les dépôts. Licence MIT gardée (comme caveman, superpowers).
