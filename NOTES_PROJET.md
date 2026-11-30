@@ -23,7 +23,7 @@
 
 ## Pièges
 - total_cost_usd est CUMULÉ depuis le début de la session : après --resume il compte les tâches d'avant. Coût recalculé sur les tokens (analyser.py, PRIX).
-- CFG_BASE (lancer.py, /tmp/claude-0/cfg) = copie de ~/.claude (python shutil.copytree (sans projects, sessions, backups, shell-snapshots, todos, session-env) + ~/.claude.json ; à recréer dans chaque machine.
+- CFG_BASE (lancer.py, /tmp/claude-0/cfg) = copie de ~/.claude (sans projects, sessions, backups, shell-snapshots, todos, session-env) + ~/.claude.json ; à recréer dans chaque machine.
 - Enlever CLAUDE_CODE_SYNC_SKILLS de l'env, sinon la synchro remet les skills perso dans « sans ». Ne pas modifier manifest.json.
 - Vérifier dans flux.jsonl (init : skills, plugin_errors, hook_response) que la variante est bien chargée :
   le hook des plugins A/B était vide (bug de construire_variantes.py, corrigé) -> leurs 34 conversations ne valent rien.
