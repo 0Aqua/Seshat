@@ -147,6 +147,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--variantes", default="sans,orig,net")
     a.add_argument("--rep", type=int, default=1)
+    a.add_argument("--debut", type=int, default=1, help="première répétition (pour compléter une série)")
     a.add_argument("--taches", default="")
     a.add_argument("--nom", default=time.strftime("run-%Y%m%d-%H%M"))
     a.add_argument("--graine", type=int, default=42)
@@ -157,7 +158,7 @@ def main():
     os.makedirs(run_dir, exist_ok=True)
     # chaînes (t1 -> t5a -> t5b) gardées dans l'ordre ; le reste mélangé pour répartir les effets de cache
     chaines = [n for n in noms if "suite_de" not in taches[n]]
-    unites = [(v, n, r) for r in range(1, args.rep + 1) for v in args.variantes.split(",") for n in chaines]
+    unites = [(v, n, r) for r in range(args.debut, args.rep + 1) for v in args.variantes.split(",") for n in chaines]
     random.Random(args.graine).shuffle(unites)
     etat = {}
     for v, n, r in unites:

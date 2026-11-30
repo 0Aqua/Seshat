@@ -1,0 +1,28 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 15.5,
+ "session": "5a211fc5-9d15-4042-9045-74021c9c9a5f",
+ "final": "C'est corrigé et envoyé sur `main`.\n\n**La cause :** dans `audio/sons.js`, la fonction de la touche M (`basculerMuet`) remettait le son dans l'état où il était déjà, au lieu de passer de l'un à l'autre. Le jeu ne passait donc jamais en muet.\n\n**La correction :** elle fait maintenant l'inverse de l'état actuel, avec `audio.muet = !avant`.\n\n**Vérification :** j'ai ajouté un test qui appuie sur M une fois (le son est coupé), puis une seconde fois (le son revient). `node tests/run.js` affiche OK. Je n'ai pas lancé le jeu dans un navigateur, donc l'appui réel sur la touche n'est pas testé.",
+ "variante": "plugB",
+ "tache": "t6_muet",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-v2-rep1/plugB__t6_muet__1-projet",
+ "prompt": "Le bouton muet (touche M) ne marche plus : le son ne se coupe pas. Corrige.",
+ "verif": {
+  "coupe": true,
+  "remet": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige le bouton muet (touche M) : il inverse maintenant l'état du son\n\nAjoute un test pour couper puis remettre le son.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKBNWJRLLZAbd7Xp3j\n\nétat initial\n\n",
+  "fichiers": [
+   "audio/sons.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/audio/sons.js\n+  audio.muet = !avant;\n+++ b/tests/run.js\n+S.basculerMuet(a); v(S.jouerSon(a, \"saut\") === false, \"la touche M coupe le son\");\n+S.basculerMuet(a); v(S.jouerSon(a, \"saut\") === true, \"un second appui sur M remet le son\");\n"
+ }
+}
