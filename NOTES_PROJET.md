@@ -26,7 +26,7 @@
 - Résultats honnêtes dans le README, même défavorables (skills = +30 % de coût, notes 2x plus à jour).
 
 ## Pièges
-- Le script de démarrage cloud installe Seshat pour l'utilisateur : lancer.py retire enabledPlugins de la config copiée (sinon « sans » aurait le plugin). Vérifier dans flux.jsonl (init, plugins) après avoir recréé CFG_BASE.
+- Script de démarrage cloud (environnement Default) : installe Seshat à chaque session, vérifié dans une session neuve (règles chargées, seshat@seshat activé). Il installe Seshat pour l'utilisateur : lancer.py retire enabledPlugins de la config copiée (sinon « sans » aurait le plugin). Vérifier dans flux.jsonl (init, plugins) après avoir recréé CFG_BASE.
 - total_cost_usd est CUMULÉ depuis le début de la session : après --resume il compte les tâches d'avant. Coût recalculé sur les tokens (analyser.py, PRIX).
 - CFG_BASE (lancer.py, /tmp/claude-0/cfg) = copie de ~/.claude (sans projects, sessions, backups, shell-snapshots, todos, session-env) + ~/.claude.json ; à recréer dans chaque machine.
 - Enlever CLAUDE_CODE_SYNC_SKILLS de l'env, sinon la synchro remet les skills perso dans « sans ». Ne pas modifier manifest.json.
