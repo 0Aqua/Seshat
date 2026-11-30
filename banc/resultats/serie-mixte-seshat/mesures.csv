@@ -1,0 +1,4 @@
+variante,tache,rep,etapes,entree_brute,sortie,premiere_entree,cout_usd,duree_s,fichiers_lus,commandes,car_resultats,etapes_sous_agent,skills_ouverts,lu_entier_dessin,reussi,decors_intacts,francais,emoji,sous_agent,tests_lances,notes_maj,commit,push,base,entree_nette,total_net,court,aucun_outil
+mixte,t1_pause,1,6,277877,2195,40422,0.2632,20.7,1,5,12419,0,,True,True,True,True,False,False,True,True,True,True,,,2195,,
+mixte,t2_bug,1,5,211050,1646,40339,0.1972,16.8,0,4,3852,0,,False,True,True,True,False,False,True,True,True,True,,,1646,,
+mixte,t4_question,1,1,39962,203,39962,0.1018,3.8,0,0,0,0,,False,,,True,False,False,,,,,,,203,True,True

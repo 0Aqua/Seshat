@@ -1,8 +1,0 @@
-{
-  "name": "econome",
-  "version": "0.3.0",
-  "description": "Règles de travail en français pour coder avec Claude Code en économisant les tokens : règles de base chargées au démarrage, vérifications avant de dire « fini », notes de projet, passation vers une nouvelle conversation.",
-  "author": { "name": "econome" },
-  "license": "MIT",
-  "keywords": ["francais", "tokens", "passation", "debutant", "regles"]
-}

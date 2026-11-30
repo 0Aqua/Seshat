@@ -30,7 +30,7 @@ def main():
     html = f"<!doctype html><html lang='fr'><head><meta charset='utf-8'><style>{CSS}</style></head><body>{corps}</body></html>"
     chemin_html = os.path.join(ICI, "_rapport.html")
     open(chemin_html, "w", encoding="utf-8").write(html)
-    pied = ("<div style='font-size:7pt;color:#888;width:100%;text-align:center'>econome - "
+    pied = ("<div style='font-size:7pt;color:#888;width:100%;text-align:center'>Seshat - "
             "<span class='pageNumber'></span>/<span class='totalPages'></span></div>")
     js = f"""const {{ chromium }} = require('playwright');
 (async () => {{

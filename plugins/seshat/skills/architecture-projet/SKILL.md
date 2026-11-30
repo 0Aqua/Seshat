@@ -1,6 +1,6 @@
 ---
 name: architecture-projet
-description: Comment organiser les fichiers d'un projet de code (jeu, site, outil) pour qu'il soit clair à relire et coûte le moins de tokens possible à chaque nouvelle conversation. À lire seulement quand on crée un nouveau projet de code, quand l'utilisateur demande de ranger, structurer ou réorganiser un projet, ou quand il demande comment organiser un projet pour économiser des tokens. Complète les règles de base du plugin.
+description: Seshat, comment organiser les fichiers d'un projet de code (jeu, site, outil) pour qu'il soit clair à relire et coûte le moins de tokens possible à chaque nouvelle conversation. À lire seulement quand on crée un nouveau projet de code, quand l'utilisateur demande de ranger, structurer ou réorganiser un projet, ou quand il demande comment organiser un projet pour économiser des tokens. Complète les règles de base du plugin.
 ---
 
 # Architecture de projet (projets de code)

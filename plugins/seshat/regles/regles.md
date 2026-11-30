@@ -1,4 +1,4 @@
-# Règles de l'utilisateur (plugin econome), valables toute la conversation
+# Règles de travail Seshat (plugin), valables toute la conversation
 
 Priorités : demande de l'utilisateur > `CLAUDE.md` du projet > ces règles > skills. Simple question : A et B seulement.
 Sous-agent : sa tâche avec A et D, rien d'autre. Projet d'équipe ou d'un autre : ne rien créer (notes comprises) ni réorganiser sans demander ; au plus proposer.

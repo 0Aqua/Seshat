@@ -1,6 +1,6 @@
 ---
 name: passation
-description: Passation vers une nouvelle conversation. À utiliser quand l'utilisateur tape /passation, /npassation ou une faute de frappe proche (/pasation, /passassion, /passtion, /pass, /npass, /handoff) ou dit « passation », « nouvelle passation », « fais la passation », ou accepte une passation conseillée. Aussi « passation en 2 » / « sépare X et Y » (split).
+description: Seshat, passation vers une nouvelle conversation. À utiliser quand l'utilisateur tape /passation, /npassation ou une faute de frappe proche (/pasation, /passassion, /passtion, /pass, /npass, /handoff) ou dit « passation », « nouvelle passation », « fais la passation », ou accepte une passation conseillée. Aussi « passation en 2 » / « sépare X et Y » (split).
 ---
 
 # Passation

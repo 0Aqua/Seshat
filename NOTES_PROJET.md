@@ -1,6 +1,7 @@
-# Notes du projet econome
+# Notes du projet Seshat (ex-econome)
 
 ## État
+- Renommé econome -> Seshat (nov. 2026) : plugin plugins/seshat, installation `seshat@seshat`, dépôt 0Aqua/seshat (public). En-tête des règles du plugin : « Règles de travail Seshat (plugin) », cité tel quel dans la description du skill regles-de-travail (ne pas changer l'un sans l'autre). Revérifié : serie-mixte-seshat.
 - Mesuré (108 conversations, Opus 5.5) : skills d'origine / nettoyés / légers contre « sans ». Voir README, ANALYSE.md, resultats/.
 - Mesuré aussi (nov. 2026) : v2 et plugin (banc/resultats/serie-v2, 81 conv.) + test long (banc/resultats/long-v2). Chiffres dans README et ANALYSE.md.
 - Skills installés sur claude.ai = v2 du dépôt (vérifié).

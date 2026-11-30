@@ -91,7 +91,7 @@ Modèle calé sur le test long (écart de 7 % au plus sur les 4 cas mesurés). P
 automatique vers 967 000 tokens (doc Claude Code, modèles 1M). Hypothèses : taille du résumé de compression 8 000
 tokens ; croissance par tâche 3 600 (banc) à 40 000 tokens.
 
-| journée | A : même conversation | B : passation seule | gain brut | C : econome | gain net |
+| journée | A : même conversation | B : passation seule | gain brut | C : Seshat | gain net |
 |---|---|---|---|---|---|
 | 8 tâches, +3 600 | 0,86 $ | 0,86 $ | 0 % | 1,18 $ | -38 % |
 | 30 tâches, +3 600 | 3,85 $ | 3,37 $ | 13 % | 4,37 $ | -13 % |
@@ -101,7 +101,7 @@ tokens ; croissance par tâche 3 600 (banc) à 40 000 tokens.
 | 30 tâches, +40 000, 2 pauses (1 compression) | 20,73 $ | 5,06 $ | 76 % | 8,58 $ | 59 % |
 | 30 tâches, +15 000, clé API (cache 5 min) | 40,03 $ | 7,60 $ | 81 % | 12,18 $ | 70 % |
 
-Gain brut = passation au meilleur moment, sans règles. Gain net = règles econome + passation toutes les 5 tâches,
+Gain brut = passation au meilleur moment, sans règles. Gain net = règles Seshat + passation toutes les 5 tâches,
 comparé à quelqu'un qui garde toujours la même conversation jusqu'à la compression automatique.
 
 À retenir :
@@ -135,3 +135,9 @@ commit + push 14/14 ; split 2/2 ; surcoût +20 % (v3) et +8 % (plugin). La règl
 les skills (bêta +16 %, notes 8/12). Test long (long-finale) : 0,85 $ et 0,81 $ en continu, aucun conseil de passation
 sur 8 petites tâches (correct). Simulation recalée (profils v3 et plugin) : -44 à -80 % sur une vraie journée.
 Rapport complet : docs/RAPPORT.md et docs/RAPPORT.pdf.
+
+## Renommage (Seshat)
+
+Projet renommé econome -> Seshat. Seul l'en-tête des règles du plugin change (« Règles de travail Seshat (plugin) »),
+repris dans la description du skill. Revérifié (serie-mixte-seshat, 3 conversations) : règles chargées, skill fermé avec
+le plugin, tâches réussies.

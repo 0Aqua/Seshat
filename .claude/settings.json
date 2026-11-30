@@ -1,13 +1,13 @@
 {
   "extraKnownMarketplaces": {
-    "econome": {
+    "seshat": {
       "source": {
         "source": "github",
-        "repo": "0Aqua/econome"
+        "repo": "0Aqua/seshat"
       }
     }
   },
   "enabledPlugins": {
-    "econome@econome": true
+    "seshat@seshat": true
   }
 }

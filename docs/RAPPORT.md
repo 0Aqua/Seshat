@@ -1,7 +1,7 @@
-# econome : rapport de mesures
+# Seshat : rapport de mesures
 
 Novembre 2026. Toutes les versions des règles, mesurées sur le même banc de test (Claude Code, modèle Opus 5.5,
-prix public). 285 conversations courtes et 10 longues chaînes de 8 tâches.
+prix public). 295 conversations courtes et 10 longues chaînes de 8 tâches. Projet anciennement nommé econome.
 
 ## En bref
 
@@ -18,7 +18,7 @@ prix public). 285 conversations courtes et 10 longues chaînes de 8 tâches.
 
 ## Ce que c'est
 
-econome, ce sont des règles de travail en français données à Claude : parler simplement, économiser les tokens,
+Seshat, ce sont des règles de travail en français données à Claude : parler simplement, économiser les tokens,
 vérifier avant de dire « fini », livrer proprement, et passer à une conversation neuve au bon moment (« passation »).
 Deux formes :
 
@@ -34,8 +34,8 @@ Deux formes :
 **Plugin Claude Code** :
 
 ```
-/plugin marketplace add 0Aqua/econome
-/plugin install econome@econome
+/plugin marketplace add 0Aqua/seshat
+/plugin install seshat@seshat
 ```
 
 **Skills claude.ai** : dans les réglages de claude.ai (partie Skills), importer les 3 dossiers de `skills-claude-ai/v3/`
@@ -66,6 +66,13 @@ la tâche en cours est finie, ou quand on revient d'une longue pause.
 
 La règle des notes coûte environ 4 points sur les skills (v3 bêta : +16 %, notes 8 fois sur 12 ; v3 : +20 %, 12 sur
 12). Choix fait exprès : des notes à jour, c'est ce qui rend la conversation suivante rapide et pas chère.
+
+### Skills et plugin ensemble
+
+Les skills claude.ai sont aussi chargés dans Claude Code. Avec le plugin en plus, Claude aurait pu ouvrir le skill de
+règles pour rien (une étape de plus). Sa description dit maintenant de ne pas l'ouvrir quand les règles du plugin
+sont déjà là. Vérifié (`banc/resultats/serie-mixte`, 10 conversations) : avec le plugin, le skill n'est jamais ouvert ;
+sans le plugin, il s'ouvre toujours. Toutes les tâches réussies.
 
 ## Méthode
 

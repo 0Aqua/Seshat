@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 COULEURS = {"sans": "#257de0", "orig": "#f47230", "net": "#00b894", "leger": "#f2a600", "plugin": "#ee7fac", "plugA": "#ee7fac", "plugB": "#008a17"}  # palette validée (dataviz)
-NOMS = {"sans": "Sans skills", "orig": "Skills d'origine", "net": "Skills nettoyés", "leger": "Skills légers", "plugin": "Plugin econome", "plugA": "Plugin A (hook + skill code)", "plugB": "Plugin B (tout en hook)"}
+NOMS = {"sans": "Sans skills", "orig": "Skills d'origine", "net": "Skills nettoyés", "leger": "Skills légers", "plugin": "Plugin Seshat", "plugA": "Plugin A (hook + skill code)", "plugB": "Plugin B (tout en hook)"}
 TACHES = {"t0_base": "Conversation vide", "t4_question": "Simple question", "t1_pause": "Ajouter une pause",
           "t2_bug": "Corriger un bug", "t3_csv": "Option CSV (Python)", "t5a_passation": "Faire la passation",
           "t5b_reprise": "Reprise après passation", "t6_muet": "Gros projet : bug", "t7_niveau": "Gros projet : niveau"}

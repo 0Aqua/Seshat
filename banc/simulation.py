@@ -1,4 +1,4 @@
-"""Simulation : longue journée de travail dans Claude Code, avec ou sans passation, avec ou sans règles econome.
+"""Simulation : longue journée de travail dans Claude Code, avec ou sans passation, avec ou sans règles Seshat.
 
 Usage : python3 simulation.py            (tableaux complets)
 Modèle calé sur les mesures du banc (resultats/long-v2, Opus 5.5, prix public, cache 1 h) :
@@ -106,10 +106,10 @@ if __name__ == "__main__":
     print()
     print("A = sans règles, toujours la même conversation (compression auto à 967k)")
     print("B = sans règles, passation au meilleur moment -> gain BRUT de la passation = (A-B)/A")
-    print("D = règles econome, sans jamais faire de passation")
-    print("C = règles econome, passation toutes les 5 tâches (quand Claude la conseille) -> gain NET = (A-C)/A")
+    print("D = règles Seshat, sans jamais faire de passation")
+    print("C = règles Seshat, passation toutes les 5 tâches (quand Claude la conseille) -> gain NET = (A-C)/A")
     print()
-    print("| tâches | croissance/tâche | pauses > 1 h | A même conversation | B passation seule | gain brut | D règles sans passation | C econome | gain net |")
+    print("| tâches | croissance/tâche | pauses > 1 h | A même conversation | B passation seule | gain brut | D règles sans passation | C Seshat | gain net |")
     print("|---|---|---|---|---|---|---|---|---|")
     for N, G, pauses in [(8, 3_600, 0), (30, 3_600, 0), (30, 15_000, 0), (30, 15_000, 2), (60, 15_000, 3),
                          (30, 40_000, 2), (100, 15_000, 5), (100, 40_000, 5)]:

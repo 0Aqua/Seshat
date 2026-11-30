@@ -1,11 +1,15 @@
 {
-  "name": "econome",
-  "owner": { "name": "econome" },
+  "name": "seshat",
+  "description": "Seshat : règles de travail mesurées pour coder avec Claude, en français.",
+  "owner": {
+    "name": "0Aqua",
+    "url": "https://github.com/0Aqua"
+  },
   "plugins": [
     {
-      "name": "econome",
-      "source": "./plugins/econome",
-      "description": "Règles de travail en français pour coder avec Claude Code : vérifier avant de dire « fini », notes de projet, passation, sans gaspiller de tokens."
+      "name": "seshat",
+      "source": "./plugins/seshat",
+      "description": "Règles de travail en français pour Claude Code : vérifier, noter, livrer, et passer à une conversation neuve au bon moment. Mesuré sur près de 300 conversations."
     }
   ]
 }
