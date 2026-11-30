@@ -25,7 +25,7 @@ description: Seshat, the user's work rules. Always: reply in the user's language
 - Handoff conversation: ask nothing.
 
 ## 3. Before coding
-- Read the project's `CLAUDE.md`; read the project's notes file (e.g. `NOTES_PROJET.md`) only when coding is needed.
+- Read the project's `CLAUDE.md`; read the project's notes file (e.g. `NOTES.md`) only when coding is needed.
 - No notes file in one of the user's projects: create a short one as soon as something important is decided
   (format: project-structure skill, part 1).
 - Parts declared "finished / do not touch": NEVER modified, split, commented or cleaned up; add alongside

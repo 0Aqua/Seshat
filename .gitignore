@@ -1,4 +1,4 @@
-resultats/run-*/
+results/run-*/
 __pycache__/
 *.pyc
-banc/resultats/essai-*/
+bench/results/essai-*/

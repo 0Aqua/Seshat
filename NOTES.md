@@ -1,0 +1,51 @@
+# Notes du projet Seshat
+
+## État
+- EN COURS, branche `anglais` (pas encore fusionnée dans main) : tout traduit en anglais (skills v4 work-rules/handoff/
+  project-structure, plugin 0.4.0 avec rules/rules.md, README, ANALYSE, docs/REPORT.md + REPORT.fr.md et leurs PDF,
+  graphiques). Règle de langue : « reply in the user's language ». /passation et /npassation gardés comme déclencheurs.
+  En-tête du hook « Seshat work rules (plugin) » = cité dans la description de work-rules (ne pas changer l'un sans l'autre).
+  Rapport et README : toujours distinguer « surcoût par tâche » (payé à chaque tâche) et « coût par journée » (gain
+  seulement quand la conversation grossit ; journée courte = à peu près pareil, pas de passation proposée).
+  CLAUDE.md, notes et contenu du code du banc restent en français ; noms de dossiers, fichiers, séries et options en anglais (bench/, results/, run.py, --variants, --name...). Identifiants dans les données gardés (variantes sans/plugB, tâches t1_pause..., colonnes des CSV, projets de test). L'ancien nom du projet n'est plus cité nulle part (demande).
+- RESTE : série courte `python3 bench/run.py --variants sans,v4,plugB --rep 1 --name series-english` (~30 conv., ~5 $
+  au prix public, environ 1 h ; à lancer seulement quand la limite est remise à zéro ET avec l'accord de l'utilisateur ;
+  une 1re tentative a été arrêtée car trop gourmande). Puis analyze.py, report.py (lignes v4/0.4.0 déjà prévues),
+  remplir les marqueurs SECTION-ANGLAIS et LIGNES-ANGLAIS de REPORT.md (et les mêmes ajouts dans REPORT.fr.md), retirer l'encadré
+  « Measured version » du README si les chiffres tiennent, make_pdf.py, fusionner anglais -> main, push.
+- Utilisateur : laptop et fixe via navigateur (claude.ai/code = cloud, chat = skills) ; rien à installer sur les PC.
+  Script de démarrage cloud (env Default) installe Seshat pour tous les dépôts. Licence MIT gardée (comme caveman, superpowers).
+  Reste à faire par l'utilisateur sur GitHub : description et topics (je n'ai pas le droit de modifier les réglages du dépôt).
+- Seshat : plugin plugins/seshat, installation `seshat@seshat`, dépôt 0Aqua/seshat (public). En-tête des règles du plugin : « Règles de travail Seshat (plugin) », cité tel quel dans la description du skill regles-de-travail (ne pas changer l'un sans l'autre). Revérifié : series-mixed-seshat.
+- Mesuré (108 conversations, Opus 5.5) : skills d'origine / nettoyés / légers contre « sans ». Voir README, ANALYSIS.md, results/.
+- Mesuré aussi (nov. 2026) : v2 et plugin (bench/results/series-v2, 81 conv.) + test long (bench/results/long-v2). Chiffres dans README et ANALYSIS.md.
+- Skills installés sur claude.ai = v2 du dépôt (vérifié).
+- FINI : skills v3 + plugin 0.3.0 mesurés (series-final 60 conv., long-final 4 chaînes). Rapport : docs/REPORT.md, PDF par docs/make_pdf.py, graphiques par bench/report.py. L'utilisateur doit importer la v3 finale sur claude.ai (supprimer npassation).
+- Skills + plugin ensemble (cas réel : skills claude.ai synchronisés dans Claude Code) : description de regles-de-travail dit de ne pas l'ouvrir si les règles du plugin sont là. Testé (series-mixed, variante mixte) : skill jamais ouvert avec plugin, toujours ouvert sans. `.claude/settings.json` active le plugin pour les sessions de ce dépôt.
+- Simulation d'une journée : bench/simulation.py (résultats dans README et ANALYSIS.md).
+- Règle 7 refaite (v3 + plugin) : passation conseillée si conversation grosse ET bon moment (ou retour de pause), une seule ligne, une seule fois, « ok » suffit. Variante split ajoutée à passation. Case à cocher refusée (intrusive, n'économise rien) ; message de passation écrit d'avance refusé (gain faible, la passation fait aussi tests/notes/push).
+- Lancer une série est bloqué par le contrôle des permissions : attendre l'accord explicite de l'utilisateur (redemander).
+
+## Carte du code
+- `bench/run.py` : prépare config + projet neufs, lance `claude -p`, vérifie. VARIANTES (skills) et PLUGINS (--plugin-dir).
+- `bench/analyze.py` : measurements.csv + summary.md ; tokens nets = brut - base x étapes (base = t0_base « sans »).
+- `bench/charts.py` : PNG (VARIANTES=... pour filtrer ; besoin de matplotlib). `bench/long.py` : 8 tâches à la suite, continu ou avec passation ; `bench/analyze_long.py` le mesure.
+- `run.py --start N` : compléter une série à partir de la répétition N (copier d'abord les dossiers des répétitions déjà faites).
+- `bench/report.py` : graphiques docs/graphiques + tableau de toutes les versions ; `docs/make_pdf.py` : PDF (markdown + Playwright Node).
+- `bench/compare.py` : compare deux séries (moyennes par variante, règles).
+- `bench/tasks.json` : prompts exacts. `bench/checks/` : vérifs cachées. `bench/fixtures/` : 3 projets (aventure généré par scripts/).
+
+## Décisions
+- Toutes les règles de l'utilisateur gardées ; une info à un seul endroit.
+- Un seul skill de règles à ouvrir (2 = plus cher, mesuré).
+- Résultats honnêtes dans le README, même défavorables (skills = +30 % de coût, notes 2x plus à jour).
+
+## Pièges
+- Relancer analyze.py sur series-final/series-mixed* donne car_resultats -1 sur quelques lignes : l'ancien nom (7 lettres) a été remplacé par seshat (6) dans les flux.jsonl. Garder les measurements.csv d'origine (colonne non publiée).
+- Données brutes (info.json, flux.jsonl) : ne jamais les modifier par un remplacement global (chemins et texte de passation sont mesurés).
+- Script de démarrage cloud (environnement Default) : installe Seshat à chaque session, vérifié dans une session neuve (règles chargées, seshat@seshat activé). Il installe Seshat pour l'utilisateur : run.py retire enabledPlugins de la config copiée (sinon « sans » aurait le plugin). Vérifier dans flux.jsonl (init, plugins) après avoir recréé CFG_BASE.
+- total_cost_usd est CUMULÉ depuis le début de la session : après --resume il compte les tâches d'avant. Coût recalculé sur les tokens (analyze.py, PRIX).
+- CFG_BASE (run.py, /tmp/claude-0/cfg) = copie de ~/.claude (sans projects, sessions, backups, shell-snapshots, todos, session-env) + ~/.claude.json ; à recréer dans chaque machine.
+- Enlever CLAUDE_CODE_SYNC_SKILLS de l'env, sinon la synchro remet les skills perso dans « sans ». Ne pas modifier manifest.json.
+- Vérifier dans flux.jsonl (init : skills, plugin_errors, hook_response) que la variante est bien chargée :
+  le hook des plugins A/B était vide (bug de construire_variantes.py, corrigé) -> leurs 34 conversations ne valent rien.

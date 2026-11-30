@@ -13,14 +13,14 @@ Golden rule: **each piece of information in one place only, and you know where w
   (they always win over this skill).
 - This skill says WHAT to aim for. It forces nothing: on an existing project, nothing is moved, split, renamed or
   deleted without the user's agreement (see part 7).
-- Names and folders that already exist in the project are KEPT (e.g. `atelier/NOTES_PROJET.md`, `atelier/tests/`).
+- Names and folders that already exist in the project are KEPT (e.g. `app/PROJECT_NOTES.md`, `app/tests/`).
   The names below are only for a new project or an element that does not exist yet.
 
 ## 1. Base files (at the root)
 - `CLAUDE.md`: short (aim for under 60 lines): project goal in 2 lines, absolute rules, where things are,
   test command, how to deliver.
   A user rule is NEVER deleted. To shorten, a detail may only be moved to the notes, with the user's agreement.
-- Notes file (`NOTES_PROJET.md` if none exists). Sections, in this order:
+- Notes file (`NOTES.md` if none exists). Sections, in this order:
   1. **Status**: what works, what remains (a few lines).
   2. **Code map**: one line per file: `path`: role; key functions or parts.
   3. **Decisions**: user choices to respect (1 line each).

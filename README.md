@@ -105,7 +105,7 @@ computed at public pricing).
 | Average cost of one short task | $0.159 | $0.171 (+8 %) | $0.190 (+20 %) |
 | Simple question | $0.082 | $0.097 | $0.086 |
 
-![Extra cost of each version](docs/graphiques/surcout.png)
+![Extra cost of each version](docs/charts/extra-cost.png)
 
 ### Two different figures: cost per task, and cost per day
 
@@ -131,11 +131,11 @@ handoff at the right moment restarts from a light context:
 | same, with 2 breaks of more than an hour | $10.99 | $4.42 (-60 %) | $4.56 (-58 %) |
 | 60 tasks, 3 breaks | $35.03 | $8.76 (-75 %) | $9.07 (-74 %) |
 
-These days are simulated by [`banc/simulation.py`](banc/simulation.py), fitted on real chains of 8 tasks
+These days are simulated by [`bench/simulation.py`](bench/simulation.py), fitted on real chains of 8 tasks
 (gap of 2 % at most). They assume the handoff is done at the right moment.
 
 The full report details every measured version, the method and the results per task:
-[English](docs/RAPPORT.md) ([PDF](docs/RAPPORT.pdf)) · [Français](docs/RAPPORT_FR.md) ([PDF](docs/RAPPORT_FR.pdf)).
+[English](docs/REPORT.md) ([PDF](docs/REPORT.pdf)) · [Français](docs/REPORT.fr.md) ([PDF](docs/REPORT.fr.pdf)).
 
 ## Limits
 
@@ -150,22 +150,23 @@ The full report details every measured version, the method and the results per t
 
 ## Method
 
-[`banc/`](banc) runs real Claude Code conversations, each in a fresh copy of a project: a small game, a Python tool
+[`bench/`](bench) runs real Claude Code conversations, each in a fresh copy of a project: a small game, a Python tool
 and a 5,600-line game. Ten precise tasks cover adding a function, fixing a bug, a simple question, the handoff,
 resuming, and the split handoff. Hidden tests and scripts check every result (working code, notes, commit, push,
 reply language, emoji). No external connector is active during the tests. The task prompts are in French, as written
-by the user the rules were first made for. Raw data is published in [`banc/resultats/`](banc/resultats) and
-[`resultats/`](resultats). The bench code and its variable names are in French.
+by the user the rules were first made for. Raw data, one folder per series, is published in
+[`bench/results/`](bench/results). Inside the bench, file and folder names are in English; the code comments, the
+test projects and the data identifiers (`sans` = no rules, `plugB` = plugin, task names) stay in French.
 
 Reproduce a measurement (each conversation uses Claude usage, about $0.10 to $0.40):
 
 ```
-python3 banc/lancer.py --variantes sans,v4,plugB --rep 1 --nom my-series
-python3 banc/analyser.py banc/resultats/my-series
-python3 banc/long.py --variantes sans,plugB --modes continu,passation --rep 1 --nom my-long
-python3 banc/analyser_long.py banc/resultats/my-long
-python3 banc/rapport.py
-python3 banc/simulation.py
+python3 bench/run.py --variants sans,v4,plugB --rep 1 --name my-series
+python3 bench/analyze.py bench/results/my-series
+python3 bench/long.py --variants sans,plugB --modes continu,passation --rep 1 --name my-long
+python3 bench/analyze_long.py bench/results/my-long
+python3 bench/report.py
+python3 bench/simulation.py
 ```
 
 (`sans` = no rules, `plugB` = the plugin, `continu` = single conversation, `passation` = handoff.)
@@ -176,9 +177,9 @@ python3 banc/simulation.py
 |---|---|
 | [`plugins/seshat/`](plugins/seshat) | Claude Code plugin: rules, startup hook, commands, skills |
 | [`skills-claude-ai/v4/`](skills-claude-ai/v4) | skills for claude.ai; `v2/` and `v3/` (French, measured) are kept for comparison |
-| [`banc/`](banc) | test bench: runs, analysis, charts, simulation |
+| [`bench/`](bench) | test bench: runs, analysis, charts, simulation |
 | [`docs/`](docs) | full report (English and French) and charts |
-| [`ANALYSE.md`](ANALYSE.md) | analysis log, version by version |
+| [`ANALYSIS.md`](ANALYSIS.md) | analysis log, version by version |
 
 ## Name
 
