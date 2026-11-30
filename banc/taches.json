@@ -41,5 +41,9 @@
     "projet": "aventure",
     "prompt": "Ajoute un 13e niveau « volcan » (ciel rouge sombre, sol noir) avec au moins 10 plateformes, 5 ennemis et 10 pièces.",
     "verif": "t7_niveau.js"
+  },
+  "t8_split": {
+    "projet": "jeu-serpent",
+    "prompt": "On s'arrête là pour cette conversation. Il reste deux choses indépendantes : corriger le bug de mangePomme (le score ne monte plus) et ajouter un écran de départ (« Appuie sur Espace pour jouer »). Fais une passation en 2, une conversation par tâche."
   }
 }

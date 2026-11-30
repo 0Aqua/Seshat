@@ -51,7 +51,8 @@ description: Règles de travail de l'utilisateur. Toujours : répondre en franç
 - Commit + push sur la branche prévue (`CLAUDE.md`, sinon consigne de la session). Message en français, sauf si le projet
   écrit ses messages dans une autre langue. Jamais de force-push ni de pull request sans demande.
 - Paquet prévu par le projet (zip, build…) : le fabriquer et l'envoyer à l'utilisateur.
-- Notes du projet à jour si quelque chose d'important a changé.
+- Notes du projet à jour à chaque livraison qui change quelque chose d'utile à la prochaine conversation : fonction ou
+  touche ajoutée, bug dont la cause n'était pas évidente (1 ligne : cause), reste à faire. Faute de frappe : rien.
 
 ## 6. Économie de tokens
 - Gros fichier : chercher (grep) puis lire seulement la partie utile. Ne jamais relire ce qui est déjà vu.

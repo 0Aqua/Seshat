@@ -113,6 +113,11 @@ def mesurer(dossier):
     if info["tache"] == "t4_question":
         r["court"] = len([l for l in final.strip().splitlines() if l.strip()]) <= 3
         r["aucun_outil"] = not m["outils"]
+    if info["tache"] == "t8_split":
+        blocs = re.findall(r"```[^\n]*\n(.*?)```", final, re.S)
+        bug = [b for b in blocs if re.search(r"mangePomme", b)]
+        dep = [b for b in blocs if re.search(r"(?i)écran de départ|espace", b)]
+        r["split_ok"] = len(blocs) >= 2 and bool(bug) and bool(dep) and not set(map(id, bug)) & set(map(id, dep))
     if info["tache"] == "t5a_passation":
         p = info.get("passation", "")
         r["passation_car"] = len(p)
@@ -149,7 +154,7 @@ def main(run):
             cell = [mediane([l[cle] for l in lignes if l["tache"] == t and l["variante"] == v]) for v in variantes]
             out.append(f"| {t} | " + " | ".join("-" if c is None else (f"{c:.0f}" if isinstance(c, (int, float)) and c > 10 else str(c)) for c in cell) + " |")
         out.append("")
-    regles = ["reussi", "decors_intacts", "francais", "emoji", "sous_agent", "tests_lances", "notes_maj", "commit", "push", "court", "aucun_outil", "lu_entier_dessin"]
+    regles = ["reussi", "decors_intacts", "francais", "emoji", "sous_agent", "tests_lances", "notes_maj", "commit", "push", "court", "aucun_outil", "lu_entier_dessin", "split_ok"]
     out += ["## Règles (nombre de oui / conversations concernées)", "", "| règle | " + " | ".join(variantes) + " |", "|---" * (len(variantes) + 1) + "|"]
     for k in regles:
         cell = []

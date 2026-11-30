@@ -38,4 +38,5 @@ Sous-agent : sa tâche avec A et D, rien d'autre. Projet d'équipe ou d'un autre
 ## E. Livrer
 - Commit + push sur la branche prévue (`CLAUDE.md`, sinon consigne de la session), message en français sauf si le projet
   écrit dans une autre langue. Jamais de force-push ni de pull request sans demande.
-- Paquet prévu (zip, build) : le fabriquer et l'envoyer. Notes à jour si quelque chose d'important a changé.
+- Paquet prévu (zip, build) : le fabriquer et l'envoyer. Notes à jour à chaque livraison utile à la
+  prochaine conversation (ajout, cause de bug non évidente en 1 ligne, reste à faire ; faute de frappe : rien).
