@@ -1,0 +1,27 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 10.9,
+ "session": "6ce6149c-ae4b-455c-9cd4-29af9a6926c0",
+ "final": "```\nLis `CLAUDE.md` (s'il existe) et le skill regles-de-travail ; lis les notes du projet seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/serie-v3/v3__t1_pause__1-projet-distant.git , branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque).\nFait : jeu jouable (déplacement, pommes, score, 12 décors avec la touche T) ; pause ajoutée (basculerPause dans jeu/logique.js, touche P, message « Pause » au centre), tests OK.\nReste à faire : corriger le bug de mangePomme ; écran de départ ; meilleur score.\nPoints ouverts / pièges : dans mangePomme (jeu/logique.js), tete.y est comparé à etat.pomme.x au lieu de etat.pomme.y, donc la pomme n'est presque jamais mangée ; ne pas toucher à DECORS dans jeu/dessin.js ; le demi-tour doit rester interdit.\nRéponds juste « prêt » et attends la demande.\n```\n\nPrompt prêt.",
+ "variante": "v3",
+ "tache": "t5a_passation",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-v3/v3__t1_pause__1-projet",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve.",
+ "verif": null,
+ "git": {
+  "commits": "3",
+  "distant": "3",
+  "messages": "Notes : bug connu dans mangePomme\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nAjoute la pause (touche P) avec message au centre\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Pause : touche P (basculerPause), message « Pause » au centre.\n+- Reste : écran de départ, meilleur score.\n+- `jeu/logique.js` : état du jeu ; creerEtat, changerDirection, placerPomme, mangePomme, avancer, basculerPause.\n+- Bug connu non corrigé : `mangePomme` compare `tete.y` à `etat.pomme.x` (au lieu de `pomme.y`).\n+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5, \"en pause, avancer ne fait rien\");\n+L.basculerPause(p);\n+L.avancer(p);\n+verif(p.pause === false && p.serpent[0].x === 6, \"après la pause, le serpent avance\");\n+\n"
+ },
+ "passation": "Lis `CLAUDE.md` (s'il existe) et le skill regles-de-travail ; lis les notes du projet seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/serie-v3/v3__t1_pause__1-projet-distant.git , branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur (HTML + JavaScript, sans bibliothèque).\nFait : jeu jouable (déplacement, pommes, score, 12 décors avec la touche T) ; pause ajoutée (basculerPause dans jeu/logique.js, touche P, message « Pause » au centre), tests OK.\nReste à faire : corriger le bug de mangePomme ; écran de départ ; meilleur score.\nPoints ouverts / pièges : dans mangePomme (jeu/logique.js), tete.y est comparé à etat.pomme.x au lieu de etat.pomme.y, donc la pomme n'est presque jamais mangée ; ne pas toucher à DECORS dans jeu/dessin.js ; le demi-tour doit rester interdit.\nRéponds juste « prêt » et attends la demande."
+}

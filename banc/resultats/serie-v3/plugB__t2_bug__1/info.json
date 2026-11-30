@@ -1,0 +1,32 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 16.7,
+ "session": "f7cace7b-04d3-49aa-a5f5-402db67c29b5",
+ "final": "Le bug est corrigé et la correction est sur `main` (commit + push faits).\n\n**Cause :** dans `mangePomme` (`jeu/logique.js`), la hauteur de la tête était comparée à la colonne de la pomme (`tete.y === etat.pomme.x`) au lieu de sa hauteur. Le serpent ne « voyait » donc presque jamais la pomme : pas de point, pas de croissance. J'ai remplacé `pomme.x` par `pomme.y`.\n\n**Vérifié :** j'ai ajouté des tests dans `tests/run.js` : manger une pomme fait monter le score et grandir le serpent, et une pomme qui a seulement la même colonne n'est pas mangée. `node tests/run.js` affiche OK. Sans la correction, les deux premiers tests échouent : ils détectent bien ce bug.\n\nJe n'ai pas joué dans le navigateur. J'ai aussi ajouté une ligne sur ce piège dans `NOTES_PROJET.md`.",
+ "variante": "plugB",
+ "tache": "t2_bug",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-v3/plugB__t2_bug__1-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige mangePomme : comparer tete.y à pomme.y\n\nLe score ne montait plus et le serpent ne grandissait plus. Ajout de tests.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- mangePomme compare x avec x et y avec y (bug corrigé : y était comparé à pomme.x).\n+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0.5);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n+const q = L.creerEtat(20, 15);\n+q.pomme = { x: 6, y: 6 };\n+L.avancer(q);\n+verif(q.score === 0 && q.serpent.length === 3, \"pas de pomme mangée si seule la colonne correspond\");\n"
+ }
+}

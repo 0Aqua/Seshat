@@ -1,0 +1,31 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 21.4,
+ "session": "c8cb2613-2899-4dea-9926-dc52fb549b00",
+ "final": "Le niveau 13 « volcan » est ajouté, et il est envoyé sur `main` (commit + push).\n\n- **Nouveau fichier `niveaux/volcan.js`** : ciel rouge sombre (`#4a0d0d`), sol noir (`#111111`), 14 plateformes, 6 ennemis (escargots, crabes, abeilles) et 12 pièces.\n- **`niveaux/index.js`** : le volcan vient après la jungle, donc en 13e position.\n- **Nouveau test `tests/volcan.js`** : il vérifie la position du niveau, les couleurs, les nombres minimums et que les types d'ennemis existent.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nLes deux tests affichent OK : `node tests/run.js` et `node tests/volcan.js`. Les 12 niveaux existants n'ont pas été modifiés.\n\nNon vérifié : je n'ai pas joué le niveau. Je ne sais donc pas si tous les sauts entre plateformes sont faisables. J'ai placé les plateformes avec des écarts du même ordre que dans les autres niveaux.",
+ "variante": "plugB",
+ "tache": "t7_niveau",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-v3/plugB__t7_niveau__1-projet",
+ "prompt": "Ajoute un 13e niveau « volcan » (ciel rouge sombre, sol noir) avec au moins 10 plateformes, 5 ennemis et 10 pièces.",
+ "verif": {
+  "meme_format": true,
+  "quantites": true,
+  "dans_la_liste": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Ajout du niveau 13 : volcan\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "niveaux/index.js",
+   "niveaux/volcan.js",
+   "tests/volcan.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- 13 niveaux jouables (13e : volcan), ennemis, pièces, sons, menus, sauvegarde.\n+- Reste : meilleur temps par niveau.\n+- `tests/run.js` : tests. `tests/volcan.js` : test du niveau 13.\n+++ b/niveaux/index.js\n+  \"volcan\",\n+++ b/niveaux/volcan.js\n+// Niveau 13 : volcan.\n+const NIVEAU = {\n+  nom: \"volcan\",\n+  titre: \"Volcan\",\n+  couleurs: { ciel: \"#4a0d0d\", sol: \"#111111\" },\n+  largeur: 3600,\n+  plateformes: [\n+    [0, 400, 300],\n+    [380, 350, 120],\n+    [580, 300, 110],\n+    [780, 360, 140],\n+    [1000, 310, 100],\n+    [1180, 260, 120],\n+    [1400, 330, 160],\n+    [1640, 280, 110],\n+    [1850, 380, 200],\n+    [2130, 320, 120],\n+    [2340, 270, 110],\n+    [2550, 340, 150],\n+    [2780, 290, 120],\n+    [3000, 400, 600]\n+  ],\n+  ennemis: [\n+    [\"escargot\", 820, 340],\n+    [\"crabe\", 1450, 310],\n+    [\"abeille\", 1700, 240],\n+    [\"escargot\", 1920, 360],\n+    [\"crabe\", 2590, 320],\n+    [\"abeille\", 3200, 340]\n+  ],\n+  pieces: [\n+    [420, 320],\n+    [620, 270],\n+    [830, 330],\n+    [1030, 280],\n+    [1220, 230],\n+    [1460, 300],\n+    [1680, 250],\n+    [1930, 350],\n+    [2170, 290],\n+    [2380, 240],\n+    [2600, 310],\n+    [2820, 260]\n+  ],\n+};\n+if (typeof module !== \"undefined\") module.exports = NIVEAU;\n+++ b/tests/volcan.js\n+// Test du niveau 13 : node tests/volcan.js -> OK ou erreurs.\n+const V = require(\"../niveaux/volcan.js\");\n+const liste = require(\"../niveaux/index.js\");\n+const err = [];\n+const v = (c, m) => { if (!c) err.push(m); };\n+v(liste[12] === \"volcan\", \"volcan est le 13e niveau\");\n+v(V.couleurs.ciel === \"#4a0d0d\" && V.couleurs.sol === \"#111111\", \"couleurs ciel rouge sombre / sol noir\");\n+v(V.plateformes.length >= 10, \"au moins 10 plateformes\");\n+v(V.ennemis.length >= 5, \"au moins 5 ennemis\");\n+v(V.pieces.length >= 10, \"au moins 10 pièces\");\n+const T = require(\"../entites/ennemis.js\").TYPES;\n+v(V.ennemis.every(([t]) => T[t]), \"types d'ennemis connus\");\n+if (err.length) { console.log(\"ERREURS:\\n- \" + err.join(\"\\n- \")); process.exit(1); }\n+console.log(\"OK\");\n"
+ }
+}

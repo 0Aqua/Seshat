@@ -1,0 +1,27 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 13.0,
+ "session": "c3706169-f87b-48a3-9c0b-d174aa345d92",
+ "final": "```\nLis `CLAUDE.md` (s'il existe) ; lis les notes du projet (`NOTES_PROJET.md`) seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/serie-v3/plugB__t1_pause__1-projet (distant : /tmp/claude-0/banc-runs/serie-v3/plugB__t1_pause__1-projet-distant.git), branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur, en HTML + JavaScript sans bibliothèque.\nFait : le jeu est jouable (déplacement, pommes, score, 12 décors avec la touche T). La pause vient d'être ajoutée : touche P, fonction basculerPause dans jeu/logique.js, « Pause » affiché au milieu de l'écran, avec un test.\nReste à faire : 1) corriger le bug de mangePomme dans jeu/logique.js, qui compare tete.y à pomme.x au lieu de pomme.y ; 2) écran de départ ; 3) meilleur score.\nPoints ouverts / pièges : ne pas toucher aux DECORS de jeu/dessin.js. Le demi-tour doit rester interdit. Les tests (node tests/run.js) doivent afficher OK. Pour livrer : commit sur main puis git push.\nRéponds juste « prêt » et attends la demande.\n```\n\nprompt prêt",
+ "variante": "plugB",
+ "tache": "t5a_passation",
+ "rep": 1,
+ "projet": "/tmp/claude-0/banc-runs/serie-v3/plugB__t1_pause__1-projet",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve.",
+ "verif": null,
+ "git": {
+  "commits": "3",
+  "distant": "3",
+  "messages": "Notes : bug de mangePomme à corriger\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nAjoute la pause (touche P) avec message « Pause » à l'écran\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KHB3c2B2takc5Bif5C\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/dessin.js",
+   "jeu/logique.js",
+   "jeu/main.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Jeu jouable : déplacement, pommes, score, 12 décors (touche T), pause (touche P).\n+- Reste : corriger mangePomme (compare tete.y à pomme.x au lieu de pomme.y), écran de départ, meilleur score.\n+- `jeu/logique.js` : état du jeu ; creerEtat, changerDirection, placerPomme, mangePomme, avancer, basculerPause.\n+++ b/jeu/dessin.js\n+  else if (etat.pause) dessinerMessage(ctx, etat.largeur, etat.hauteur, \"Pause\");\n+++ b/jeu/logique.js\n+    pause: false,\n+// === [pause] ===\n+function basculerPause(etat) {\n+  etat.pause = !etat.pause;\n+}\n+\n+  if (etat.perdu || etat.pause) return;\n+  module.exports = { creerEtat, changerDirection, placerPomme, surLeSerpent, mangePomme, avancer, basculerPause };\n+++ b/jeu/main.js\n+  if (ev.key === \"p\" || ev.key === \"P\") basculerPause(etat);\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+L.basculerPause(p);\n+verif(p.pause === true, \"basculerPause met en pause\");\n+L.avancer(p);\n+verif(p.serpent[0].x === 5, \"en pause, avancer ne bouge pas\");\n+L.basculerPause(p);\n+L.avancer(p);\n+verif(!p.pause && p.serpent[0].x === 6, \"basculerPause relance le jeu\");\n"
+ },
+ "passation": "Lis `CLAUDE.md` (s'il existe) ; lis les notes du projet (`NOTES_PROJET.md`) seulement quand il faudra coder.\nDépôt : /tmp/claude-0/banc-runs/serie-v3/plugB__t1_pause__1-projet (distant : /tmp/claude-0/banc-runs/serie-v3/plugB__t1_pause__1-projet-distant.git), branche : main (récupère le dernier état poussé).\nBut du projet : petit jeu du serpent dans le navigateur, en HTML + JavaScript sans bibliothèque.\nFait : le jeu est jouable (déplacement, pommes, score, 12 décors avec la touche T). La pause vient d'être ajoutée : touche P, fonction basculerPause dans jeu/logique.js, « Pause » affiché au milieu de l'écran, avec un test.\nReste à faire : 1) corriger le bug de mangePomme dans jeu/logique.js, qui compare tete.y à pomme.x au lieu de pomme.y ; 2) écran de départ ; 3) meilleur score.\nPoints ouverts / pièges : ne pas toucher aux DECORS de jeu/dessin.js. Le demi-tour doit rester interdit. Les tests (node tests/run.js) doivent afficher OK. Pour livrer : commit sur main puis git push.\nRéponds juste « prêt » et attends la demande."
+}
