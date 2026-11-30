@@ -1,6 +1,16 @@
 # Notes du projet Seshat (ex-econome)
 
 ## État
+- PROCHAINE ÉTAPE (décidée) : tout passer en anglais sans rien perdre. Règle de langue -> « reply in the user's language »
+  (l'utilisateur écrit en français). Noms : regles-de-travail -> work-rules, passation -> handoff, architecture-projet ->
+  project-structure ; garder « passation », /passation, /npassation comme déclencheurs. En anglais : README, docs/RAPPORT
+  (+ PDF), graphiques (banc/rapport.py), plugin (regles.md, commandes, skills, manifestes), skills-claude-ai (nouvelle v4).
+  En-tête du hook et description du skill de règles à garder identiques (le skill reste fermé si le plugin est là).
+  Le code interne du banc reste en français. Puis refaire une série courte --rep 1 (sans,v4,plugB, ~30 conv., demander
+  avant) et comparer à serie-finale ; publier les chiffres ; donner les zip v4 (l'utilisateur supprime les anciens skills).
+- Utilisateur : laptop et fixe via navigateur (claude.ai/code = cloud, chat = skills) ; rien à installer sur les PC.
+  Script de démarrage cloud (env Default) installe Seshat pour tous les dépôts. Licence MIT gardée (comme caveman, superpowers).
+  Reste à faire par l'utilisateur sur GitHub : description et topics (je n'ai pas le droit de modifier les réglages du dépôt).
 - Renommé econome -> Seshat (nov. 2026) : plugin plugins/seshat, installation `seshat@seshat`, dépôt 0Aqua/seshat (public). En-tête des règles du plugin : « Règles de travail Seshat (plugin) », cité tel quel dans la description du skill regles-de-travail (ne pas changer l'un sans l'autre). Revérifié : serie-mixte-seshat.
 - Mesuré (108 conversations, Opus 5.5) : skills d'origine / nettoyés / légers contre « sans ». Voir README, ANALYSE.md, resultats/.
 - Mesuré aussi (nov. 2026) : v2 et plugin (banc/resultats/serie-v2, 81 conv.) + test long (banc/resultats/long-v2). Chiffres dans README et ANALYSE.md.
