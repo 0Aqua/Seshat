@@ -1,6 +1,6 @@
 {
   "name": "seshat",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Measured work rules for coding with Claude Code: verify before saying \"done\", project notes always up to date, commit and push, handoff to a fresh conversation at the right moment. Replies in the user's language. Every effect is measured.",
   "author": {
     "name": "0Aqua",
