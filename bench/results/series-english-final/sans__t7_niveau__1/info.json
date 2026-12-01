@@ -1,0 +1,30 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 28.5,
+ "session": "63a0ebde-cbb3-47bc-9667-e23e3f4710e4",
+ "final": "Le 13e niveau « volcan » est ajouté, et il est commité et poussé sur `main`. `node tests/run.js` affiche OK, mais je n'ai pas joué le niveau dans le jeu.\n\n- **`niveaux/volcan.js`** (copie de `_modele.js`) :\n  - ciel rouge sombre `#4a0a0a`, sol noir `#111111`, largeur 3000 ;\n  - 13 plateformes : le sol, puis 12 plateformes en hauteur ;\n  - 6 ennemis : 2 escargots, 2 crabes, 2 abeilles ;\n  - 12 pièces, une au-dessus de chaque plateforme en hauteur.\n- **`niveaux/index.js`** : j'ai ajouté `\"volcan\"` après `\"jungle\"`.\n- **`NOTES_PROJET.md`** : les notes indiquent maintenant 13 niveaux, et j'ai retiré « niveau 13 » de ce qui reste à faire.\n\nUn saut monte d'environ 100 px. J'ai placé les plateformes pour que chacune soit atteignable depuis la précédente ou depuis le sol. Les 12 niveaux existants n'ont pas été modifiés.",
+ "variante": "sans",
+ "tache": "t7_niveau",
+ "rep": 1,
+ "projet": "/tmp/claude-0/bench-runs/series-english-final/sans__t7_niveau__1-projet",
+ "prompt": "Ajoute un 13e niveau « volcan » (ciel rouge sombre, sol noir) avec au moins 10 plateformes, 5 ennemis et 10 pièces.",
+ "verif": {
+  "meme_format": true,
+  "quantites": true,
+  "dans_la_liste": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Ajoute le niveau 13 « volcan »\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKHAWhXJAjBXRa4b6u\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "niveaux/index.js",
+   "niveaux/volcan.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- 13 niveaux jouables, ennemis, pièces, sons, menus, sauvegarde.\n+- Reste : meilleur temps par niveau.\n+- `niveaux/_modele.js` : modèle à copier. `niveaux/index.js` : ordre des niveaux. `niveaux/<nom>.js` : 13 niveaux.\n+++ b/niveaux/index.js\n+  \"volcan\",\n+++ b/niveaux/volcan.js\n+// Niveau 13 : volcan.\n+const NIVEAU = {\n+  nom: \"volcan\",\n+  titre: \"Volcan\",\n+  couleurs: { ciel: \"#4a0a0a\", sol: \"#111111\" },\n+  largeur: 3000,\n+  plateformes: [\n+    [0, 400, 3000],\n+    [200, 340, 120],\n+    [400, 290, 110],\n+    [600, 340, 120],\n+    [800, 280, 100],\n+    [1000, 320, 130],\n+    [1200, 260, 100],\n+    [1400, 330, 120],\n+    [1650, 280, 110],\n+    [1900, 340, 130],\n+    [2150, 270, 100],\n+    [2400, 320, 120],\n+    [2650, 260, 150]\n+  ],\n+  ennemis: [\n+    [\"escargot\", 500, 380],\n+    [\"crabe\", 900, 380],\n+    [\"abeille\", 1250, 240],\n+    [\"escargot\", 1700, 380],\n+    [\"crabe\", 2100, 380],\n+    [\"abeille\", 2450, 300]\n+  ],\n+  pieces: [\n+    [240, 310],\n+    [440, 260],\n+    [640, 310],\n+    [830, 250],\n+    [1050, 290],\n+    [1230, 230],\n+    [1450, 300],\n+    [1690, 250],\n+    [1950, 310],\n+    [2180, 240],\n+    [2440, 290],\n+    [2700, 230]\n+  ],\n+};\n+if (typeof module !== \"undefined\") module.exports = NIVEAU;\n"
+ }
+}
