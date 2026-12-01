@@ -182,3 +182,23 @@ Each step below has its own series with a same-day "no rules" reference, 2 runs 
 
 Compared with plugin 0.3.0 ($0.171, +8 %), the English plugin costs about $0.007 more per task (+4 %); the two were
 not measured on the same day. Skills v4 cost less than v3 ($0.183 against $0.190).
+
+## Handoff timing (plugin 0.4.5, skills v4)
+
+Question: does Claude recommend the handoff when it should, without forgetting and without nagging?
+Test (`bench/handoff_check.py`): one conversation of 20 small tasks on the small game, recommendation not accepted,
+context from about 44k to 90k tokens. Results (task numbers where the handoff line appeared):
+
+- Plugin 0.4.4: 10, 16. Skills v4 (before the fix): 6, 10, 13, 16, 19, too early and every three tasks. The rule
+  ("about twenty exchanges", "not again before it has grown a lot more") could not be measured by Claude.
+- New rule, both: count tasks (one user request): about 10, about 6 if heavy (big files, long outputs, screenshots);
+  one reminder about 10 tasks later, then never again. Plugin 0.4.5: 10, 19. Skills: 9, 19. Simulation: cheapest
+  handoff after 10 to 15 small tasks (growth 3,600 tokens per task) or 6 to 7 heavy ones (15,000).
+- Real conversations of 300k tokens and more still got no recommendation (user report; this very maintenance
+  conversation is one): the rule is read once at the start and forgotten. Plugin 0.4.5 adds a UserPromptSubmit hook
+  (`plugins/seshat/hooks/handoff-reminder.sh`, sh + grep + sed) that reads the last model call's usage in the
+  transcript (input + cache read + cache creation) and, past 120,000 tokens (SESHAT_HANDOFF_TOKENS), prints a reminder
+  that Claude Code adds to the context; once more past 240,000; state per session in $TMPDIR. Checked with the
+  threshold at 50,000: crossed after task 4, recommended at task 5, once, over 8 tasks (`results/hook-check`).
+- Control series (`series-045`, 1 run, with its own no-rules reference): plugin 0.4.5 notes 7/7, +11 %; skills v4
+  notes 7/7, +13 %; no handoff recommended on the short tasks; no duplicate notes file.

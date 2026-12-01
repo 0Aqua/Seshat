@@ -1,11 +1,11 @@
 # Seshat : rapport de mesures
 
-Novembre et décembre 2026 · Claude Code, modèle Opus 5.5, prix public · 566 conversations courtes, 10 chaînes de
-8 tâches · [English version](REPORT.md) · PDF : [français](REPORT.fr.pdf), [English](REPORT.pdf)
+Novembre et décembre 2026 · Claude Code, modèle Opus 5.5, prix public · 596 conversations courtes, 15 chaînes de
+8 à 20 tâches · [English version](REPORT.md) · PDF : [français](REPORT.fr.pdf), [English](REPORT.pdf)
 
 Seshat est un ensemble de règles de travail pour Claude, livré en plugin Claude Code et en skills claude.ai ; Claude
 répond dans la langue de l'utilisateur. Chaque chiffre ci-dessous compare Seshat à Claude sans règles, sur les mêmes
-tâches et le même jour. Le rapport commence par les versions actuelles (plugin 0.4.4, skills v4) et devient plus
+tâches et le même jour. Le rapport commence par les versions actuelles (plugin 0.4.5, skills v4) et devient plus
 détaillé plus bas ; l'historique de toutes les versions, dans l'ordre, est aux parties 5 et 7.
 
 ## 1. Ce que Seshat apporte
@@ -21,7 +21,11 @@ détaillé plus bas ; l'historique de toutes les versions, dans l'ordre, est aux
 | Réponse dans la langue de l'utilisateur (français) | 20/20 | 20/20 | 20/20 |
 | Tâches réussies (tests cachés) | 12/12 | 12/12 | 12/12 |
 
-Des notes à jour, c'est ce qui permet à la conversation suivante de reprendre le projet sans tout relire.
+Des notes à jour, c'est ce qui permet à la conversation suivante de reprendre le projet sans tout relire. Ce tableau
+vient de la dernière série à 2 essais par tâche (plugin 0.4.4, skills v4 avant la correction de la passation) ; les
+versions actuelles n'ont changé que le moment où la passation est conseillée, et un essai de contrôle (1 essai par
+tâche) donne les mêmes résultats : notes 7/7 pour les deux, commit et push 7/7, aucune passation conseillée sur ces
+tâches courtes.
 
 ### Un coût plus bas sur une journée de travail
 
@@ -108,7 +112,8 @@ Les skills d'abord, puis le plugin, chacun de la plus ancienne version à l'actu
 | Skills v4 bêta 1 (anglais) | 16 | 12/12 | 0,181 $ | +17 % | 4,4 | 10/12 | 0,086 $ |
 | Skills v4 bêta 2 | 16 | 12/12 | 0,186 $ | +19 % | 4,5 | 12/12 | 0,085 $ |
 | Skills v4 bêta 3 | 16 | 12/12 | 0,183 $ | +19 % | 4,5 | 10/12 | 0,085 $ |
-| **Skills v4 (anglais, actuels)** | 16 | 12/12 | 0,183 $ | +17 % | 4,6 | 12/12 | 0,085 $ |
+| Skills v4 bêta 4 | 16 | 12/12 | 0,183 $ | +17 % | 4,6 | 12/12 | 0,085 $ |
+| **Skills v4 (anglais, actuels)** | 8 | 6/6 | 0,179 $ | +13 % | 4,2 | 6/6 | 0,086 $ |
 | Plugin 0.1 | 24 | 18/18 | 0,192 $ | +21 % | 5,0 | 15/18 | 0,098 $ |
 | Plugin 0.2.0 | 16 | 12/12 | 0,174 $ | +10 % | 4,2 | 10/12 | 0,101 $ |
 | Plugin 0.3.0 | 16 | 12/12 | 0,171 $ | +8 % | 4,1 | 12/12 | 0,097 $ |
@@ -116,11 +121,13 @@ Les skills d'abord, puis le plugin, chacun de la plus ancienne version à l'actu
 | Plugin 0.4.1 | 16 | 12/12 | 0,176 $ | +14 % | 4,2 | 12/12 | 0,096 $ |
 | Plugin 0.4.2 | 16 | 12/12 | 0,176 $ | +13 % | 4,4 | 11/12 | 0,094 $ |
 | Plugin 0.4.3 | 16 | 12/12 | 0,175 $ | +13 % | 4,2 | 12/12 | 0,094 $ |
-| **Plugin 0.4.4 (actuel)** | 16 | 12/12 | 0,178 $ | +13 % | 4,3 | 12/12 | 0,097 $ |
+| Plugin 0.4.4 | 16 | 12/12 | 0,178 $ | +13 % | 4,3 | 12/12 | 0,097 $ |
+| **Plugin 0.4.5 (actuel)** | 8 | 6/6 | 0,176 $ | +11 % | 4,4 | 6/6 | 0,099 $ |
 
 Moyennes par conversation sur les huit tâches communes à toutes les séries. La colonne « Réussies » porte sur les
 tâches vérifiées par des tests cachés. Les skills v3 bêta et le plugin 0.2.0 sont comparés à la référence de la série
-v2. Le plugin 0.4.0 a un essai par tâche, les autres versions récentes deux. La colonne « Notes à jour » compte six
+v2. Le plugin 0.4.0, le plugin 0.4.5 et
+les skills actuels ont un essai par tâche, les autres versions récentes deux. La colonne « Notes à jour » compte six
 tâches de code par essai (la passation séparée est comptée à la partie 1, pas ici).
 
 ![Notes tenues à jour](charts/notes.png)
@@ -237,7 +244,8 @@ essai, comme à la partie 5). Les versions anglaises ont toujours répondu en fr
 | Plugin 0.4.1 | règle des notes du plugin réécrite avec la formulation du skill (la phrase anglaise raccourcie était lue plus librement) | +14 % ; notes 12/12 |
 | Skills v4 bêta 2, plugin 0.4.2 | utiliser le fichier de notes existant du projet, ne jamais en créer un second | +19 %, +13 % ; notes 12/12, 11/12 |
 | Skills v4 bêta 3, plugin 0.4.3 | la cause de chaque bug corrigé est notée (plus de jugement sur ce qui était « évident ») | +19 %, +13 % ; notes 10/12, 12/12 |
-| **Skills v4, plugin 0.4.4** | chercher d'abord le fichier de notes existant (`ls *NOTES*`) avant d'écrire | **+17 %, +13 % ; notes 12/12, 12/12** |
+| Skills v4 bêta 4, plugin 0.4.4 | chercher d'abord le fichier de notes existant (`ls *NOTES*`) avant d'écrire | +17 %, +13 % ; notes 12/12, 12/12 |
+| **Skills v4, plugin 0.4.5** | passation conseillée après environ 10 tâches (6 si lourdes), un seul rappel 10 tâches plus tard ; plugin : hook qui lit la vraie taille et rappelle Claude au-delà de 120 000 tokens | **+13 %, +11 % ; notes 6/6, 6/6 (1 essai)** |
 
 **Règle des notes.** La préciser coûte quelques points. Skills v3 bêta : +16 %, notes à jour 8 fois sur 12 ; v3 :
 +20 %, 12 sur 12. C'est voulu : des notes à jour permettent à la conversation suivante de reprendre sans relire le
@@ -277,6 +285,10 @@ revient devient envahissante. Une proposition d'une ligne et un « ok » suffise
   (`series-english-044`) a atteint la limite d'usage de Claude à mi-parcours : 41 conversations se sont arrêtées sans
   rien faire ; elles ont été écartées et relancées le même jour, environ quatre heures plus tard
   (`bench/rerun_failed.py`).
+- **Hook de passation (plugin 0.4.5)** : il lit le fichier de la conversation, dont Claude Code ne documente pas le
+  format ; si ce format change, le hook ne dit plus rien et seul le comptage des tâches s'applique. Le seuil de
+  120 000 tokens vient de la simulation ; le hook a été vérifié une fois, avec le seuil abaissé à 50 000 tokens. Non
+  testé sous Windows.
 - **Windows non testé** : le plugin lit ses règles avec `cat`, disponible avec Git Bash.
 
 ## 9. Reproduire

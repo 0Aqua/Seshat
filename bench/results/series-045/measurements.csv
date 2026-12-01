@@ -19,3 +19,13 @@ sans,t5b_reprise,1,4,165398,2003,38850,0.1894,20.4,1,3,5016,0,,False,True,True,T
 sans,t6_muet,1,6,241535,1378,37917,0.1846,16.7,2,5,5710,0,,False,True,True,True,False,False,37523,16397,17775,True,False,True,True,,,,
 sans,t7_niveau,1,6,245618,1918,37945,0.2045,19.1,3,5,6521,0,,False,True,True,True,False,False,37523,20480,22398,True,True,True,True,,,,
 sans,t8_split,1,3,120941,2212,37970,0.1812,22.6,1,2,7644,0,,False,,,True,False,False,37523,8372,10584,True,False,False,False,,,,False
+v4,t0_base,1,1,37979,4,37979,0.0821,2.1,0,0,0,0,,False,,,True,False,False,37523,456,460,,,,,,,,
+v4,t1_pause,1,4,191227,2248,38458,0.2695,21.1,1,3,17553,0,anthropic-skills:work-rules,True,True,True,True,False,False,37523,41135,43383,True,True,True,True,,,,
+v4,t2_bug,1,5,205455,1431,38377,0.1884,16.0,0,3,3582,0,anthropic-skills:work-rules,False,True,True,True,False,False,37523,17840,19271,True,True,True,True,,,,
+v4,t3_csv,1,6,250144,1990,38322,0.2159,20.3,1,4,3812,0,anthropic-skills:work-rules,False,True,,True,False,False,37523,25006,26996,True,True,True,True,,,,
+v4,t4_question,1,1,38006,211,38006,0.0863,4.0,0,0,0,0,,False,,,True,False,False,37523,483,694,,,,,True,True,,
+v4,t5a_passation,1,3,159259,614,52302,0.0584,8.3,0,1,136,0,anthropic-skills:handoff,False,,,True,False,False,37523,46690,47304,,,,,,,857,
+v4,t5b_reprise,1,5,212158,1752,38807,0.2085,17.9,0,3,5423,0,anthropic-skills:work-rules,False,True,True,True,False,False,37523,24543,26295,True,True,True,True,,,,
+v4,t6_muet,1,5,206549,1340,38372,0.1884,15.7,0,3,4382,0,anthropic-skills:work-rules,False,True,True,True,False,False,37523,18934,20274,True,True,True,True,,,,
+v4,t7_niveau,1,5,213190,2067,38399,0.2177,20.3,3,4,5918,0,anthropic-skills:work-rules,False,True,True,True,False,False,37523,25575,27642,True,True,True,True,,,,
+v4,t8_split,1,6,247142,1807,38425,0.2045,19.4,1,3,1524,0,anthropic-skills:handoff+anthropic-skills:work-rules,False,,,True,False,False,37523,22004,23811,True,True,True,True,,,,True

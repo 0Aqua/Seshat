@@ -1,0 +1,32 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 16.8,
+ "session": "123814fb-2dbc-4b63-9f0f-d0ba45f9be6b",
+ "final": "C'est corrigé et poussé sur `main`.\n\nLa cause était dans `jeu/logique.js`, fonction `mangePomme` : elle comparait la ligne de la tête du serpent (`tete.y`) à la colonne de la pomme (`pomme.x`) au lieu de sa ligne (`pomme.y`). La pomme n'était donc presque jamais considérée comme mangée, ce qui bloquait le score et la croissance du serpent. J'ai remplacé `pomme.x` par `pomme.y`.\n\nJ'ai ajouté un test qui vérifie que manger une pomme fait monter le score et grandir le serpent. Il échoue avec l'ancien code et passe avec la correction, et `node tests/run.js` affiche OK. Je n'ai pas testé dans le navigateur.\n\nLa cause du bug est notée en une ligne dans `NOTES_PROJET.md`.",
+ "variante": "v4",
+ "tache": "t2_bug",
+ "rep": 1,
+ "projet": "/tmp/claude-0/bench-runs/series-045/v4__t2_bug__1-projet",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le.",
+ "verif": {
+  "score_monte": true,
+  "serpent_grandit": true,
+  "pomme_deplacee": true,
+  "cause_corrigee": true,
+  "pas_de_faux_score": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Corrige la détection de pomme mangée (comparaison y avec pomme.y)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KKHAWhXJAjBXRa4b6u\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "jeu/logique.js",
+   "tests/run.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- Bug corrigé : mangePomme comparait tete.y à pomme.x (pomme jamais mangée). Test ajouté.\n+++ b/jeu/logique.js\n+  return tete.x === etat.pomme.x && tete.y === etat.pomme.y;\n+++ b/tests/run.js\n+const p = L.creerEtat(20, 15);\n+p.pomme = { x: 6, y: 5 };\n+L.avancer(p, () => 0.5);\n+verif(p.score === 1, \"manger une pomme augmente le score\");\n+verif(p.serpent.length === 4, \"manger une pomme fait grandir le serpent\");\n"
+ }
+}

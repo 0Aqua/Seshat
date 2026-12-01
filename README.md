@@ -10,9 +10,9 @@ deliver cleanly, and move to a fresh conversation when that becomes cheaper. A p
 claude.ai, and a test bench that measures every claimed effect, costs included. Claude replies in your language.
 
 [![MIT license](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
-![Version](https://img.shields.io/badge/plugin-0.4.4-257de0)
+![Version](https://img.shields.io/badge/plugin-0.4.5-257de0)
 ![Language](https://img.shields.io/badge/replies-in%20your%20language-f47230)
-![Measured](https://img.shields.io/badge/measured-566%20conversations-6b6b6b)
+![Measured](https://img.shields.io/badge/measured-596%20conversations-6b6b6b)
 
 | Project notes up to date | Commit and push done | Cost of a long working day |
 |---|---|---|
@@ -21,9 +21,10 @@ claude.ai, and a test bench that measures every claimed effect, costs included. 
 Each task costs a little more (+13 % with the plugin, +17 % with the skills); a long day costs much less. Details in
 [Results](#results) and in the full report: [English](docs/REPORT.md) ([PDF](docs/REPORT.pdf)) · [Français](docs/REPORT.fr.md) ([PDF](docs/REPORT.fr.pdf)).
 
-> **Current versions measured.** Plugin 0.4.4 and skills v4 (rules in English, replies in the user's language), 2 runs
-> per task, same day as the no-rules reference. The translation from French needed three fixes to the notes rule, all
-> measured: see the [report, section 7](docs/REPORT.md#7-version-history).
+> **Current versions measured.** Plugin 0.4.5 and skills v4 (rules in English, replies in the user's language). Main
+> figures: last series with 2 runs per task (plugin 0.4.4), same day as the no-rules reference; the handoff timing fix
+> of 0.4.5 was checked with 1 run per task (same results) and with 20-task conversations. Details in the
+> [report, section 7](docs/REPORT.md#7-version-history).
 
 ## Installation
 
@@ -163,7 +164,10 @@ The full report details every measured version, the method and the results per t
 - Daily gains are simulated, not measured end to end, from chains measured with plugin 0.3.0 and skills v3. Claude
   judges the handoff moment without seeing the token counter; the simulation assumes it judges well.
 - The plugin adds about $0.015 to a simple question: its rules are loaded even when nothing is coded.
-- The plugin reads its rules with `cat`, available on Windows through Git Bash. Not tested on Windows.
+- The handoff hook reads the conversation file, whose format is not documented by Claude Code; if it changes, the hook
+  stays silent and Claude falls back on counting tasks. Checked once, with a lowered threshold.
+- The plugin reads its rules with `cat` and runs its hook with `sh`, available on Windows through Git Bash. Not tested
+  on Windows.
 
 ## Method
 

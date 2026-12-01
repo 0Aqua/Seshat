@@ -1,11 +1,11 @@
 # Seshat: measurement report
 
-November and December 2026 · Claude Code, Opus 5.5 model, public pricing · 566 short conversations, 10 chains of
-8 tasks · [Version française](REPORT.fr.md) · PDF: [English](REPORT.pdf), [français](REPORT.fr.pdf)
+November and December 2026 · Claude Code, Opus 5.5 model, public pricing · 596 short conversations, 15 chains of
+8 to 20 tasks · [Version française](REPORT.fr.md) · PDF: [English](REPORT.pdf), [français](REPORT.fr.pdf)
 
 Seshat is a set of work rules for Claude, shipped as a Claude Code plugin and as claude.ai skills; Claude replies in
 the user's language. Every figure below compares Seshat with Claude without rules, on the same tasks and the same day.
-The report starts with the current versions (plugin 0.4.4, skills v4) and gets more detailed further down; the
+The report starts with the current versions (plugin 0.4.5, skills v4) and gets more detailed further down; the
 history of all versions, in order, is in sections 5 and 7.
 
 ## 1. What Seshat brings
@@ -21,7 +21,10 @@ history of all versions, in order, is in sections 5 and 7.
 | Reply in the user's language (French) | 20/20 | 20/20 | 20/20 |
 | Tasks passed (hidden tests) | 12/12 | 12/12 | 12/12 |
 
-Up-to-date notes are what let the next conversation pick up the project without re-reading it.
+Up-to-date notes are what let the next conversation pick up the project without re-reading it. This table comes from
+the last series with 2 runs per task (plugin 0.4.4, skills v4 before the handoff fix); the current versions only
+changed when the handoff is recommended, and a check run (1 run per task) gives the same results: notes 7/7 for both,
+commit and push 7/7, no handoff recommended on these short tasks.
 
 ### Lower cost over a working day
 
@@ -107,7 +110,8 @@ Skills first, then the plugin, each from the oldest version to the current one.
 | Skills v4 beta 1 (English) | 16 | 12/12 | $0.181 | +17 % | 4.4 | 10/12 | $0.086 |
 | Skills v4 beta 2 | 16 | 12/12 | $0.186 | +19 % | 4.5 | 12/12 | $0.085 |
 | Skills v4 beta 3 | 16 | 12/12 | $0.183 | +19 % | 4.5 | 10/12 | $0.085 |
-| **Skills v4 (English, current)** | 16 | 12/12 | $0.183 | +17 % | 4.6 | 12/12 | $0.085 |
+| Skills v4 beta 4 | 16 | 12/12 | $0.183 | +17 % | 4.6 | 12/12 | $0.085 |
+| **Skills v4 (English, current)** | 8 | 6/6 | $0.179 | +13 % | 4.2 | 6/6 | $0.086 |
 | Plugin 0.1 | 24 | 18/18 | $0.192 | +21 % | 5.0 | 15/18 | $0.098 |
 | Plugin 0.2.0 | 16 | 12/12 | $0.174 | +10 % | 4.2 | 10/12 | $0.101 |
 | Plugin 0.3.0 | 16 | 12/12 | $0.171 | +8 % | 4.1 | 12/12 | $0.097 |
@@ -115,11 +119,12 @@ Skills first, then the plugin, each from the oldest version to the current one.
 | Plugin 0.4.1 | 16 | 12/12 | $0.176 | +14 % | 4.2 | 12/12 | $0.096 |
 | Plugin 0.4.2 | 16 | 12/12 | $0.176 | +13 % | 4.4 | 11/12 | $0.094 |
 | Plugin 0.4.3 | 16 | 12/12 | $0.175 | +13 % | 4.2 | 12/12 | $0.094 |
-| **Plugin 0.4.4 (current)** | 16 | 12/12 | $0.178 | +13 % | 4.3 | 12/12 | $0.097 |
+| Plugin 0.4.4 | 16 | 12/12 | $0.178 | +13 % | 4.3 | 12/12 | $0.097 |
+| **Plugin 0.4.5 (current)** | 8 | 6/6 | $0.176 | +11 % | 4.4 | 6/6 | $0.099 |
 
 Averages per conversation over the eight tasks common to all series. The "Passed" column covers the tasks checked by
-hidden tests. Skills v3 beta and plugin 0.2.0 are compared with the reference of the v2 series. Plugin 0.4.0 has one
-run per task, the other recent versions two. The "Notes updated" column counts six coding tasks per run (the split
+hidden tests. Skills v3 beta and plugin 0.2.0 are compared with the reference of the v2 series. Plugin 0.4.0, plugin 0.4.5 and the
+current skills have one run per task, the other recent versions two. The "Notes updated" column counts six coding tasks per run (the split
 handoff task is counted in section 1, not here).
 
 ![Notes kept up to date](charts/notes.png)
@@ -235,7 +240,8 @@ run, as in section 5). The English versions always replied in French.
 | Plugin 0.4.1 | the plugin's notes rule rewritten with the skill's wording (the shortened English sentence was read more loosely) | +14 %; notes 12/12 |
 | Skills v4 beta 2, plugin 0.4.2 | use the project's existing notes file, never create a second one | +19 %, +13 %; notes 12/12, 11/12 |
 | Skills v4 beta 3, plugin 0.4.3 | the cause of every bug fixed is noted (no more judging whether it was "obvious") | +19 %, +13 %; notes 10/12, 12/12 |
-| **Skills v4, plugin 0.4.4** | look for the existing notes file first (`ls *NOTES*`) before writing | **+17 %, +13 %; notes 12/12, 12/12** |
+| Skills v4 beta 4, plugin 0.4.4 | look for the existing notes file first (`ls *NOTES*`) before writing | +17 %, +13 %; notes 12/12, 12/12 |
+| **Skills v4, plugin 0.4.5** | handoff recommended after about 10 tasks (6 if heavy), one reminder 10 tasks later; plugin: hook that reads the real size and reminds Claude past 120,000 tokens | **+13 %, +11 %; notes 6/6, 6/6 (1 run)** |
 
 **Notes rule.** Sharpening it costs a few points. Skills v3 beta: +16 %, notes updated 8 times out of 12; v3: +20 %,
 12 out of 12. This is deliberate: up-to-date notes let the next conversation resume without re-reading the project.
@@ -270,6 +276,9 @@ becomes intrusive. A one-line proposal and an "ok" are enough.
 - **Series from different dates** for part of the comparisons (stated each time). The current series
   (`series-english-044`) hit the Claude usage limit halfway: 41 conversations stopped without doing anything; they
   were discarded and run again the same day, about four hours later (`bench/rerun_failed.py`).
+- **Handoff hook (plugin 0.4.5)**: it reads the conversation file, whose format Claude Code does not document; if the
+  format changes, the hook stays silent and only the task count applies. The 120,000-token threshold comes from the
+  simulation; the hook was checked once, with the threshold lowered to 50,000 tokens. Not tested on Windows.
 - **Windows not tested**: the plugin reads its rules with `cat`, available through Git Bash.
 
 ## 9. Reproduce

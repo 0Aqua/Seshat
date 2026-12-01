@@ -11,6 +11,12 @@
   PDF : make_pdf.py colore chaque ligne (ou colonne si 1re colonne « Version ») : vert foncé = meilleur, rouge = pire.
   L'utilisateur a déjà importé les skills v4 sur claude.ai (ils attendent l'en-tête anglais du plugin 0.4.0).
   CLAUDE.md, notes et contenu du code du banc restent en français ; noms de dossiers, fichiers, séries et options en anglais (bench/, results/, run.py, --variants, --name...). Identifiants dans les données gardés (variantes sans/plugB, tâches t1_pause..., colonnes des CSV, projets de test). L'ancien nom du projet n'est plus cité nulle part (demande).
+- PASSATION (déc. 2026) : plugin 0.4.5 = 0.4.4 + règle « environ 10 tâches (6 si lourdes), un rappel 10 tâches plus
+  tard » + hook UserPromptSubmit `hooks/handoff-reminder.sh` (taille réelle lue dans le transcript, rappel à 120k et
+  240k tokens, SESHAT_HANDOFF_TOKENS pour tester). Skills v4 : même règle de comptage (pas de hook possible). Testé :
+  bench/handoff_check.py (20 tâches) plugin 10 et 19, skills 9 et 19 ; hook à 50k : tâche 5, une fois ; series-045
+  (1 essai) notes 7/7 chacun, +11 % / +13 %. Cause trouvée : la règle seule était oubliée à 300k tokens (signalé par
+  l'utilisateur). Le format du transcript n'est pas documenté : si le hook se tait, vérifier "usage" dans le .jsonl.
 - ACTUEL (déc. 2026) : plugin 0.4.4 + skills v4, mesurés dans series-english-044 (60 conv., 2 essais) : notes 14/14
   chacun (sans : 2/14), surcoût +13 % (plugin, 0,178 $) et +17 % (skills, 0,183 $), commit/push 14/14, aucun doublon.
   Trois corrections de la règle des notes depuis 0.4.0 (détail : REPORT partie 7, ANALYSIS dernière partie) :
