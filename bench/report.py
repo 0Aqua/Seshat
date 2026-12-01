@@ -20,11 +20,14 @@ VERSIONS = [
     ("Skills v2", "skills", "bench/results/series-v2/measurements.csv", "v2", "bench/results/series-v2/measurements.csv"),
     ("Skills v3 beta", "skills", "bench/results/series-v3/measurements.csv", "v3", "bench/results/series-v2/measurements.csv"),
     ("Skills v3", "skills", "bench/results/series-final/measurements.csv", "v3", "bench/results/series-final/measurements.csv"),
-    ("Skills v4 (English)", "skills", "bench/results/series-english/measurements.csv", "v4", "bench/results/series-english/measurements.csv"),
+    ("Skills v4 beta (English)", "skills", "bench/results/series-english-041/measurements.csv", "v4", "bench/results/series-english-041/measurements.csv"),
+    ("Skills v4 (English)", "skills", "bench/results/series-english-final/measurements.csv", "v4", "bench/results/series-english-final/measurements.csv"),
     ("Plugin 0.1", "plugin", "bench/results/series-v2/measurements.csv", "plugB", "bench/results/series-v2/measurements.csv"),
     ("Plugin 0.2.0", "plugin", "bench/results/series-v3/measurements.csv", "plugB", "bench/results/series-v2/measurements.csv"),
     ("Plugin 0.3.0", "plugin", "bench/results/series-final/measurements.csv", "plugB", "bench/results/series-final/measurements.csv"),
     ("Plugin 0.4.0 (English)", "plugin", "bench/results/series-english/measurements.csv", "plugB", "bench/results/series-english/measurements.csv"),
+    ("Plugin 0.4.1", "plugin", "bench/results/series-english-041/measurements.csv", "plugB", "bench/results/series-english-041/measurements.csv"),
+    ("Plugin 0.4.2", "plugin", "bench/results/series-english-final/measurements.csv", "plugB", "bench/results/series-english-final/measurements.csv"),
 ]
 COULEURS = {"sans": "#257de0", "skills": "#f47230", "plugin": "#008a17"}  # palette validée (dataviz)
 ENCRE, ENCRE2, GRILLE = "#1f1f1f", "#6b6b6b", "#e6e6e6"
@@ -134,7 +137,7 @@ def main():
     res = mesurer()
     barres_h(res, lambda r: r["surcout"], "Extra cost per task, vs. \"no rules\" on the same day",
              "% extra cost (lower = better)", "extra-cost.png", lambda v: f"{v:+.0f} %")
-    sans_notes = next(r for r in res if r["nom"] == "Plugin 0.3.0")["notes_sans"]  # référence à 2 essais par tâche
+    sans_notes = next(r for r in res if r["nom"] == "Plugin 0.4.2")["notes_sans"]  # référence de la série actuelle (2 essais par tâche)
     barres_h(res, lambda r: 100 * r["notes"][0] / r["notes"][1], "Project notes kept up to date",
              "% of coding tasks (higher = better)", "notes.png", lambda v: f"{v:.0f} %",
              ref=100 * sans_notes[0] / sans_notes[1])
