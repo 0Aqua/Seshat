@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 25.9,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "L'option bords ouverts est en place. Quand `etat.bordsOuverts` est vrai, un serpent qui sort d'un côté réapparaît de l'autre côté au lieu de perdre. Au départ, l'option est désactivée. La touche B l'active ou la désactive, en passant par une nouvelle fonction `basculerBordsOuverts(etat)` dans `jeu/logique.js`, exportée comme la pause.\n\nJ'ai fait deux choix que tu n'avais pas précisés :\n- **Recommencer (R)** : l'option est gardée, comme le meilleur score. Le reste repart de zéro, murs compris.\n- **Murs** : ils font toujours perdre, même quand le serpent arrive sur un mur en réapparaissant de l'autre côté.\n\nJ'ai ajouté des tests, et `node tests/run.js` affiche OK. Ils vérifient la sortie à droite et en haut, le mur de l'autre côté, l'option gardée après R, et qu'on perd bien quand l'option est désactivée. Je ne l'ai pas essayée dans le navigateur. Rien à l'écran n'indique si l'option est activée ou non.\n\nJ'ai mis à jour `NOTES_PROJET.md`. C'est commité sur `main` et poussé.",
+ "prompt": "Ajoute une option bords ouverts : si etat.bordsOuverts est vrai, sortir d'un côté fait revenir de l'autre côté au lieu de perdre. La touche B l'active ou la désactive."
+}

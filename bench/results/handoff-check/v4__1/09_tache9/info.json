@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 16.6,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "Le compteur de pommes est en place. `etat.pommes` vaut 0 au départ et augmente de 1 à chaque pomme mangée. Il s'affiche sous le score, en haut à gauche : « Pommes : 3 ». R (recommencer) le remet à 0, comme le score.\n\nJ'ai ajouté un test, et `node tests/run.js` affiche OK. Il vérifie le départ à 0, qu'avancer sans manger ne change rien, deux pommes mangées, puis la remise à 0 avec R. Je n'ai pas regardé l'affichage dans le navigateur.\n\nPour l'instant, une pomme rapporte toujours 1 point, donc ce compteur affiche le même chiffre que le score.\n\nJ'ai mis à jour `NOTES_PROJET.md`. C'est commité sur `main` et poussé.",
+ "prompt": "Compte les pommes mangées : etat.pommes (0 au départ) augmente de 1 à chaque pomme. Affiche-le sous le score."
+}

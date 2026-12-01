@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 13.6,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "La touche Échap met maintenant le jeu en pause ou le relance, comme P. C'est une seule ligne dans `jeu/main.js`, au même endroit que P.\n\n`node tests/run.js` affiche toujours OK, mais il ne teste pas le clavier. Je n'ai pas appuyé sur Échap dans le navigateur.\n\nJ'ai mis à jour `NOTES_PROJET.md`. C'est commité sur `main` et poussé.\n\nConversation longue : passation conseillée (réponds ok).",
+ "prompt": "La touche Échap met aussi le jeu en pause (même effet que P)."
+}

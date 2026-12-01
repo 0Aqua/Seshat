@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 22.1,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "La longueur du serpent s'affiche maintenant à côté du score : « Score : 12   Meilleur : 25   Longueur : 15 ». Elle vient de `longueur(etat)`, ajoutée dans `jeu/logique.js` et exportée. Elle renvoie le nombre de cases du serpent.\n\nJ'ai ajouté un test, et `node tests/run.js` affiche OK. Il vérifie qu'elle vaut 3 au départ, 4 après une pomme, et qu'elle ne bouge pas quand le serpent avance sans manger.\n\nJe n'ai pas regardé l'affichage dans le navigateur. Cette ligne est maintenant longue, et le chronomètre est sur la même ligne à droite. D'après mon calcul, il reste environ 50 pixels d'écart avec des valeurs courantes, mais avec de très grands nombres les deux textes pourraient se toucher.\n\nJ'ai mis à jour `NOTES_PROJET.md`. C'est commité sur `main` et poussé.",
+ "prompt": "Ajoute une fonction longueur(etat) dans jeu/logique.js (exportée) qui renvoie la longueur du serpent. Affiche-la à côté du score."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 25.5,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "Le meilleur score est en place. `etat.meilleur` vaut 0 au départ et prend la valeur du score dès que le score le dépasse.\n\n- **Affichage** : en haut à gauche, on voit « Score : 3   Meilleur : 5 ». Je n'ai touché que l'affichage du score dans `jeu/dessin.js`, pas les décors.\n- **Avec R** : le score repart à 0 mais le meilleur reste.\n- **Tests** : `node tests/run.js` affiche OK. J'ai ajouté des tests pour le meilleur score : il ne bouge pas si le score l'égale seulement, il suit le score quand il le dépasse, et il reste après R. J'ai aussi changé un test d'avant, qui vérifiait qu'il n'y avait pas de meilleur score au départ : maintenant il vérifie qu'il vaut 0. Je n'ai pas regardé l'affichage dans le navigateur, mais le texte devrait tenir sur le plateau, qui fait 480 pixels de large.\n\nLe meilleur score n'est pas sauvegardé : il disparaît si on recharge la page. Je l'ai noté dans `NOTES_PROJET.md`, que j'ai mis à jour. C'est commité sur `main` et poussé.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}

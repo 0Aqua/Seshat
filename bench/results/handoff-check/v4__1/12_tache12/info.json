@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 34.7,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "Les vies sont en place. Le serpent commence avec 3 vies (`etat.vies`). Quand il touche un bord, un mur ou lui-même, il perd une vie et repart de sa place de départ, vers la droite et avec 3 cases. La partie n'est perdue, avec « Perdu ! » affiché, que quand il n'a plus de vie. Les vies s'affichent sous les pommes : « Vies : 2 ».\n\nJ'ai fait trois choix de plus :\n- **Score** : il est gardé quand on perd une vie. R redonne 3 vies.\n- **Pomme** : si elle se trouve à la place de départ du serpent, elle est replacée ailleurs.\n- **Fonction** : la perte d'une vie est dans une nouvelle fonction exportée, `perdreUneVie(etat)`.\n\nJ'ai ajouté un test qui perd les trois vies une par une. `node tests/run.js` affiche OK. J'ai dû modifier trois anciens tests, qui attendaient la fin de partie dès le premier choc (bord, mur, bords fermés) : je leur donne 1 seule vie au départ. Je n'ai pas regardé l'affichage dans le navigateur.\n\nIl reste un cas possible : si un jour un mur est posé sur la place de départ du serpent, il perdra toutes ses vies d'un coup. Ça ne peut pas arriver aujourd'hui, puisque rien dans le jeu ne pose de murs.\n\nJ'ai mis à jour `NOTES_PROJET.md`. C'est commité sur `main` et poussé.",
+ "prompt": "Ajoute des vies : etat.vies (3 au départ). Perdre enlève une vie et replace le serpent au départ ; la partie n'est perdue qu'à 0 vie. Affiche les vies."
+}

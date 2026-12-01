@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 14.5,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "Les parties sont comptées. `etat.parties` vaut 1 au départ et augmente de 1 à chaque `recommencer(etat)`, donc à chaque appui sur R.\n\nJ'ai ajouté un test, et `node tests/run.js` affiche OK. Il vérifie qu'on a 1 partie au départ, puis 3 après deux recommencer.\n\nTu n'as pas demandé d'affichage, donc le nombre de parties n'apparaît pas à l'écran.\n\nJ'ai mis à jour `NOTES_PROJET.md`. C'est commité sur `main` et poussé.",
+ "prompt": "Compte les parties : etat.parties (1 au départ) augmente de 1 à chaque recommencer(etat)."
+}
