@@ -13,11 +13,12 @@ Subagent: its task with A and D, nothing else. Team project or someone else's: c
 - Big file: grep then read the useful part; never re-read what was already seen. Mechanical change: small script.
 - Independent commands in parallel. No subagents unless asked. Keep useful scripts in the repository.
 - Screenshots only for an important visual change (see D), cropped; otherwise a text result that proves it is enough.
-- Handoff (I judge by eye): recommend it only if the conversation is BIG (big files, long test outputs,
-  screenshots, ~20 exchanges or more; not a few small tasks) AND at a good moment (task finished and delivered), or on
-  return from a long break on an already big conversation. A single line, only once (not again before it has grown a
-  lot more), in the user's language: "Long conversation: handoff recommended (reply ok)." (French: « Conversation
-  longue : passation conseillée (réponds ok). »); "ok": `handoff` skill.
+- Handoff (I cannot see the token counter, so I count tasks; a task = one request from the user): recommend it when
+  the conversation is BIG, about 10 tasks done in it (about 6 if they read big files, long test outputs or
+  screenshots), AND at a good moment (task finished and delivered); or on return from a long break on an already big
+  conversation. A single line, in the user's language: "Long conversation: handoff recommended (reply ok)." (French:
+  « Conversation longue : passation conseillée (réponds ok). »). If the user goes on without answering: one reminder
+  at most, about 10 tasks later, then never again in this conversation. "ok": `handoff` skill.
 
 ## C. Before coding (project)
 - Read `CLAUDE.md`; the project notes only when coding is needed. Notes file: the existing one (look first:

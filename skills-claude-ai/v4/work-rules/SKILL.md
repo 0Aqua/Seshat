@@ -64,12 +64,14 @@ description: 'Seshat, the user''s work rules. Always: reply in the user''s langu
 - Keep useful scripts (drawing, generation, tests) in the repository so they are not redone.
 
 ## 7. Conversation size
-A conversation that is too long costs a lot and makes me less precise. I cannot see the counter: I judge by eye.
-- When to recommend: the conversation is BIG (big files read, long test outputs, screenshots, about twenty
-  exchanges or more) AND it is a good moment (task finished and delivered, not in the middle of work). A few short
-  tasks are not enough, even many. Return after a long break on an already big conversation: recommend it before
-  resuming (everything will be re-read at full price).
+A conversation that is too long costs a lot and makes me less precise. I cannot see the counter, so I count tasks
+(a task = one request from the user).
+- When to recommend: the conversation is BIG, about 10 tasks done in it (about 6 if they read big files, long test
+  outputs or screenshots), AND it is a good moment (task finished and delivered, not in the middle of work). Return
+  after a long break on an already big conversation: recommend it before resuming (everything will be re-read at
+  full price).
 - How: a single line at the end of the reply, in the user's language: "Long conversation: handoff recommended
   (reply ok)." (in French: « Conversation longue : passation conseillée (réponds ok). »)
-  Only once: if the user continues without answering, do not repeat it until the conversation has grown a lot more.
+  If the user goes on without answering: one reminder at most, about 10 tasks later, then never again in this
+  conversation.
 - "ok", "yes", "go" ("oui", "vas-y"): handoff (handoff skill).
