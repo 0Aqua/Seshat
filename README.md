@@ -72,7 +72,7 @@ given (checked: never opened over 8 conversations with the plugin, always opened
 
 ## How it works
 
-At the start of every conversation, the plugin gives Claude a short rules text (about 3,400 characters), without any
+At the start of every conversation, the plugin gives Claude a short rules text (about 3,700 characters), without any
 extra reading step.
 
 | Area | Rules |
@@ -91,9 +91,11 @@ The **handoff** closes a conversation cleanly (tests, notes, commit, push) and p
 | `/nhandoff` (or `/npassation`) | close, then a complete message for a conversation that knows nothing about the project |
 | "handoff in 2" ("passation en 2") | a single close, then one message per task when the work splits in two |
 
-Claude proposes the handoff by itself, in one line and only once, when the conversation has become heavy and the
-current task is delivered. An "ok" is enough to start it. On a series of small tasks it does not propose one: it would
-cost more than it saves.
+Claude proposes the handoff by itself, in one line, when the conversation has become big (about 10 tasks, fewer if
+they are heavy) and the current task is delivered; if you go on without answering, it reminds you once, about 10
+tasks later. With the plugin, a small hook also reads the real size of the conversation and reminds Claude past
+120,000 tokens, so the proposal is not forgotten in very long conversations. An "ok" is enough to start it. On a few
+small tasks it does not propose one: it would cost more than it saves.
 
 The `project-structure` skill completes the set: it describes how to organize a project so that a fresh conversation
 understands it while reading little.

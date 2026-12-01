@@ -32,6 +32,7 @@ VERSIONS = [
     ("Plugin 0.4.2", "plugin", "bench/results/series-english-final/measurements.csv", "plugB", "bench/results/series-english-final/measurements.csv"),
     ("Plugin 0.4.3", "plugin", "bench/results/series-english-043/measurements.csv", "plugB", "bench/results/series-english-043/measurements.csv"),
     ("Plugin 0.4.4", "plugin", "bench/results/series-english-044/measurements.csv", "plugB", "bench/results/series-english-044/measurements.csv"),
+    ("Plugin 0.4.5", "plugin", "bench/results/series-045/measurements.csv", "plugB", "bench/results/series-045/measurements.csv"),
 ]
 COULEURS = {"sans": "#257de0", "skills": "#f47230", "plugin": "#008a17"}  # palette validée (dataviz)
 ENCRE, ENCRE2, GRILLE = "#1f1f1f", "#6b6b6b", "#e6e6e6"

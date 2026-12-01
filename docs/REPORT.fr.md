@@ -173,6 +173,33 @@ la relire depuis le cache coûte peu. Les versions actuelles ne proposent donc p
 des chaînes en une seule conversation n'en a reçu. Les colonnes sans règles, v2 et plugin 0.1 viennent d'une série
 plus ancienne.
 
+### Quand la passation est conseillée
+
+Une conversation de 20 petites tâches à la suite sur le petit jeu, sans accepter la proposition, en regardant dans
+chaque réponse si la ligne de passation apparaît (`bench/handoff_check.py`, une chaîne par cas). Le contexte passe
+d'environ 44 000 à environ 90 000 tokens.
+
+| Version | Tâches où la passation a été conseillée |
+|---|---|
+| Plugin 0.4.4 | 10, 16 |
+| Skills v4, avant correction | 6, 10, 13, 16, 19 |
+| Plugin 0.4.5 | 10, 19 |
+| Skills v4, actuels | 9, 19 |
+
+Les skills la conseillaient trop tôt et toutes les trois tâches : la règle disait « environ vingt échanges » et « pas
+avant qu'elle ait beaucoup grossi », ce que Claude ne peut pas mesurer. La règle actuelle compte les tâches (une
+demande de l'utilisateur) : environ 10, ou environ 6 si elles sont lourdes, puis un seul rappel environ 10 tâches plus
+tard. La simulation place le moment le moins cher entre 10 et 15 petites tâches, ou 6 à 7 lourdes.
+
+Dans de très longues conversations réelles (300 000 tokens et plus), la règle du plugin était quand même oubliée :
+elle est lue une fois au début et Claude ne voit jamais le compteur de tokens. Le plugin 0.4.5 ajoute un hook
+(`hooks/handoff-reminder.sh`, lancé à chaque message de l'utilisateur) qui lit la vraie taille du contexte dans le
+fichier de la conversation et, au-delà de 120 000 tokens, demande à Claude de conseiller la passation à la fin de la
+réponse qui termine la tâche ; une fois de plus au-delà de 240 000. Vérifié avec le seuil abaissé à 50 000 tokens : le
+seuil a été franchi après la tâche 4 et la passation conseillée à la tâche 5, une seule fois, sur 8 tâches. Le hook ne
+coûte aucun token tant qu'il ne se déclenche pas (environ 80 tokens, deux fois au plus par conversation). Les skills ne
+peuvent pas avoir de hook : sur claude.ai, seul le comptage des tâches s'applique.
+
 ### Skills et plugin installés ensemble
 
 Les skills claude.ai sont synchronisés dans Claude Code. Avec le plugin, le skill de règles ferait doublon ; sa

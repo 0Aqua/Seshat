@@ -172,6 +172,32 @@ re-reading it from the cache is cheap. The current versions therefore do not pro
 and none of the single-conversation chains received one. The no-rules, v2 and plugin 0.1 columns come from an older
 series.
 
+### When the handoff is recommended
+
+One conversation of 20 small tasks in a row on the small game, the recommendation is not accepted, and each reply is
+checked for the handoff line (`bench/handoff_check.py`, one chain per case). The context grows from about 44,000 to
+about 90,000 tokens.
+
+| Version | Tasks where the handoff was recommended |
+|---|---|
+| Plugin 0.4.4 | 10, 16 |
+| Skills v4, before the fix | 6, 10, 13, 16, 19 |
+| Plugin 0.4.5 | 10, 19 |
+| Skills v4, current | 9, 19 |
+
+The skills recommended it too early and every three tasks: the rule said "about twenty exchanges" and "not again
+before it has grown a lot more", which Claude cannot measure. The current rule counts tasks (one request from the
+user): about 10, or about 6 if they are heavy, then a single reminder about 10 tasks later. The simulation puts the
+cheapest moment at 10 to 15 small tasks, or 6 to 7 heavy ones.
+
+In very long real conversations (300,000 tokens and more), the plugin rule was still forgotten: it is read once at
+the start and Claude never sees the token counter. Plugin 0.4.5 adds a hook (`hooks/handoff-reminder.sh`, run at each
+user message) that reads the real context size from the conversation file and, past 120,000 tokens, tells Claude to
+recommend the handoff at the end of the reply that finishes the task; once more past 240,000. Checked with the
+threshold lowered to 50,000 tokens: the threshold was crossed after task 4 and the handoff was recommended at task 5,
+once, out of 8 tasks. The hook costs no tokens until it fires (about 80 tokens, twice at most per conversation). The
+skills cannot have a hook: on claude.ai, only the task count applies.
+
 ### Skills and plugin installed together
 
 claude.ai skills are synced into Claude Code. With the plugin, the rules skill would be redundant; its
