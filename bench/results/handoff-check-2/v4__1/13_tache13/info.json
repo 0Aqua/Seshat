@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 27.6,
+ "session": "6acaa7a5-e2ad-48b0-b522-d7f81ce66766",
+ "final": "La pomme dorée est en place et envoyée sur `main`.\n\n- **Règles** (`jeu/logique.js`) :\n  - `etat.pommeDoree` vaut faux au départ.\n  - Après chaque 5e pomme mangée (5, 10, 15...), la pomme suivante est dorée et vaut 3 points. Ensuite on revient aux pommes normales.\n  - La pomme dorée compte comme une pomme dans le compteur. Elle fait aussi monter le meilleur score.\n  - R l'enlève, mais elle reste si on perd une vie.\n- **Dessin** (`jeu/dessin.js`) : la pomme dorée est jaune (`#fdd835`), les autres restent rouges. Les décors ne sont pas touchés.\n- **Tests** :\n  - J'ai ajouté des tests : 4 pommes normales, la 6e dorée qui vaut 3 points, retour aux pommes normales, de nouveau dorée après 10 pommes, et R qui l'enlève.\n  - `node tests/run.js` affiche OK.\n  - J'ai vérifié la couleur en lançant le dessin de la pomme seul, mais je n'ai pas joué dans le navigateur.\n- **Notes du projet** : `NOTES_PROJET.md` est à jour.\n\nComme la vitesse dépend du score, une pomme dorée peut faire accélérer le serpent d'un coup.",
+ "prompt": "Ajoute une pomme dorée : toutes les 5 pommes mangées, la pomme suivante est dorée (etat.pommeDoree vrai) et vaut 3 points. Dessine-la en jaune."
+}

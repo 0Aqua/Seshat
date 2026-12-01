@@ -1,0 +1,122 @@
+[
+ {
+  "tache": 1,
+  "code": 0,
+  "contexte": 44508,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 2,
+  "code": 0,
+  "contexte": 46838,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 3,
+  "code": 0,
+  "contexte": 48805,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 4,
+  "code": 0,
+  "contexte": 52160,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 5,
+  "code": 0,
+  "contexte": 53807,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 6,
+  "code": 0,
+  "contexte": 58256,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 7,
+  "code": 0,
+  "contexte": 61390,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 8,
+  "code": 0,
+  "contexte": 63295,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 9,
+  "code": 0,
+  "contexte": 65188,
+  "passation_conseillee": true
+ },
+ {
+  "tache": 10,
+  "code": 0,
+  "contexte": 66036,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 11,
+  "code": 0,
+  "contexte": 68588,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 12,
+  "code": 0,
+  "contexte": 74138,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 13,
+  "code": 0,
+  "contexte": 77053,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 14,
+  "code": 0,
+  "contexte": 80542,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 15,
+  "code": 0,
+  "contexte": 83882,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 16,
+  "code": 0,
+  "contexte": 89211,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 17,
+  "code": 0,
+  "contexte": 90846,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 18,
+  "code": 0,
+  "contexte": 92087,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 19,
+  "code": 0,
+  "contexte": 94554,
+  "passation_conseillee": true
+ },
+ {
+  "tache": 20,
+  "code": 0,
+  "contexte": 96387,
+  "passation_conseillee": false
+ }
+]

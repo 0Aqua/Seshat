@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 20.3,
+ "session": "6acaa7a5-e2ad-48b0-b522-d7f81ce66766",
+ "final": "Le jeu se met maintenant en pause tout seul quand la fenêtre perd le focus. C'est envoyé sur `main`.\n\n- **`jeu/main.js`** : sur l'événement `blur`, le jeu se met en pause s'il ne l'est pas déjà. Si tu avais déjà mis pause avant de changer de fenêtre, il reste en pause au lieu de repartir. Pour reprendre, on appuie sur P ou Échap, comme d'habitude.\n- **Vérification** : j'ai chargé le vrai jeu dans Chrome sans fenêtre et envoyé deux fois l'événement `blur`. Le jeu est en pause après le premier et y reste après le second. `node tests/run.js` affiche toujours OK.\n- **Notes du projet** : `NOTES_PROJET.md` est à jour.",
+ "prompt": "Le jeu se met en pause tout seul quand la fenêtre perd le focus (événement blur dans jeu/main.js)."
+}

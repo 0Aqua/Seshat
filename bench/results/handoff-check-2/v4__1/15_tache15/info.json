@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 28.8,
+ "session": "6acaa7a5-e2ad-48b0-b522-d7f81ce66766",
+ "final": "La longueur du serpent s'affiche maintenant à côté du score. C'est envoyé sur `main`.\n\n- **Règles** (`jeu/logique.js`) : `longueur(etat)`, exportée, renvoie le nombre de cases du serpent.\n- **Affichage** (`jeu/dessin.js`) : la première ligne devient « Score : 3    Meilleur : 5    Longueur : 6 ». Les décors ne sont pas touchés.\n- **Place à l'écran** : j'ai mesuré la largeur du texte avec trois polices courantes. Même avec des nombres à 2 chiffres et un chronomètre à 999 s, la ligne ne touche pas le chronomètre en haut à droite. Il reste environ 20 px d'écart avec la police la plus large.\n- **Tests** :\n  - J'ai ajouté un test : 3 au départ, 4 après une pomme, inchangé sans pomme.\n  - `node tests/run.js` affiche OK.\n  - Je n'ai pas regardé le jeu dans le navigateur.\n- **Notes du projet** : `NOTES_PROJET.md` est à jour.",
+ "prompt": "Ajoute une fonction longueur(etat) dans jeu/logique.js (exportée) qui renvoie la longueur du serpent. Affiche-la à côté du score."
+}
