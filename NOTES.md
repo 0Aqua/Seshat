@@ -27,6 +27,12 @@
 - Utilisateur : laptop et fixe via navigateur (claude.ai/code = cloud, chat = skills) ; rien à installer sur les PC.
   Script de démarrage cloud (env Default) installe Seshat pour tous les dépôts. Licence MIT gardée (comme caveman, superpowers).
   Description et topics GitHub mis par l'utilisateur (vérifiés). Je n'ai pas le droit de modifier les réglages du dépôt.
+- Promotion, suite (1er déc. 2026) : Show HN refusé (compte HN trop récent : se servir du compte 2-3 semaines puis
+  réessayer, texte prêt). r/ClaudeCode : publication bloquée par le karma ; option = commentaire dans le « Weekly
+  Showcase Thread » (règle 5 : post complet seulement si détaillé, flair « Built with Claude Code »). Chiffres à jour
+  pour les textes : notes 14/14 contre 2/14, commit/push 14/14 contre 12/14, +13 % par tâche (plugin), -46 à -80 % sur
+  une longue journée (simulé). L'utilisateur doit réimporter les skills v4 et peut supprimer les branches fusionnées
+  `regle-notes`, `regle-passation`.
 - Promotion (déc. 2026) : commentaire posté dans le Megathread « Show us what you've created » de r/ClaudeAI (post complet refusé : il faut 50 de karma, et la règle 7 demande d'expliquer comment Claude a servi). PR ouverte sur BehiSecc/awesome-claude-skills. ccplugins/awesome-claude-code-plugins : PR fermées. hesreallyhim/awesome-claude-code : formulaire d'issue seulement (pas de PR, rempli à la main), possible à partir du 11 déc. (dépôt de 14 jours). À faire par l'utilisateur : image de partage (Settings > Social preview, docs/logo/social-preview.png). Idée proposée : tableau « où en est-on » en haut d'ANALYSIS.md.
 - Logo (déc. 2026, choisi par l'utilisateur) : étoile à 7 branches d'un seul trait tressé (hypotrochoïde 7/2), dégradé or-corail-bleu, police Sora. docs/logo/ : make_logo.py (SVG) puis node render.js (PNG, social-preview.png à mettre à la main dans Settings du dépôt). Pistes refusées : diaphragme (trop proche d'Aperture), S-règle.
 - Seshat : plugin plugins/seshat, installation `seshat@seshat`, dépôt 0Aqua/seshat (public). (L'ancien en-tête français, « Règles de travail Seshat (plugin) », vaut pour 0.3.0 / v3 ; revérifié : series-mixed-seshat.)
