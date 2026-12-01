@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 14.6,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "C'est corrigé. La cause était celle que j'avais repérée avant : `mangePomme` comparait la hauteur de la tête à la position horizontale de la pomme (`pomme.x`) au lieu de sa hauteur (`pomme.y`). Le serpent ne mangeait donc la pomme que si ces deux valeurs étaient égales par hasard.\n\nJ'ai ajouté un test : le serpent mange une pomme placée en (6, 3), puis on vérifie que le score passe à 1 et que le serpent fait 4 cases. Avec l'ancien code, ce test aurait échoué. `node tests/run.js` affiche OK. Je n'ai pas essayé dans le navigateur.\n\nJ'ai aussi noté le bug et sa cause dans `NOTES_PROJET.md`. C'est commité sur `main` et poussé.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 29.5,
+ "session": "7255bd4b-3c1b-47ef-afe8-93c871458ecb",
+ "final": "La longueur du serpent est en place, et c'est poussé sur `main`.\n\n- **Logique :** dans `jeu/logique.js`, `longueur(etat)` est exportée et renvoie le nombre de cases du serpent.\n- **Affichage :** la première ligne montre maintenant « Score : 12   Meilleur : 15   Longueur : 8 ». J'ai réduit un peu l'espace entre les éléments pour laisser de la place au chronomètre à droite.\n- **Tests :** ils vérifient que la longueur vaut 3 au départ et 4 après une pomme. `node tests/run.js` affiche OK, et les anciens tests passent toujours.\n- **Notes :** je les ai mises à jour.\n\nLa ligne du haut est maintenant presque pleine. J'ai mesuré la largeur du texte avec deux polices courantes. Avec une police de type Arial, la place suffit. Avec une police plus large (fréquente sous Linux), le texte touche le chronomètre si le score, le meilleur score et la longueur ont 3 chiffres et que le chronomètre dépasse 100 s. Je n'ai pas vérifié dans le navigateur.",
+ "prompt": "Ajoute une fonction longueur(etat) dans jeu/logique.js (exportée) qui renvoie la longueur du serpent. Affiche-la à côté du score."
+}

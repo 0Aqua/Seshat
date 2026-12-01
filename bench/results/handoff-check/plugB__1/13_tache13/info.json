@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 22.8,
+ "session": "7255bd4b-3c1b-47ef-afe8-93c871458ecb",
+ "final": "La pomme dorée est en place, et c'est poussé sur `main`.\n\n- **Logique :** `etat.pommeDoree` vaut faux au départ. Après la 5e pomme mangée, puis la 10e, la 15e, et ainsi de suite, la pomme suivante est dorée. Elle rapporte 3 points au lieu de 1 et compte comme une pomme dans le compteur. Ensuite, la pomme redevient normale.\n- **Choix de ma part :** si on perd une vie pendant qu'une pomme dorée attend, elle reste dorée. La touche R l'enlève.\n- **Dessin :** la pomme dorée est jaune, et la pomme normale reste rouge.\n- **Tests :** ils vérifient qu'il n'y a pas de pomme dorée au départ ni après 4 pommes, qu'elle apparaît après 5, qu'elle vaut 3 points puis redevient normale, qu'elle revient après 10 et que R l'enlève. `node tests/run.js` affiche OK, et les anciens tests passent toujours.\n- **Notes :** je les ai mises à jour.\n\nDésormais, le compteur de pommes et le score ne valent plus la même chose. La vitesse et la couleur du serpent suivent le score, donc elles changent un peu plus vite. Je n'ai pas regardé la pomme jaune dans le navigateur.",
+ "prompt": "Ajoute une pomme dorée : toutes les 5 pommes mangées, la pomme suivante est dorée (etat.pommeDoree vrai) et vaut 3 points. Dessine-la en jaune."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 19.8,
+ "session": "7255bd4b-3c1b-47ef-afe8-93c871458ecb",
+ "final": "La pause automatique est en place, et c'est poussé sur `main`. Dans `jeu/main.js`, quand la fenêtre perd le focus, le jeu se met en pause.\n\n- **Choix de ma part :** si le jeu est déjà en pause, il y reste. Sans cette précaution, `basculerPause` l'aurait relancé.\n- **Pour reprendre :** il suffit d'appuyer sur P ou Échap. Le jeu ne repart pas tout seul quand on revient sur la fenêtre.\n- **Vérifié dans Chrome :** j'ai simulé deux pertes de focus de suite. Le jeu est en pause après la première et le reste après la seconde. `node tests/run.js` affiche toujours OK.\n- **Notes :** je les ai mises à jour.",
+ "prompt": "Le jeu se met en pause tout seul quand la fenêtre perd le focus (événement blur dans jeu/main.js)."
+}

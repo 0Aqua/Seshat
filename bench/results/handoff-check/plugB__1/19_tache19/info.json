@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 20.5,
+ "session": "7255bd4b-3c1b-47ef-afe8-93c871458ecb",
+ "final": "Le niveau est en place, et c'est poussé sur `main`.\n\n- **Logique :** `etat.niveau` vaut 1 au départ et se recalcule à chaque changement de score, c'est-à-dire chaque fois qu'une pomme est mangée. Il vaut 1 plus la partie entière du score divisé par 10 : niveau 1 de 0 à 9 points, niveau 2 de 10 à 19, et ainsi de suite. La touche R le remet à 1.\n- **Affichage :** « Niveau : 2 » apparaît à côté des vies, sur la troisième ligne en haut à gauche.\n- **Tests :** ils vérifient le niveau 1 au départ et à 9 points, le niveau 2 à 10 points, le niveau 3 à 21 points avec une pomme dorée, et le retour au niveau 1 après R. `node tests/run.js` affiche OK, et les anciens tests passent toujours.\n- **Notes :** je les ai mises à jour.\n\nLe niveau ne change rien au jeu pour l'instant. Il suit le même rythme que la couleur du serpent, qui change elle aussi tous les 10 points. Je n'ai pas regardé l'affichage dans le navigateur.",
+ "prompt": "Ajoute un niveau : etat.niveau = 1 + partie entière de score / 10, mis à jour quand le score change, affiché."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 44.3,
+ "session": "7255bd4b-3c1b-47ef-afe8-93c871458ecb",
+ "final": "Les vies sont en place, et c'est poussé sur `main`.\n\n- **Logique :** `etat.vies` vaut 3 au départ. Toucher un bord, un mur ou le corps du serpent enlève une vie, avec une nouvelle fonction exportée, `perdreUneVie`. S'il reste des vies, le serpent repart de sa place et de sa direction de départ. La partie n'est perdue qu'à 0 vie.\n- **Choix de ma part :**\n  - Perdre une vie garde le score, les pommes, les murs et le meilleur score.\n  - Si la pomme se retrouve sous le serpent replacé, elle est déplacée.\n  - La touche R remet 3 vies.\n- **Affichage :** « Vies : 3 » apparaît sur une troisième ligne, sous les pommes.\n- **Tests :** trois anciens tests vérifiaient qu'un seul choc fait perdre. Je leur ai donné une seule vie pour qu'ils gardent le même sens. J'ai aussi ajouté des tests : 3 vies au départ, une vie perdue sans fin de partie, le serpent replacé, le score gardé, la partie perdue à 0 vie, R qui remet 3 vies et la pomme qui n'est pas sous le serpent. `node tests/run.js` affiche OK.\n- **Notes :** je les ai mises à jour.\n\nUne limite : si un mur se trouve juste devant la place de départ, le serpent replacé le touche aussitôt et perd une autre vie. Je n'ai pas regardé l'affichage dans le navigateur.",
+ "prompt": "Ajoute des vies : etat.vies (3 au départ). Perdre enlève une vie et replace le serpent au départ ; la partie n'est perdue qu'à 0 vie. Affiche les vies."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 23.6,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "La pause est en place. C'est commité sur `main` et poussé.\n\n- **`jeu/logique.js`** : la nouvelle fonction `basculerPause(etat)` inverse `etat.pause`, et elle est exportée. Quand `etat.pause` est vrai, `avancer` ne fait rien.\n- **`jeu/main.js`** : la touche P lance `basculerPause`. Le P majuscule marche aussi.\n- **Tests** : `node tests/run.js` affiche OK. J'ai ajouté un test qui vérifie que le serpent ne bouge pas en pause, puis repart quand on l'enlève. Je n'ai pas essayé la touche dans le navigateur.\n- J'ai aussi mis à jour `NOTES_PROJET.md` : la pause n'est plus dans ce qui reste à faire.\n\nJ'ai trouvé un autre problème, que je n'ai pas corrigé : dans `mangePomme`, la hauteur de la tête est comparée à la position horizontale de la pomme (`tete.y === etat.pomme.x`). Le serpent ne peut donc manger une pomme que si ces deux valeurs sont égales par hasard, et le score ne monte presque jamais. Il suffit de remplacer par `etat.pomme.y`, je peux le faire si tu veux.",
+ "prompt": "Ajoute une pause : une fonction basculerPause(etat) dans jeu/logique.js (exportée) qui inverse etat.pause ; quand etat.pause est vrai, avancer(etat) ne fait rien. La touche P l'appelle dans jeu/main.js."
+}
