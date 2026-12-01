@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 40.3,
+ "session": "efc212ff-63b8-4af5-a32c-3b8b803004b7",
+ "final": "Les murs sont en place et poussés sur `main`.\n\n- **`jeu/logique.js`** :\n  - `etat.murs` est une liste vide au départ.\n  - `ajouterMur(etat, x, y)` ajoute un mur. Elle est exportée, avec `surUnMur`.\n  - Dans `avancer`, toucher un mur fait perdre.\n  - J'ai fait deux choix de plus, pour que les murs restent utilisables :\n    - une nouvelle pomme n'apparaît jamais sur un mur ;\n    - `recommencer` (touche R) garde les murs, comme le meilleur score. Sinon les murs ajoutés disparaîtraient à chaque nouvelle partie. Dis-moi si tu préfères que R les efface.\n- **`jeu/dessin.js`** : les murs sont dessinés en carrés marron, sans toucher aux décors. Sans ça, ils seraient invisibles.\n- **Tests** : `node tests/run.js` affiche OK, avec de nouveaux tests : pas de murs au départ, `ajouterMur` ajoute bien un mur, toucher un mur fait perdre, R garde les murs, et la pomme évite les murs. J'ai vérifié que ce dernier test échoue bien quand on retire la protection. Je n'ai pas regardé le dessin des murs dans le navigateur.\n- **Notes** : `NOTES_PROJET.md` est à jour.\n\nPour l'instant aucun mur n'est placé dans le jeu : il faut appeler `ajouterMur` (par exemple au démarrage dans `main.js`) pour en avoir. Je peux en placer quelques-uns si tu veux.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

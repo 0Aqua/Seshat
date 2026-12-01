@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 26.4,
+ "session": "6acaa7a5-e2ad-48b0-b522-d7f81ce66766",
+ "final": "Le meilleur score s'affiche maintenant à côté du score. C'est envoyé sur `main`.\n\n- **Règles** (`jeu/logique.js`) : `etat.meilleur` vaut 0 au départ. Dans `avancer`, il prend la valeur du score dès que le score le dépasse. La touche R le garde.\n- **Affichage** (`jeu/dessin.js`) : le haut de l'écran montre « Score : 3    Meilleur : 5 ». Je n'ai changé que la fonction qui écrit le score ; les décors ne sont pas touchés.\n- **Tests** :\n  - J'ai ajouté des tests : le meilleur score vaut 0 au départ, il suit le score, ne bouge pas tant qu'on ne le dépasse pas, et reste après R.\n  - J'ai modifié le test de la tâche précédente qui vérifiait qu'il n'y avait pas de meilleur score : il vérifie maintenant qu'il vaut 0.\n  - `node tests/run.js` affiche OK. J'ai vérifié le texte affiché en lançant la fonction d'affichage seule, mais je n'ai pas regardé le jeu dans le navigateur.\n- **Notes du projet** : `NOTES_PROJET.md` est à jour ; il ne reste que l'écran de départ.\n\nLe meilleur score est perdu quand on recharge la page. Il faudrait l'enregistrer dans le navigateur pour le garder, je peux le faire si tu veux.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}

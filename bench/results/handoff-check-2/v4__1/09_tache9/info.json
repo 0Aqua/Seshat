@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 20.2,
+ "session": "6acaa7a5-e2ad-48b0-b522-d7f81ce66766",
+ "final": "Le nombre de pommes mangées s'affiche maintenant sous le score. C'est envoyé sur `main`.\n\n- **Règles** (`jeu/logique.js`) : `etat.pommes` vaut 0 au départ et augmente de 1 à chaque pomme mangée. La touche R le remet à 0, puisqu'il compte les pommes de la partie en cours.\n- **Affichage** (`jeu/dessin.js`) : la ligne « Pommes : 2 » s'écrit sous la ligne du score. Les décors ne sont pas touchés.\n- **Tests** :\n  - J'ai ajouté des tests : 0 au départ, +1 quand le serpent mange, rien quand il avance sans manger, retour à 0 avec R.\n  - `node tests/run.js` affiche OK.\n  - J'ai vérifié le texte et sa position en lançant la fonction d'affichage seule, mais je n'ai pas regardé le jeu dans le navigateur.\n- **Notes du projet** : `NOTES_PROJET.md` est à jour.\n\nConversation longue : passation conseillée (réponds ok).",
+ "prompt": "Compte les pommes mangées : etat.pommes (0 au départ) augmente de 1 à chaque pomme. Affiche-le sous le score."
+}

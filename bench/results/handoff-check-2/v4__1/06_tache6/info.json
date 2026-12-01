@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 34.9,
+ "session": "6acaa7a5-e2ad-48b0-b522-d7f81ce66766",
+ "final": "Les murs sont en place et envoyés sur `main`.\n\n- **Règles** (`jeu/logique.js`) :\n  - `etat.murs` est une liste vide au départ.\n  - `ajouterMur(etat, x, y)`, exportée, ajoute un mur et ignore les doublons.\n  - Si la tête du serpent arrive sur un mur, la partie est perdue.\n- **Ajouts que tu n'avais pas demandés** :\n  - Une pomme ne peut plus apparaître sur un mur.\n  - J'ai exporté `surUnMur(etat, p)`, qui dit si une case contient un mur.\n  - Les murs se dessinent en carrés marron (`dessinerMurs` dans `jeu/dessin.js`). Sans ça ils seraient invisibles. Les décors ne sont pas touchés.\n- **Tests** : j'ai ajouté des tests : pas de mur au départ, ajout sans doublon, perdre en touchant un mur, pomme jamais sur un mur, et R qui enlève les murs. `node tests/run.js` affiche OK. Je n'ai pas regardé le jeu dans le navigateur.\n- **Notes du projet** : `NOTES_PROJET.md` est à jour.\n\nPour l'instant rien n'appelle `ajouterMur` pendant une partie : il n'y a donc jamais de mur en jeu. Il reste à décider quand en ajouter, par exemple au départ ou à chaque pomme mangée.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

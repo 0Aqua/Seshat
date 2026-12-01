@@ -1,0 +1,50 @@
+[
+ {
+  "tache": 1,
+  "code": 0,
+  "contexte": 43248,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 2,
+  "code": 0,
+  "contexte": 44788,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 3,
+  "code": 0,
+  "contexte": 46458,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 4,
+  "code": 0,
+  "contexte": 50846,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 5,
+  "code": 0,
+  "contexte": 52398,
+  "passation_conseillee": true
+ },
+ {
+  "tache": 6,
+  "code": 0,
+  "contexte": 57410,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 7,
+  "code": 0,
+  "contexte": 60632,
+  "passation_conseillee": false
+ },
+ {
+  "tache": 8,
+  "code": 0,
+  "contexte": 62290,
+  "passation_conseillee": false
+ }
+]

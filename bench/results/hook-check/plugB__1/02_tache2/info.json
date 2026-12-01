@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 17.4,
+ "session": "efc212ff-63b8-4af5-a32c-3b8b803004b7",
+ "final": "C'est corrigé et poussé sur `main`.\n\n- **Cause** : c'était le bug que je t'avais signalé. Dans `mangePomme` (`jeu/logique.js`), la ligne comparait `tete.y` à `etat.pomme.x`. Quand la tête passait sur la pomme, la fonction ne le voyait donc pas. Je l'ai vérifié avant de corriger : la tête arrivait sur la pomme en (8,5) sans la manger.\n- **Correction** : la ligne compare maintenant `tete.y` à `etat.pomme.y`.\n- **Tests** : `node tests/run.js` affiche OK, avec un nouveau test : manger une pomme fait passer le score à 1 et le serpent à 4 cases. Je ne l'ai pas essayé dans le navigateur.\n- **Notes** : j'ai ajouté une ligne sur ce bug et sa cause dans `NOTES_PROJET.md`.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

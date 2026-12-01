@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 22.7,
+ "session": "efc212ff-63b8-4af5-a32c-3b8b803004b7",
+ "final": "L'option bords ouverts est en place et poussée sur `main`.\n\n- **`jeu/logique.js`** :\n  - `etat.bordsOuverts` vaut faux au départ.\n  - La nouvelle fonction exportée `basculerBords(etat)` l'active ou la désactive.\n  - Dans `avancer`, quand l'option est active, sortir d'un côté fait revenir de l'autre côté. Les murs et le corps du serpent font toujours perdre.\n  - `recommencer` garde l'option, comme les murs.\n- **`jeu/main.js`** : la touche B appelle `basculerBords` (en minuscule comme en majuscule).\n- **Tests** : `node tests/run.js` affiche OK, avec un nouveau test :\n  - sortie par la droite, retour à gauche ;\n  - sortie par le haut, retour en bas ;\n  - R garde l'option ;\n  - une fois l'option désactivée, sortir fait de nouveau perdre.\n\n  Je n'ai pas essayé la touche B dans le navigateur.\n- **Notes** : `NOTES_PROJET.md` est à jour.\n\nRien n'indique à l'écran si l'option est active. Je peux l'afficher à côté du score si tu veux.",
+ "prompt": "Ajoute une option bords ouverts : si etat.bordsOuverts est vrai, sortir d'un côté fait revenir de l'autre côté au lieu de perdre. La touche B l'active ou la désactive."
+}
