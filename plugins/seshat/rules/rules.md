@@ -40,5 +40,5 @@ Subagent: its task with A and D, nothing else. Team project or someone else's: c
 - Commit + push on the intended branch (`CLAUDE.md`, otherwise the session's instruction), message in the user's
   language unless the project writes in another one. Never force-push or pull request without being asked.
 - Planned package (zip, build): build it and send it. Notes up to date at each delivery that changes something useful
-  to the next conversation: function or key added, bug whose cause was not obvious (1 line: cause), what remains.
+  to the next conversation: function or key added, bug fixed (1 line: its cause), what remains.
   Typo: nothing.

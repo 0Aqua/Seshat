@@ -53,7 +53,7 @@ description: 'Seshat, the user''s work rules. Always: reply in the user''s langu
   request without being asked.
 - Package planned by the project (zip, build...): build it and send it to the user.
 - Project notes up to date at each delivery that changes something useful to the next conversation: function or
-  key added, bug whose cause was not obvious (1 line: cause), what remains. Typo: nothing.
+  key added, bug fixed (1 line: its cause), what remains. Typo: nothing.
 
 ## 6. Saving tokens
 - Big file: search (grep) then read only the useful part. Never re-read what was already seen.

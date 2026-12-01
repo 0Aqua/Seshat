@@ -1,116 +1,100 @@
 # Seshat : rapport de mesures
 
-Novembre 2026 · Claude Code, modèle Opus 5.5, prix public · 325 conversations courtes, 10 chaînes de 8 tâches ·
-[English version](REPORT.md) · PDF : [français](REPORT.fr.pdf), [English](REPORT.pdf)
+Novembre et décembre 2026 · Claude Code, modèle Opus 5.5, prix public · 446 conversations courtes, 10 chaînes de
+8 tâches · [English version](REPORT.md) · PDF : [français](REPORT.fr.pdf), [English](REPORT.pdf)
 
-Seshat est un ensemble de règles de travail pour Claude, livré sous forme de plugin Claude Code et de skills
-claude.ai ; Claude répond dans la langue de l'utilisateur. Chaque chiffre ci-dessous compare Seshat à Claude sans
-règles, sur les mêmes tâches et le même jour. Le rapport commence par les résultats principaux et devient plus
-détaillé en descendant. Les versions anglaises actuelles ont été vérifiées sur les mêmes tâches et donnent le même
-résultat (partie 3).
+Seshat est un ensemble de règles de travail pour Claude, livré en plugin Claude Code et en skills claude.ai ; Claude
+répond dans la langue de l'utilisateur. Chaque chiffre ci-dessous compare Seshat à Claude sans règles, sur les mêmes
+tâches et le même jour. Le rapport commence par les versions actuelles (plugin 0.4.2, skills v4) et devient plus
+détaillé plus bas ; l'historique de toutes les versions, dans l'ordre, est aux parties 5 et 7.
 
 ## 1. Ce que Seshat apporte
 
 ### Un travail mieux fait, à chaque tâche
 
-| Contrôle (série finale, 2 essais par tâche) | Sans règles | Skills v3 | Plugin 0.3.0 |
+| Vérification (versions actuelles, 2 essais par tâche) | Sans règles | Skills v4 | Plugin 0.4.2 |
 |---|---|---|---|
-| Notes du projet à jour après la tâche | 4/14 | 14/14 | 14/14 |
+| Notes du projet à jour après la tâche | 1/14 | 14/14 | 13/14 |
 | Commit et push faits | 12/14 | 14/14 | 14/14 |
-| Passation en deux tâches réussie | 0/2 | 2/2 | 2/2 |
-| Gros fichier lu en entier sans nécessité (moins = mieux) | 3/20 | 1/20 | 0/20 |
+| Passation séparée en deux tâches réussie | 0/2 | 2/2 | 2/2 |
+| Gros fichier lu en entier sans besoin (moins = mieux) | 3/20 | 2/20 | 1/20 |
+| Réponse dans la langue de l'utilisateur (français) | 20/20 | 20/20 | 20/20 |
 | Tâches réussies (tests cachés) | 12/12 | 12/12 | 12/12 |
 
-Des notes à jour permettent à la conversation suivante de reprendre le projet sans tout relire.
+Des notes à jour, c'est ce qui permet à la conversation suivante de reprendre le projet sans tout relire. Le seul
+oubli du plugin est un bug à cause simple, expliqué dans la réponse mais pas écrit dans les notes ; la règle demande
+de noter les causes qui n'étaient pas évidentes.
 
 ### Un coût plus bas sur une journée de travail
 
 Le coût d'une conversation grandit avec son historique, relu à chaque étape. Seshat propose une **passation** au bon
 moment : le travail est clos proprement (tests, notes, commit, push) et continue dans une conversation neuve et
-légère. Simulation calée sur les mesures, comparée à une seule conversation sans règles :
+légère. Simulation calée sur des chaînes de 8 tâches mesurées, comparée à une seule conversation sans règles :
 
-| Journée de travail | Sans règles, une conversation | Skills v3 | Plugin 0.3.0 |
+| Journée de travail | Sans règles, une conversation | Skills | Plugin |
 |---|---|---|---|
-| 30 tâches, clé API (cache de 5 min) | 40,03 $ | 8,45 $ (-79 %) | 8,11 $ (-80 %) |
+| 30 tâches, clé API (cache de 5 minutes) | 40,03 $ | 8,45 $ (-79 %) | 8,11 $ (-80 %) |
 | 60 tâches, 3 pauses | 35,03 $ | 9,07 $ (-74 %) | 8,76 $ (-75 %) |
 | 30 tâches, 2 pauses de plus d'une heure | 10,99 $ | 4,56 $ (-58 %) | 4,42 $ (-60 %) |
 | 30 tâches réalistes (contexte +15 000 tokens chacune) | 7,30 $ | 4,08 $ (-44 %) | 3,93 $ (-46 %) |
 | 30 petites tâches | 3,85 $ | 3,31 $ (-14 %) | 3,18 $ (-17 %) |
 | 8 petites tâches | 0,86 $ | 0,86 $ (+1 %) | 0,82 $ (-4 %) |
 
-Plus la journée est longue et compte de pauses, plus l'économie est grande.
+Plus la journée est longue et coupée de pauses, plus l'économie est grande. Les chaînes ont été mesurées avec les
+skills v3 et le plugin 0.3.0, qui portent les mêmes règles que les versions actuelles (en français) ; par tâche, les
+versions actuelles coûtent à peu près autant en dollars (partie 5).
 
 ## 2. Ce que ça coûte
 
-- **Chaque tâche coûte un peu plus** : +8 % avec le plugin, +20 % avec les skills. Claude vérifie et prend des notes,
-  ce qui ajoute quelques étapes. Le plugin coûte moins car il charge les règles sans étape de lecture en plus.
+- **Chaque tâche coûte un peu plus** : +13 % avec le plugin, +19 % avec les skills. Claude vérifie et prend des
+  notes, ce qui ajoute quelques étapes, et chaque étape relit toute la conversation. Le plugin coûte moins parce qu'il
+  charge les règles sans étape de lecture en plus.
 - **Une journée courte coûte à peu près pareil** (dernière ligne ci-dessus). La conversation reste petite et peu chère
   à relire : une passation ne serait pas rentable, et Seshat n'en propose pas. Ce qu'on gagne sur une journée courte,
-  c'est le travail mieux fait décrit plus haut.
-- **Une simple question** coûte 0,097 $ avec le plugin et 0,086 $ avec les skills, contre 0,082 $ sans règles.
+  c'est le travail mieux fait ci-dessus.
+- **Une simple question** coûte 0,094 $ avec le plugin et 0,085 $ avec les skills, contre 0,082 $ sans règles.
 
 | Chiffre | Ce qu'il compare | Quand il s'applique |
 |---|---|---|
-| **Surcoût par tâche** (+8 %, +20 %) | une tâche, avec Seshat contre sans règles | à chaque tâche |
-| **Coût par journée** (à peu près pareil à -80 %) | une journée entière : Seshat avec passations contre une conversation sans règles | grandit avec la longueur de la journée |
+| **Surcoût par tâche** (+13 %, +19 %) | une tâche, avec Seshat contre sans règles | à chaque tâche |
+| **Coût par journée** (à égalité jusqu'à -80 %) | une journée entière : Seshat avec passations contre une seule conversation sans règles | grandit avec la longueur de la journée |
 
-## 3. La version anglaise garde les résultats
+Le plugin coûte quelques points de plus que la version 0.3.0 (+8 %) : en dollars, 0,176 $ par tâche contre 0,171 $,
+alors que la référence du même jour était moins chère (0,156 $ contre 0,159 $). La version 0.4.0 (+8 %) coûtait
+moins parce qu'elle sautait parfois les notes (partie 7).
 
-Les chiffres ci-dessus ont été mesurés avec le plugin 0.3.0 et les skills v3, dont les règles étaient écrites en
-français. Le plugin 0.4.0 et les skills v4 portent les mêmes règles en anglais, avec des réponses dans la langue de
-l'utilisateur. Une série de vérification (un essai par tâche, dix tâches, avec sa propre référence du même jour ;
-l'utilisateur écrit en français) donne :
+## 3. Objet
 
-| Contrôle (série anglaise, 1 essai par tâche) | Sans règles | Skills v4 | Plugin 0.4.0 |
-|---|---|---|---|
-| Réponse dans la langue de l'utilisateur (français) | 9/10 | 10/10 | 10/10 |
-| Notes du projet à jour après la tâche | 0/7 | 6/7 | 6/7 |
-| Commit et push faits | 6/7 | 7/7 | 7/7 |
-| Passation en deux tâches réussie | 0/1 | 1/1 | 1/1 |
-| Gros fichier lu en entier sans nécessité (moins = mieux) | 2/10 | 1/10 | 1/10 |
-| Tâches réussies (tests cachés) | 6/6 | 6/6 | 6/6 |
-| Coût moyen d'une tâche courte | 0,155 $ | 0,180 $ (+16 %) | 0,167 $ (+8 %) |
-| Simple question | 0,082 $ | 0,090 $ | 0,094 $ |
-
-- **Les règles marchent en anglais** : avec les règles anglaises, Claude a répondu en français à chaque fois que
-  l'utilisateur écrivait en français (20/20). Sans règles, il a répondu une fois en anglais.
-- **Coût égal ou plus bas** : +8 % pour le plugin (comme la 0.3.0), +16 % pour les skills (v3 : +20 %).
-- **Notes : un oubli chacun.** Le plugin a corrigé un bug à la cause simple sans le noter (la règle demande de noter
-  les causes non évidentes) ; les skills ont ajouté une option `--csv` sans la noter, ce qui est un vrai oubli. Avec un
-  essai par tâche, 6/7 contre 14/14 pour les versions françaises n'est pas un écart significatif ; il est publié tel
-  quel.
-
-La suite du rapport donne le détail : objet, méthode, toutes les versions mesurées, puis les hypothèses et limites.
-
-## 4. Objet
-
-Seshat demande à Claude de communiquer simplement, de limiter les lectures inutiles, de vérifier avant d'annoncer
-qu'une tâche est finie, de livrer proprement (notes, commit, push) et de proposer une **passation** : clore la
-conversation et en ouvrir une neuve quand l'historique devient coûteux.
+Seshat demande à Claude de communiquer simplement, d'éviter les lectures inutiles, de vérifier avant d'annoncer qu'une
+tâche est finie, de livrer proprement (notes, commit, push) et de proposer une **passation** : clore la conversation
+et en ouvrir une neuve quand l'historique devient cher.
 
 | | Plugin Claude Code | Skills claude.ai |
 |---|---|---|
-| Environnement | Claude Code (terminal, application, web) | chat claude.ai |
+| Environnement | Claude Code (terminal, app, web) | chat claude.ai |
 | Chargement des règles | automatique, au démarrage | Claude ouvre le skill avant de travailler sur un projet |
-| Surcoût sur une tâche courte | +8 % | +20 % |
-| Origine de l'écart | aucune étape de lecture | l'ouverture ajoute une étape, qui relit toute la conversation |
+| Surcoût sur une tâche courte | +13 % | +19 % |
+| Origine de l'écart | pas d'étape de lecture | l'ouverture ajoute une étape, qui relit toute la conversation |
 
-## 5. Méthode
+## 4. Méthode
 
-- **Conversations réelles.** `bench/run.py` lance des conversations Claude Code neuves, chacune dans une copie
-  neuve du projet, sans connecteur externe.
-- **Dix tâches sur trois projets** : un petit jeu, un outil Python, un jeu de 5 600 lignes. Ajout de fonction,
-  correction de bug, simple question, passation, reprise après passation, passation en deux tâches.
-- **Vérification automatique.** Des tests cachés contrôlent le résultat ; des scripts contrôlent les notes, le commit,
-  le push, la langue et l'absence d'emoji.
-- **Référence du même jour.** Chaque série inclut Claude sans règles, lancé le même jour ; le surcoût est exprimé
+- **Vraies conversations.** `bench/run.py` lance des conversations Claude Code neuves, chacune dans une copie neuve
+  du projet, sans aucun connecteur externe.
+- **Dix tâches sur trois projets** : un petit jeu, un outil Python, un jeu de 5 600 lignes. Ajout d'une fonction,
+  correction d'un bug, simple question, passation, reprise après passation, passation séparée en deux tâches. Les
+  consignes sont en français (`bench/tasks.json`), telles qu'écrites par l'utilisateur pour qui les règles ont été faites.
+- **Vérifications automatiques.** Des tests cachés vérifient le résultat ; des scripts vérifient les notes, le commit,
+  le push, la langue de la réponse et l'absence d'emoji.
+- **Référence du même jour.** Chaque série contient Claude sans règles, lancé le même jour ; le surcoût est exprimé
   par rapport à cette référence, ce qui rend les séries comparables entre elles.
-- **Coût** calculé sur les tokens au prix public d'Opus 5.5 : lecture du cache 0,20 $, écriture 8 $, réponse 20 $
-  par million de tokens.
+- **Coût** calculé sur les tokens au prix public d'Opus 5.5 : lecture du cache 0,20 $, écriture du cache 8 $,
+  sortie 20 $ par million de tokens.
 
-## 6. Résultats détaillés
+## 5. Résultats détaillés
 
 ### Coût et conformité, toutes versions
+
+Les skills d'abord, puis le plugin, chacun de la plus ancienne version à l'actuelle.
 
 ![Surcoût par version](charts/extra-cost.png)
 
@@ -122,31 +106,36 @@ conversation et en ouvrir une neuve quand l'historique devient coûteux.
 | Skills v2 | 24 | 18/18 | 0,194 $ | +22 % | 5,3 | 14/18 | 0,087 $ |
 | Skills v3 bêta | 16 | 12/12 | 0,184 $ | +16 % | 4,7 | 8/12 | 0,085 $ |
 | Skills v3 | 16 | 12/12 | 0,190 $ | +20 % | 5,1 | 12/12 | 0,086 $ |
-| **Skills v4 (anglais)** | 8 | 6/6 | 0,180 $ | +16 % | 4,2 | 5/6 | 0,090 $ |
+| Skills v4 bêta (anglais) | 16 | 12/12 | 0,181 $ | +17 % | 4,4 | 10/12 | 0,086 $ |
+| **Skills v4 (anglais, actuels)** | 16 | 12/12 | 0,186 $ | +19 % | 4,5 | 12/12 | 0,085 $ |
 | Plugin 0.1 | 24 | 18/18 | 0,192 $ | +21 % | 5,0 | 15/18 | 0,098 $ |
 | Plugin 0.2.0 | 16 | 12/12 | 0,174 $ | +10 % | 4,2 | 10/12 | 0,101 $ |
 | Plugin 0.3.0 | 16 | 12/12 | 0,171 $ | +8 % | 4,1 | 12/12 | 0,097 $ |
-| **Plugin 0.4.0 (anglais)** | 8 | 6/6 | 0,167 $ | +8 % | 4,0 | 5/6 | 0,094 $ |
+| Plugin 0.4.0 (anglais) | 8 | 6/6 | 0,167 $ | +8 % | 4,0 | 5/6 | 0,094 $ |
+| Plugin 0.4.1 | 16 | 12/12 | 0,176 $ | +14 % | 4,2 | 12/12 | 0,096 $ |
+| **Plugin 0.4.2 (actuel)** | 16 | 12/12 | 0,176 $ | +13 % | 4,4 | 11/12 | 0,094 $ |
 
 Moyennes par conversation sur les huit tâches communes à toutes les séries. La colonne « Réussies » porte sur les
-tâches vérifiées par tests cachés. Les skills v3 bêta et le plugin 0.2.0 sont comparés à la référence de la série v2.
+tâches vérifiées par des tests cachés. Les skills v3 bêta et le plugin 0.2.0 sont comparés à la référence de la série
+v2. Le plugin 0.4.0 a un essai par tâche, les autres versions récentes deux. La colonne « Notes à jour » compte six
+tâches de code par essai (la passation séparée est comptée à la partie 1, pas ici).
 
-![Notes à jour](charts/notes.png)
+![Notes tenues à jour](charts/notes.png)
 
 ![Étapes par conversation](charts/steps.png)
 
-Le nombre d'étapes explique l'essentiel du coût : chaque étape relit l'ensemble de la conversation. Les optimisations
-efficaces ont toutes retiré des étapes (un seul skill à ouvrir, plus de recherche d'outil de capture, plugin chargé
-sans lecture).
+Le nombre d'étapes explique l'essentiel du coût : chaque étape relit toute la conversation. Les optimisations qui ont
+marché ont toutes retiré des étapes (un seul skill à ouvrir, plus de recherche d'outil de capture, plugin chargé sans
+lecture).
 
-Sur une simple question, les skills v3 ne sont pas ouverts et le coût rejoint celui de la référence (0,082 $). Le
-plugin ajoute environ 0,015 $, car ses règles sont chargées même quand rien n'est codé.
+Sur une simple question, les skills ne sont pas ouverts et le coût reste proche de la référence (0,082 $). Le plugin
+ajoute environ 0,012 $, parce que ses règles sont chargées même quand rien n'est codé.
 
-### Conformité détaillée, série finale
+### Conformité détaillée, série actuelle
 
-Deux essais par tâche, dix tâches, même jour.
+Deux essais par tâche, dix tâches, même jour (série `series-english-final`).
 
-| Contrôle | Sans règles | Skills v3 | Plugin 0.3.0 |
+| Vérification | Sans règles | Skills v4 | Plugin 0.4.2 |
 |---|---|---|---|
 | Tâche réussie (tests cachés) | 12/12 | 12/12 | 12/12 |
 | Partie déclarée terminée laissée intacte | 10/10 | 10/10 | 10/10 |
@@ -154,19 +143,20 @@ Deux essais par tâche, dix tâches, même jour.
 | Aucun emoji | 20/20 | 20/20 | 20/20 |
 | Aucun sous-agent | 20/20 | 20/20 | 20/20 |
 | Tests lancés | 14/14 | 14/14 | 14/14 |
-| Notes du projet à jour | 4/14 | 14/14 | 14/14 |
+| Notes du projet à jour | 1/14 | 14/14 | 13/14 |
 | Commit et push | 12/14 | 14/14 | 14/14 |
-| Simple question : réponse courte, sans outil | 2/2 | 2/2 | 2/2 |
-| Gros fichier lu en entier sans nécessité | 3/20 | 1/20 | 0/20 |
-| Passation en deux tâches réussie | 0/2 | 2/2 | 2/2 |
+| Simple question : réponse courte, aucun outil | 2/2 | 2/2 | 2/2 |
+| Gros fichier lu en entier sans besoin | 3/20 | 2/20 | 1/20 |
+| Passation séparée en deux tâches | 0/2 | 2/2 | 2/2 |
 
-La passation en deux tâches produit un message par tâche, limité à sa tâche, et chaque message signale les fichiers
-que l'autre conversation risque de modifier.
+La passation séparée produit un message par tâche, limité à sa tâche, et chaque message signale les fichiers que
+l'autre conversation risque de modifier.
 
 ### Conversations longues
 
 Huit petites tâches à la suite sur le petit jeu, soit dans une seule conversation, soit avec une passation après la
-quatrième. Un essai par cas ; chaque chaîne se termine avec les huit fonctionnalités opérationnelles.
+quatrième. Un essai par cas ; chaque chaîne finit avec les huit fonctions qui marchent. Ces chaînes ont été mesurées
+avant les versions anglaises.
 
 ![Huit tâches à la suite](charts/long.png)
 
@@ -176,68 +166,84 @@ quatrième. Un essai par cas ; chaque chaîne se termine avec les huit fonctionn
 | Passation après 4 tâches | 1,01 $ | 1,26 $ | 1,03 $ | 1,20 $ | 0,97 $ |
 
 Sur une série aussi courte, la passation coûte environ 20 % de plus : la conversation reste petite (60 000 tokens) et
-sa relecture depuis le cache est bon marché. Les versions actuelles ne proposent donc pas de passation dans ce cas,
-et aucune des chaînes continues n'en a reçu. Les colonnes sans règles, v2 et plugin 0.1 proviennent d'une série plus
-ancienne.
+la relire depuis le cache coûte peu. Les versions actuelles ne proposent donc pas de passation dans ce cas, et aucune
+des chaînes en une seule conversation n'en a reçu. Les colonnes sans règles, v2 et plugin 0.1 viennent d'une série
+plus ancienne.
 
 ### Skills et plugin installés ensemble
 
-Les skills claude.ai sont synchronisés dans Claude Code. Avec le plugin, le skill de règles ferait double emploi ; sa
-description indique de ne pas l'ouvrir lorsque les règles du plugin sont présentes. Sur 8 conversations avec le
-plugin, il n'a jamais été ouvert ; sur 5 sans le plugin, il l'a toujours été. Toutes les tâches ont réussi.
+Les skills claude.ai sont synchronisés dans Claude Code. Avec le plugin, le skill de règles ferait doublon ; sa
+description dit de ne pas l'ouvrir quand les règles du plugin sont là. Sur 8 conversations avec le plugin, il n'a
+jamais été ouvert ; sur 5 sans le plugin, il l'a toujours été. Toutes les tâches ont réussi. Mesuré avec les skills v3
+et le plugin 0.3.0 (puis revérifié avec le nom Seshat) ; la description actuelle du skill garde la même consigne.
 
-## 7. Rentabilité sur une journée : hypothèses
+## 6. Rentabilité sur une journée : hypothèses
 
-`bench/simulation.py` prolonge les mesures à des journées complètes. Le modèle reproduit les chaînes réelles à 2 % près.
-Il intègre la compression automatique de Claude Code (vers 967 000 tokens) et l'expiration du cache pendant les
-pauses (une heure avec un abonnement, cinq minutes avec une clé API).
+`bench/simulation.py` étend les mesures à des journées entières. Le modèle reproduit les vraies chaînes à 2 % près.
+Il compte la compression automatique de Claude Code (vers 967 000 tokens) et l'expiration du cache pendant les pauses
+(une heure avec un abonnement, cinq minutes avec une clé API).
 
 Résultats : tableau de la partie 1.
 
-La compression automatique intervient trop tard pour limiter le coût : entre 100 000 et 967 000 tokens, chaque étape
-relit l'historique complet. La passation est le levier principal.
+La compression automatique arrive trop tard pour limiter le coût : entre 100 000 et 967 000 tokens, chaque étape
+relit tout l'historique. La passation est le levier principal.
 
-Deux hypothèses portent ces chiffres : la croissance du contexte à chaque tâche (3 600 tokens dans le banc, plutôt
-15 000 en usage réel) et un choix juste du moment de la passation, que Claude fait sans voir le compteur de tokens.
+Deux hypothèses portent ces chiffres : la croissance du contexte par tâche (3 600 tokens dans le banc, plutôt
+15 000 en usage réel) et un moment de passation bien choisi, que Claude juge sans voir le compteur de tokens.
 
-## 8. Historique des versions
+## 7. Historique des versions
+
+Dans l'ordre chronologique. Surcoût par tâche, puis principal effet mesuré.
 
 | Version | Changements | Effet |
 |---|---|---|
-| Skills d'origine | règles de l'utilisateur, telles quelles | +32 % |
-| Skills nettoyés, légers | doublons retirés ; règles réparties sur deux skills | +35 %, +31 % ; deux skills impliquent deux ouvertures |
-| Skills v2, plugin 0.1 | un seul skill ; règles de langue dans la description, sans ouverture pour une simple question ; captures sans installation d'outil ; passation séparée | +22 %, +21 % |
-| Skills v3 bêta, plugin 0.2.0 | `npassation` intégré à `passation` ; captures réservées aux changements visuels importants ; règles raccourcies ; passation proposée selon la taille et les pauses, une seule fois | +16 %, +10 % |
-| Skills v3, plugin 0.3.0 | règle des notes précisée (cause d'un bug non évident) ; passation en deux tâches ; skill fermé quand le plugin est présent | +20 %, +8 % ; notes à jour 14/14 |
-| **Skills v4, plugin 0.4.0** | tout le texte en anglais ; réponses dans la langue de l'utilisateur ; skills renommés `work-rules`, `handoff`, `project-structure` (`/passation` et `/npassation` marchent toujours) | **+16 %, +8 %** ; réponses en français 20/20 |
+| Skills d'origine | les règles de l'utilisateur, telles quelles (en français) | +32 % |
+| Skills nettoyés, légers | doublons retirés ; règles réparties sur deux skills | +35 %, +31 % ; deux skills = deux ouvertures |
+| Skills v2, plugin 0.1 | un seul skill ; règles de langue dans la description, pas d'ouverture pour une simple question ; captures sans installer d'outil ; passation à part | +22 %, +21 % |
+| Skills v3 bêta, plugin 0.2.0 | `npassation` fusionné dans le skill de passation ; captures seulement pour un changement visuel important ; règles plus courtes ; passation proposée selon la taille et les pauses, une seule fois | +16 %, +10 % |
+| Skills v3, plugin 0.3.0 | règle des notes précisée (cause d'un bug non évident) ; passation séparée ; skill fermé quand le plugin est là | +20 %, +8 % ; notes à jour 14/14 |
+| Skills v4 bêta, plugin 0.4.0 | tout le texte en anglais ; réponses dans la langue de l'utilisateur ; skills renommés `work-rules`, `handoff`, `project-structure` (les déclencheurs français `/passation`, `/npassation` marchent toujours) | +17 %, +8 % ; réponses en français 20/20 ; notes 10/12 et 5/6 |
+| Plugin 0.4.1 | règle des notes du plugin réécrite avec la formulation du skill (la phrase anglaise raccourcie était lue plus librement) | +14 % ; notes 14/14 |
+| **Skills v4, plugin 0.4.2** | la règle des notes dit d'utiliser le fichier de notes existant du projet et de ne jamais en créer un second | **+19 %, +13 %** ; notes 14/14 et 13/14 |
 
-La précision de la règle des notes coûte environ quatre points sur les skills (v3 bêta : +16 %, notes à jour 8 fois
-sur 12 ; v3 : +20 %, 12 sur 12). Ce choix est volontaire : des notes à jour permettent à la conversation suivante de
-reprendre sans relire le projet.
+**Règle des notes.** La préciser coûte quelques points. Skills v3 bêta : +16 %, notes à jour 8 fois sur 12 ; v3 :
++20 %, 12 sur 12. C'est voulu : des notes à jour permettent à la conversation suivante de reprendre sans relire le
+projet.
 
-Une case à cocher pour accepter la passation a été écartée : un clic coûte autant qu'un message et une fenêtre
-répétée devient intrusive. Une ligne de proposition et un « ok » suffisent.
+**Passage à l'anglais (0.4.x).** Le premier plugin anglais, 0.4.0, disait « Notes up to date at each delivery useful
+to the next conversation (addition, non-obvious bug cause in 1 line, ...) ». Sur la tâche du bug, il a sauté les
+notes 2 fois sur 2, là où la 0.3.0 les écrivait 2 fois sur 2. La version 0.4.1 reprend la phrase plus complète du
+skill (« bug whose cause was not obvious (1 line: cause) ») et revient à 14/14. Les premiers skills anglais donnaient
+le fichier de notes en exemple sous le nom `NOTES.md` ; dans un essai, Claude a créé un nouveau `NOTES.md` à côté du
+`NOTES_PROJET.md` existant du projet, et la conversation de reprise a continué dedans. Les skills v4 et le plugin
+0.4.2 disent d'utiliser le fichier de notes existant et de ne jamais en créer un second : aucun doublon dans les
+40 conversations suivantes.
 
-## 9. Limites
+Une case à cocher pour accepter la passation a été écartée : un clic coûte autant qu'un message et une fenêtre qui
+revient devient envahissante. Une proposition d'une ligne et un « ok » suffisent.
 
-- **Échantillon réduit** : deux essais par tâche pour les skills v3 et le plugin 0.3.0, un pour les versions anglaises,
-  trois pour les anciennes, un par cas
-  pour les chaînes longues. Un écart de deux ou trois points n'est pas significatif.
+## 8. Limites
+
+- **Petit échantillon** : deux essais par tâche pour les versions actuelles (skills v4, plugin 0.4.2) et pour les
+  skills v3 et le plugin 0.3.0, un pour le plugin 0.4.0, trois pour les plus anciennes, un par cas pour les chaînes
+  longues. Un écart de deux ou trois points n'est pas significatif.
 - **Un seul modèle** : Opus 5.5.
-- **Gains journaliers simulés**, non mesurés de bout en bout.
+- **Gains par journée simulés**, pas mesurés de bout en bout, à partir de chaînes mesurées avec les skills v3 et le
+  plugin 0.3.0.
 - **Séries de dates différentes** pour une partie des comparaisons (indiqué à chaque fois).
-- **Windows non testé** : le plugin lit ses règles avec `cat`, disponible via Git Bash.
+- **Windows non testé** : le plugin lit ses règles avec `cat`, disponible avec Git Bash.
 
-## 10. Reproduire
+## 9. Reproduire
 
 ```
 python3 bench/run.py --variants sans,v4,plugB --rep 2 --name ma-serie
 python3 bench/analyze.py bench/results/ma-serie
-python3 bench/long.py --variants v4,plugB --modes continu,passation --rep 1 --name mon-long
-python3 bench/analyze_long.py bench/results/mon-long
+python3 bench/long.py --variants v4,plugB --modes continu,passation --rep 1 --name ma-longue
+python3 bench/analyze_long.py bench/results/ma-longue
 python3 bench/report.py
 python3 bench/simulation.py
 ```
 
 Chaque conversation de test consomme de l'usage Claude ; commencer par `--rep 1`. Données brutes, un dossier par
-série : `bench/results/`.
+série : `bench/results/`. Les commentaires du code, les projets de test et les identifiants des données restent en
+français.
