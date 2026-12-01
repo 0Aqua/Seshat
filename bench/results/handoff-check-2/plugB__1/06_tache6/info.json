@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 29.2,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "J'ai ajouté les murs : toucher un mur fait perdre. C'est commité sur `main` et poussé.\n\n- **`jeu/logique.js`** :\n  - `etat.murs` est une liste vide au départ.\n  - `ajouterMur(etat, x, y)` est exportée. Elle n'ajoute pas deux fois le même mur.\n  - `surUnMur(etat, p)` est aussi exportée ; elle dit si une case est un mur.\n  - Dans `avancer`, aller sur un mur fait perdre, comme le bord ou le corps.\n  - J'ai aussi fait en sorte que la pomme n'apparaisse jamais sur un mur.\n  - `recommencer` enlève les murs, puisqu'il remet le jeu comme au départ.\n- **`jeu/dessin.js`** : j'ai ajouté le dessin des murs en carrés gris, pour qu'on les voie. Je n'ai pas touché aux décors.\n- **`tests/run.js`** : nouveaux tests : pas de murs au départ, pas de doublon, toucher un mur fait perdre, pomme jamais sur un mur, murs enlevés par `recommencer`. Mon premier test pour la pomme était mal écrit, je l'ai corrigé. `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nJe n'ai pas regardé le dessin des murs dans le navigateur.\n\nPour l'instant aucun mur n'est placé dans le jeu, donc on n'en voit pas en jouant. Dis-moi où en mettre (un niveau fixe, ou des murs qui apparaissent avec le score).",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

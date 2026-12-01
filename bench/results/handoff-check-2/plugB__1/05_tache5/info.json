@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 16.3,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "Le serpent accélère maintenant avec le score. C'est commité sur `main` et poussé.\n\n- **`jeu/logique.js`** : la nouvelle fonction `delai(etat)` est exportée. Elle renvoie 120 ms moins 10 ms par tranche de 5 points, sans descendre sous 60 ms. Par exemple : 120 de 0 à 4 points, 110 de 5 à 9, 100 à 10, et 60 à partir de 30 points.\n- **`jeu/main.js`** : la boucle de jeu utilise `delai(etat)` à la place de 120.\n- **`tests/run.js`** : j'ai ajouté des tests sur ces valeurs (0, 4, 5, 9, 10, 30 et 100 points). `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nJe n'ai pas joué dans le navigateur pour sentir l'accélération.",
+ "prompt": "La vitesse doit augmenter : ajoute une fonction delai(etat) dans jeu/logique.js (exportée) qui renvoie 120 - 10 x (nombre de tranches de 5 points de score), jamais moins de 60. La boucle de jeu (jeu/main.js) l'utilise à la place de 120."
+}

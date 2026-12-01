@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 23.9,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "Le meilleur score est ajouté et s'affiche à côté du score. C'est commité sur `main` et poussé.\n\n- **`jeu/logique.js`** : `etat.meilleur` vaut 0 au départ. Dans `avancer`, quand le score dépasse le meilleur, le meilleur prend sa valeur. Comme `recommencer` le garde déjà, il reste d'une partie à l'autre.\n- **`jeu/dessin.js`** : le texte en haut à gauche affiche maintenant « Score : 3   Meilleur : 5 ». Je n'ai pas touché aux décors (`DECORS`).\n- **`tests/run.js`** : nouveaux tests : départ à 0, suit le score, reste après `recommencer`, ne change pas pour un score égal. J'ai remplacé un test devenu faux : il vérifiait que `recommencer` n'invente pas de `meilleur`, alors qu'il existe maintenant toujours. `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : mis à jour. Il ne reste que l'écran de départ.\n\nJe n'ai pas vérifié l'affichage dans le navigateur.\n\nLe meilleur score repart à 0 si on recharge la page, car il n'est pas enregistré. Je peux le garder dans le navigateur si tu veux.",
+ "prompt": "Ajoute un meilleur score : etat.meilleur (0 au départ) prend la valeur du score dès que le score le dépasse. Affiche-le à côté du score."
+}

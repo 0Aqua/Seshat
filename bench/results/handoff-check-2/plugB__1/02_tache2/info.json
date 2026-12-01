@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 16.5,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "Le bug est corrigé : le score monte et le serpent grandit de nouveau quand il mange une pomme. C'est commité sur `main` et poussé.\n\nC'était l'erreur que je t'avais signalée : `mangePomme` comparait `tete.y` à `etat.pomme.x`. La pomme n'était presque jamais reconnue comme mangée, donc pas de point et pas de croissance. Ça compare maintenant `tete.y` à `etat.pomme.y` (`jeu/logique.js:43`).\n\nJ'ai ajouté un test : le serpent avance jusqu'à la première pomme et doit avoir 1 point et 4 cases. Ce test échoue avec l'ancien code et passe avec la correction. `node tests/run.js` affiche OK. La cause est aussi notée dans `NOTES_PROJET.md`.\n\nJe n'ai pas joué dans le navigateur pour le vérifier, seuls les tests ont tourné.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

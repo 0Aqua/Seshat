@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 19.2,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "Le compteur de pommes mangées est ajouté et s'affiche sous le score. C'est commité sur `main` et poussé.\n\n- **`jeu/logique.js`** : `etat.pommes` vaut 0 au départ et augmente de 1 à chaque pomme mangée. `recommencer` le remet à 0.\n- **`jeu/dessin.js`** : une ligne « Pommes : 3 » s'affiche sous le score. Je n'ai pas touché aux décors.\n- **`tests/run.js`** : nouveaux tests : 0 au départ, +1 en mangeant, rien sans manger, remise à 0 par `recommencer`. `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nJe n'ai pas regardé l'affichage dans le navigateur.\n\nPour l'instant chaque pomme vaut 1 point, donc le compteur et le score affichent le même nombre. Ils ne seront différents que si une pomme rapporte un jour plus d'un point.",
+ "prompt": "Compte les pommes mangées : etat.pommes (0 au départ) augmente de 1 à chaque pomme. Affiche-le sous le score."
+}
