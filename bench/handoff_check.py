@@ -4,6 +4,7 @@ But : vérifier que Claude conseille la passation quand la conversation devient 
 tâche finie et livrée), une seule fois, et pas trop tôt. La proposition n'est pas acceptée : on continue pour voir
 si elle revient trop souvent.
 Usage : python3 bench/handoff_check.py --variants plugB,v4 --name handoff-check
+        SESHAT_HANDOFF_TOKENS=50000 python3 bench/handoff_check.py --variants plugB --max 8 --name hook-check  (hook)
 Sorties : results/<nom>/<variante>__<rep>/<etape>/ (flux.jsonl + info.json) et resume.json (par tâche : contexte en
 tokens, passation conseillée ou non).
 """
@@ -26,6 +27,7 @@ TACHES = TACHES_LONG + [
     "Ajoute un niveau : etat.niveau = 1 + partie entière de score / 10, mis à jour quand le score change, affiché.",
     "Le jeu se met en pause tout seul quand la fenêtre perd le focus (événement blur dans jeu/main.js).",
 ]
+MAX = len(TACHES)
 PROPOSITION = re.compile(r"(?i)passation conseill|handoff recommended")
 
 
@@ -51,7 +53,7 @@ def chaine(run_dir, variante, rep):
     preparer_projet(projet, "jeu-serpent")
     preparer_config(cfg, variante)
     session, resume = None, []
-    for i, tache in enumerate(TACHES, 1):
+    for i, tache in enumerate(TACHES[:MAX], 1):
         dossier = os.path.join(d, f"{i:02d}_tache{i}")
         info = etape(dossier, cfg, projet, tache, session, variante)
         session = info["session"] or session
@@ -70,7 +72,10 @@ def main():
     a.add_argument("--variants", default="plugB,v4")
     a.add_argument("--rep", type=int, default=1)
     a.add_argument("--name", default="handoff-check")
+    a.add_argument("--max", type=int, default=len(TACHES), help="nombre de tâches (test court du hook avec un seuil bas)")
     args = a.parse_args()
+    global MAX
+    MAX = args.max
     run_dir = os.path.join(ICI, "results", args.name)
     for r in range(1, args.rep + 1):
         for v in args.variants.split(","):

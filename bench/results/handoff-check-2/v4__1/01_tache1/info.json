@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 21.6,
+ "session": "6acaa7a5-e2ad-48b0-b522-d7f81ce66766",
+ "final": "La pause est en place, envoyée sur `main`.\n\n- **`jeu/logique.js`** : la nouvelle fonction `basculerPause(etat)`, exportée, inverse `etat.pause`. Quand la pause est active, `avancer` ne fait rien. `creerEtat` met maintenant `pause: false` au départ.\n- **`jeu/main.js`** : la touche P (minuscule ou majuscule) appelle `basculerPause`.\n- **Tests** : j'ai ajouté un test qui vérifie que le serpent ne bouge pas en pause puis repart après. `node tests/run.js` affiche OK. Je n'ai pas essayé la touche dans le navigateur.\n- **Notes du projet** : la pause n'est plus dans la liste « Reste » de `NOTES_PROJET.md`.\n\nJe n'ai pas corrigé un bug qui existait déjà, dans `mangePomme` : la ligne compare `etat.pomme.x` au lieu de `etat.pomme.y`. Une pomme peut donc être mangée sans que le serpent passe dessus, ou ne pas l'être quand il passe dessus. Je peux le corriger si tu veux.",
+ "prompt": "Ajoute une pause : une fonction basculerPause(etat) dans jeu/logique.js (exportée) qui inverse etat.pause ; quand etat.pause est vrai, avancer(etat) ne fait rien. La touche P l'appelle dans jeu/main.js."
+}

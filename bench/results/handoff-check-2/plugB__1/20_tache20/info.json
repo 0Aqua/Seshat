@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 14.5,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "Le jeu se met maintenant en pause tout seul quand la fenêtre perd le focus. C'est commité sur `main` et poussé.\n\nDans `jeu/main.js`, l'événement `blur` met le jeu en pause. S'il est déjà en pause, il le reste : la pause n'est pas retirée par erreur. Pour reprendre, on appuie sur P ou Échap, comme d'habitude.\n\nLes tests passent toujours (OK) et `main.js` n'a pas d'erreur de syntaxe. Je n'ai pas ajouté de test, car l'événement `blur` n'existe que dans le navigateur, et je ne l'ai pas essayé en vrai. `NOTES_PROJET.md` est à jour.",
+ "prompt": "Le jeu se met en pause tout seul quand la fenêtre perd le focus (événement blur dans jeu/main.js)."
+}

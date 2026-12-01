@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 23.9,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "La longueur du serpent s'affiche maintenant à côté du score. C'est commité sur `main` et poussé.\n\n- **`jeu/logique.js`** : la nouvelle fonction `longueur(etat)` est exportée et renvoie le nombre de cases du serpent.\n- **`jeu/dessin.js`** : la ligne du haut affiche maintenant « Score : 3   Meilleur : 5   Longueur : 4 ». Je n'ai pas touché aux décors.\n- **`tests/run.js`** : j'ai ajouté deux tests : 3 cases au départ, 4 après une pomme. `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nJe n'ai pas regardé l'écran dans le navigateur. Par un calcul approximatif, la ligne du haut tient sans toucher le chronomètre à droite (largeur 480 px), mais c'est juste. Si un jour la grille est plus étroite, il faudra passer une partie de ces textes à la ligne.",
+ "prompt": "Ajoute une fonction longueur(etat) dans jeu/logique.js (exportée) qui renvoie la longueur du serpent. Affiche-la à côté du score."
+}

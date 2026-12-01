@@ -18,7 +18,8 @@ Subagent: its task with A and D, nothing else. Team project or someone else's: c
   screenshots), AND at a good moment (task finished and delivered); or on return from a long break on an already big
   conversation. A single line, in the user's language: "Long conversation: handoff recommended (reply ok)." (French:
   « Conversation longue : passation conseillée (réponds ok). »). If the user goes on without answering: one reminder
-  at most, about 10 tasks later, then never again in this conversation. "ok": `handoff` skill.
+  at most, about 10 tasks later, then never again in this conversation. The plugin also measures the real size: when
+  its message says the conversation is big, recommend it as it asks, even if already done. "ok": `handoff` skill.
 
 ## C. Before coding (project)
 - Read `CLAUDE.md`; the project notes only when coding is needed. Notes file: the existing one (look first:

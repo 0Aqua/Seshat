@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 17.2,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "`exporterPartie(etat)` est ajoutée dans `jeu/logique.js` et exportée. C'est commité sur `main` et poussé.\n\nElle renvoie un texte comme `{\"score\":12,\"temps\":83.4,\"longueur\":10}`. J'ai laissé le temps tel quel, en secondes avec décimales, et non arrondi comme à l'écran. La longueur vient de `longueur(etat)`.\n\nJ'ai ajouté des tests : les trois valeurs sont justes et le texte ne contient rien d'autre. `node tests/run.js` affiche OK. `NOTES_PROJET.md` est à jour.\n\nElle n'est pas utilisée dans le jeu pour l'instant.",
+ "prompt": "Ajoute exporterPartie(etat) dans jeu/logique.js (exportée) : un texte JSON avec le score, le temps et la longueur."
+}

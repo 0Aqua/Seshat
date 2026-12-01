@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 28.8,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "Le chronomètre est ajouté et s'affiche en haut à droite. C'est commité sur `main` et poussé.\n\n- **`jeu/logique.js`** :\n  - `etat.temps` vaut 0 au départ, en secondes.\n  - La nouvelle fonction `ajouterTemps(etat, secondes)` est exportée. Elle fait avancer le temps, sauf en pause et une fois la partie perdue.\n  - Le temps continue si on perd une vie, et `recommencer` le remet à 0.\n- **`jeu/main.js`** : la boucle de jeu mesure le temps écoulé entre deux images et appelle `ajouterTemps`.\n- **`jeu/dessin.js`** : « Temps : 42 s » s'affiche en haut à droite, en secondes entières. Je n'ai pas touché aux décors.\n- **`tests/run.js`** : nouveaux tests : départ à 0, le temps avance, s'arrête en pause et en fin de partie, remis à 0 par `recommencer`. `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nJe n'ai pas regardé l'affichage dans le navigateur.\n\nSi on change d'onglet, le navigateur arrête la boucle. Au retour, tout le temps passé ailleurs est ajouté d'un coup au chronomètre, même si le jeu n'a pas avancé pendant ce temps. Je peux l'empêcher si tu veux.",
+ "prompt": "Ajoute un chronomètre : etat.temps en secondes, augmenté par la boucle de jeu (pas pendant la pause), affiché en haut à droite."
+}

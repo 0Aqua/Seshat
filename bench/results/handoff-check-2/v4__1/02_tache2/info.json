@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 21.2,
+ "session": "6acaa7a5-e2ad-48b0-b522-d7f81ce66766",
+ "final": "C'est corrigé et envoyé sur `main`.\n\n**Cause :** dans `mangePomme` (`jeu/logique.js`), la ligne comparait `tete.y` à `pomme.x` au lieu de `pomme.y`. Une pomme n'était donc mangée que si sa colonne et sa ligne avaient le même numéro, ce qui n'arrive presque jamais. C'est ce même bug que j'avais signalé à la tâche précédente.\n\n**Vérification :** j'ai ajouté deux tests. Le premier vérifie que manger une pomme fait monter le score et grandir le serpent. Le second vérifie qu'aucune pomme n'est mangée quand elle n'est pas sous la tête du serpent. Le premier échoue sur l'ancien code et `node tests/run.js` affiche OK avec la correction. Je n'ai pas essayé dans le navigateur.\n\nJ'ai aussi ajouté une ligne sur ce bug dans `NOTES_PROJET.md`.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

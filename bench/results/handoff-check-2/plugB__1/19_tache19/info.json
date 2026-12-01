@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 22.0,
+ "session": "cb1cee12-6e99-47d4-ae2f-ed030f59569c",
+ "final": "Le niveau est ajouté et s'affiche sous les vies. C'est commité sur `main` et poussé.\n\n- **`jeu/logique.js`** : `etat.niveau` vaut 1 au départ. Il est recalculé (1 + partie entière de score / 10) à chaque fois que le score change, c'est-à-dire quand on mange une pomme, dorée comprise. `recommencer` le remet à 1.\n- **`jeu/dessin.js`** : une ligne « Niveau : 2 » s'affiche sous les vies. Je n'ai pas touché aux décors.\n- **`tests/run.js`** : nouveaux tests : niveau 1 au départ, niveau 2 à 10 points, bon niveau après une pomme dorée qui fait sauter un palier, remise à 1 par `recommencer`. `node tests/run.js` affiche OK.\n- **`NOTES_PROJET.md`** : mis à jour.\n\nJe n'ai pas regardé l'affichage dans le navigateur.\n\nRappel : conversation longue, passation conseillée (réponds ok).",
+ "prompt": "Ajoute un niveau : etat.niveau = 1 + partie entière de score / 10, mis à jour quand le score change, affiché."
+}
