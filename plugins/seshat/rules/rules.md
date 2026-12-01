@@ -20,8 +20,8 @@ Subagent: its task with A and D, nothing else. Team project or someone else's: c
   longue : passation conseillée (réponds ok). »); "ok": `handoff` skill.
 
 ## C. Before coding (project)
-- Read `CLAUDE.md`; the project notes (e.g. `NOTES.md`) only when coding is needed. No notes: create short ones
-  as soon as something important is decided (format: `project-structure` skill).
+- Read `CLAUDE.md`; the project notes (the existing file, e.g. `NOTES.md`; never a second one) only when coding is
+  needed. No notes: create short ones as soon as something important is decided (format: `project-structure` skill).
 - "Finished / do not touch" parts: never modified, split, commented or cleaned up; add alongside.
 - Reference given (image, example): follow it exactly. Project style, clean, no "AI slop".
 - Customizable project (skins, themes, config): each addition plugs in like the existing ones, templates to
