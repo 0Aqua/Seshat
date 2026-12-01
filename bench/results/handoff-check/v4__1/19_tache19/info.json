@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 19.9,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "Le niveau est ajouté. `etat.niveau` vaut 1 au départ et est recalculé à chaque fois que le score change : 1 + score divisé par 10, arrondi en dessous. On est donc au niveau 1 de 0 à 9 points et au niveau 2 de 10 à 19. Il s'affiche sous les vies : « Niveau : 2 ». R le remet à 1.\n\nJ'ai ajouté un test, et `node tests/run.js` affiche OK. Il fait manger 12 pommes, dont une pomme dorée, vérifie le passage au niveau 2 à 10 points, puis le retour à 1 avec R. Je n'ai pas regardé l'affichage dans le navigateur.\n\nLe niveau ne change rien au jeu pour l'instant : la vitesse dépend toujours de `delai(etat)`, qui suit le score.\n\nJ'ai mis à jour `NOTES_PROJET.md`. C'est commité sur `main` et poussé.\n\nConversation longue : passation conseillée (réponds ok).",
+ "prompt": "Ajoute un niveau : etat.niveau = 1 + partie entière de score / 10, mis à jour quand le score change, affiché."
+}

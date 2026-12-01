@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 18.6,
+ "session": "f4f59afb-8023-4f89-bc4d-62df223a34c2",
+ "final": "Le jeu se met maintenant en pause tout seul quand la fenêtre perd le focus, par exemple quand on clique dans une autre fenêtre. C'est dans `jeu/main.js`, avec l'événement `blur`. Si le jeu était déjà en pause, il le reste : perdre le focus ne relance jamais la partie. Pour reprendre, on appuie sur P ou Échap comme d'habitude, rien ne repart tout seul.\n\nJ'ai ajouté un test qui charge `jeu/main.js` avec un faux navigateur et simule la perte de focus. Il vérifie que la partie se met en pause, puis qu'une deuxième perte de focus ne la relance pas. `node tests/run.js` affiche OK. Je n'ai pas essayé dans un vrai navigateur.\n\nJ'ai mis à jour `NOTES_PROJET.md`. C'est commité sur `main` et poussé.",
+ "prompt": "Le jeu se met en pause tout seul quand la fenêtre perd le focus (événement blur dans jeu/main.js)."
+}
