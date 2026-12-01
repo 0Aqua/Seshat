@@ -11,11 +11,13 @@
   PDF : make_pdf.py colore chaque ligne (ou colonne si 1re colonne « Version ») : vert foncé = meilleur, rouge = pire.
   L'utilisateur a déjà importé les skills v4 sur claude.ai (ils attendent l'en-tête anglais du plugin 0.4.0).
   CLAUDE.md, notes et contenu du code du banc restent en français ; noms de dossiers, fichiers, séries et options en anglais (bench/, results/, run.py, --variants, --name...). Identifiants dans les données gardés (variantes sans/plugB, tâches t1_pause..., colonnes des CSV, projets de test). L'ancien nom du projet n'est plus cité nulle part (demande).
-- Mesuré : series-english (30 conv., --rep 1) : réponses en français 20/20 avec règles (sans : 9/10), surcoût v4 +16 %
-  (v3 +20 %), plugin 0.4.0 +8 % (0.3.0 +8 %), notes 6/7 chacun (plugin : t6_muet cause simple non notée ; v4 : t3_csv
-  option --csv non notée = vrai oubli). Publié dans README, REPORT.md/.fr.md partie 3, ANALYSIS.md. Règles non modifiées.
-- Reste possible : vérifier en vrai skills v4 + plugin 0.4.0 ensemble (variante mixte, ~3 conv., accord avant ; en v3 + 0.3.0 : skill jamais ouvert avec plugin). Branche `anglais` fusionnée, à supprimer sur GitHub par l'utilisateur (permissions).
-- Reste possible : 2e essai de series-english (--start 2 --rep 2, copier d'abord les dossiers rep 1) pour confirmer les notes.
+- ACTUEL (déc. 2026) : plugin 0.4.4 + skills v4, mesurés dans series-english-044 (60 conv., 2 essais) : notes 14/14
+  chacun (sans : 2/14), surcoût +13 % (plugin, 0,178 $) et +17 % (skills, 0,183 $), commit/push 14/14, aucun doublon.
+  Trois corrections de la règle des notes depuis 0.4.0 (détail : REPORT partie 7, ANALYSIS dernière partie) :
+  phrase complète du skill (0.4.1), fichier de notes existant cherché d'abord avec `ls *NOTES*` et jamais un second
+  (0.4.4), cause de chaque bug notée, plus de « non évidente » (0.4.3). Rapports réordonnés (actuel d'abord, historique
+  chronologique). L'utilisateur doit réimporter les skills v4 sur claude.ai (work-rules a changé).
+- Reste possible : vérifier en vrai skills v4 + plugin 0.4.4 ensemble (variante mixte, ~3 conv., accord avant ; en v3 + 0.3.0 : skill jamais ouvert avec plugin). Branche `anglais` fusionnée, à supprimer sur GitHub par l'utilisateur (permissions).
 - Utilisateur : laptop et fixe via navigateur (claude.ai/code = cloud, chat = skills) ; rien à installer sur les PC.
   Script de démarrage cloud (env Default) installe Seshat pour tous les dépôts. Licence MIT gardée (comme caveman, superpowers).
   Description et topics GitHub mis par l'utilisateur (vérifiés). Je n'ai pas le droit de modifier les réglages du dépôt.
@@ -29,6 +31,9 @@
 - Skills + plugin ensemble (cas réel : skills claude.ai synchronisés dans Claude Code) : description du skill de règles (work-rules en v4) dit de ne pas l'ouvrir si les règles du plugin sont là. Testé (series-mixed, variante mixte) : skill jamais ouvert avec plugin, toujours ouvert sans. `.claude/settings.json` active le plugin pour les sessions de ce dépôt.
 - Simulation d'une journée : bench/simulation.py (résultats dans README et ANALYSIS.md).
 - Règle 7 refaite (v3 + plugin) : passation conseillée si conversation grosse ET bon moment (ou retour de pause), une seule ligne, une seule fois, « ok » suffit. Variante split ajoutée à passation. Case à cocher refusée (intrusive, n'économise rien) ; message de passation écrit d'avance refusé (gain faible, la passation fait aussi tests/notes/push).
+- Limite d'usage Claude (5 h) atteinte pendant une série : les conversations finissent en code=1 sans rien faire.
+  `python3 bench/rerun_failed.py bench/results/<serie>` relance les manquantes/échouées (chaîne t1-t5a-t5b entière).
+- report.py et make_pdf.py demandent `pip install matplotlib markdown` dans une machine neuve.
 - Lancer une série est bloqué par le contrôle des permissions : attendre l'accord explicite de l'utilisateur (redemander).
 
 ## Carte du code
@@ -38,6 +43,7 @@
 - `run.py --start N` : compléter une série à partir de la répétition N (copier d'abord les dossiers des répétitions déjà faites).
 - `bench/report.py` : graphiques docs/graphiques + tableau de toutes les versions ; `docs/make_pdf.py` : PDF (markdown + Playwright Node).
 - `bench/compare.py` : compare deux séries (moyennes par variante, règles).
+- `bench/rerun_failed.py` : relance les conversations échouées ou manquantes d'une série (limite d'usage).
 - `bench/tasks.json` : prompts exacts. `bench/checks/` : vérifs cachées. `bench/fixtures/` : 3 projets (aventure généré par scripts/).
 
 ## Décisions

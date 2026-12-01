@@ -8,5 +8,5 @@ l'utilisateur) + banc de test qui les mesure. Dépôt public en anglais ; rappor
 - Vérif rapide : `python3 -m py_compile bench/*.py` ; plugin : `claude plugin validate plugins/seshat`.
 - Tests réels = conversations Claude qui consomment la limite de l'utilisateur : toujours demander avant, commencer par `--rep 1`.
 - Stats : connecteurs (Context7, Gmail...) toujours exclus.
-- Livrer : commit sur `main`, push (passage en anglais : branche `anglais` tant que la série v4 n'est pas mesurée). Dépôt public : textes pro et transparents (tous les chiffres, même défavorables).
+- Livrer : commit sur `main`, push. Règles modifiées : branche de travail jusqu'à ce que la série soit mesurée. Dépôt public : textes pro et transparents (tous les chiffres, même défavorables).
 - Ne pas réécrire le texte des règles (`rules.md`, skills) sans refaire les mesures : les chiffres publiés en dépendent.

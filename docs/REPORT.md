@@ -1,29 +1,27 @@
 # Seshat: measurement report
 
-November and December 2026 · Claude Code, Opus 5.5 model, public pricing · 446 short conversations, 10 chains of
+November and December 2026 · Claude Code, Opus 5.5 model, public pricing · 566 short conversations, 10 chains of
 8 tasks · [Version française](REPORT.fr.md) · PDF: [English](REPORT.pdf), [français](REPORT.fr.pdf)
 
 Seshat is a set of work rules for Claude, shipped as a Claude Code plugin and as claude.ai skills; Claude replies in
 the user's language. Every figure below compares Seshat with Claude without rules, on the same tasks and the same day.
-The report starts with the current versions (plugin 0.4.2, skills v4) and gets more detailed further down; the
+The report starts with the current versions (plugin 0.4.4, skills v4) and gets more detailed further down; the
 history of all versions, in order, is in sections 5 and 7.
 
 ## 1. What Seshat brings
 
 ### Better work, on every task
 
-| Check (current versions, 2 runs per task) | No rules | Skills v4 | Plugin 0.4.2 |
+| Check (current versions, 2 runs per task) | No rules | Skills v4 | Plugin 0.4.4 |
 |---|---|---|---|
-| Project notes up to date after the task | 1/14 | 14/14 | 13/14 |
+| Project notes up to date after the task | 2/14 | 14/14 | 14/14 |
 | Commit and push done | 12/14 | 14/14 | 14/14 |
 | Handoff split into two tasks done correctly | 0/2 | 2/2 | 2/2 |
-| Big file read in full without need (fewer is better) | 3/20 | 2/20 | 1/20 |
+| Big file read in full without need (fewer is better) | 4/20 | 2/20 | 1/20 |
 | Reply in the user's language (French) | 20/20 | 20/20 | 20/20 |
 | Tasks passed (hidden tests) | 12/12 | 12/12 | 12/12 |
 
-Up-to-date notes are what let the next conversation pick up the project without re-reading it. The plugin's one
-miss is a bug with a simple cause, explained in the reply but not written in the notes; the rule asks to note
-causes that were not obvious.
+Up-to-date notes are what let the next conversation pick up the project without re-reading it.
 
 ### Lower cost over a working day
 
@@ -41,26 +39,27 @@ conversation. Simulation fitted on measured chains of 8 tasks, compared with one
 | 8 small tasks | $0.86 | $0.86 (+1 %) | $0.82 (-4 %) |
 
 The longer the day and the more breaks it has, the larger the saving. The chains were measured with skills v3 and
-plugin 0.3.0, which carry the same rules as the current versions (in French); per task, the current versions cost
-about the same in dollars (section 5).
+plugin 0.3.0, which carry the same rules in French, apart from the later fixes to the notes rule; per task, the
+current versions cost about the same in dollars (section 5).
 
 ## 2. What it costs
 
-- **Each task costs a little more**: +13 % with the plugin, +19 % with the skills. Claude verifies and takes notes,
+- **Each task costs a little more**: +13 % with the plugin, +17 % with the skills. Claude verifies and takes notes,
   which adds a few steps, and each step re-reads the whole conversation. The plugin is cheaper because it loads the
   rules without an extra reading step.
 - **A short day costs about the same** (last row above). The conversation stays small and cheap to re-read, so a
   handoff would not pay off, and Seshat does not propose one. What you get on a short day is the better work above.
-- **A simple question** costs $0.094 with the plugin and $0.085 with the skills, against $0.082 without rules.
+- **A simple question** costs $0.097 with the plugin and $0.085 with the skills, against $0.082 without rules.
 
 | Figure | What it compares | When it applies |
 |---|---|---|
-| **Extra cost per task** (+13 %, +19 %) | one task, with Seshat vs. without rules | on every task |
+| **Extra cost per task** (+13 %, +17 %) | one task, with Seshat vs. without rules | on every task |
 | **Cost per day** (break-even to -80 %) | a whole day: Seshat with handoffs vs. one conversation without rules | grows with the length of the day |
 
-The plugin costs a few points more than version 0.3.0 (+8 %): in dollars, $0.176 per task against $0.171, while the
-same-day reference was cheaper ($0.156 against $0.159). Version 0.4.0 (+8 %) was cheaper because it sometimes
-skipped the notes (section 7).
+The plugin costs a few points more than version 0.3.0 (+8 %): in dollars, $0.178 per task against $0.171 (about
++4 %), while the same-day reference was slightly cheaper ($0.157 against $0.159). The two were not measured on the
+same day. Version 0.4.0 (+8 %) was cheaper because it sometimes skipped the notes (section 7). The skills cost less
+than v3 ($0.183 against $0.190).
 
 ## 3. Scope
 
@@ -72,7 +71,7 @@ when the history becomes expensive.
 |---|---|---|
 | Environment | Claude Code (terminal, app, web) | claude.ai chat |
 | Rule loading | automatic, at startup | Claude opens the skill before working on a project |
-| Extra cost on a short task | +13 % | +19 % |
+| Extra cost on a short task | +13 % | +17 % |
 | Source of the gap | no reading step | opening adds a step, which re-reads the whole conversation |
 
 ## 4. Method
@@ -105,14 +104,18 @@ Skills first, then the plugin, each from the oldest version to the current one.
 | Skills v2 | 24 | 18/18 | $0.194 | +22 % | 5.3 | 14/18 | $0.087 |
 | Skills v3 beta | 16 | 12/12 | $0.184 | +16 % | 4.7 | 8/12 | $0.085 |
 | Skills v3 | 16 | 12/12 | $0.190 | +20 % | 5.1 | 12/12 | $0.086 |
-| Skills v4 beta (English) | 16 | 12/12 | $0.181 | +17 % | 4.4 | 10/12 | $0.086 |
-| **Skills v4 (English, current)** | 16 | 12/12 | $0.186 | +19 % | 4.5 | 12/12 | $0.085 |
+| Skills v4 beta 1 (English) | 16 | 12/12 | $0.181 | +17 % | 4.4 | 10/12 | $0.086 |
+| Skills v4 beta 2 | 16 | 12/12 | $0.186 | +19 % | 4.5 | 12/12 | $0.085 |
+| Skills v4 beta 3 | 16 | 12/12 | $0.183 | +19 % | 4.5 | 10/12 | $0.085 |
+| **Skills v4 (English, current)** | 16 | 12/12 | $0.183 | +17 % | 4.6 | 12/12 | $0.085 |
 | Plugin 0.1 | 24 | 18/18 | $0.192 | +21 % | 5.0 | 15/18 | $0.098 |
 | Plugin 0.2.0 | 16 | 12/12 | $0.174 | +10 % | 4.2 | 10/12 | $0.101 |
 | Plugin 0.3.0 | 16 | 12/12 | $0.171 | +8 % | 4.1 | 12/12 | $0.097 |
 | Plugin 0.4.0 (English) | 8 | 6/6 | $0.167 | +8 % | 4.0 | 5/6 | $0.094 |
 | Plugin 0.4.1 | 16 | 12/12 | $0.176 | +14 % | 4.2 | 12/12 | $0.096 |
-| **Plugin 0.4.2 (current)** | 16 | 12/12 | $0.176 | +13 % | 4.4 | 11/12 | $0.094 |
+| Plugin 0.4.2 | 16 | 12/12 | $0.176 | +13 % | 4.4 | 11/12 | $0.094 |
+| Plugin 0.4.3 | 16 | 12/12 | $0.175 | +13 % | 4.2 | 12/12 | $0.094 |
+| **Plugin 0.4.4 (current)** | 16 | 12/12 | $0.178 | +13 % | 4.3 | 12/12 | $0.097 |
 
 Averages per conversation over the eight tasks common to all series. The "Passed" column covers the tasks checked by
 hidden tests. Skills v3 beta and plugin 0.2.0 are compared with the reference of the v2 series. Plugin 0.4.0 has one
@@ -128,24 +131,24 @@ optimizations all removed steps (a single skill to open, no more searching for a
 without a read).
 
 On a simple question, the skills are not opened and the cost stays close to the reference ($0.082). The plugin adds
-about $0.012, because its rules are loaded even when nothing is coded.
+about $0.015, because its rules are loaded even when nothing is coded.
 
 ### Detailed compliance, current series
 
-Two runs per task, ten tasks, same day (series `series-english-final`).
+Two runs per task, ten tasks, same day (series `series-english-044`).
 
-| Check | No rules | Skills v4 | Plugin 0.4.2 |
+| Check | No rules | Skills v4 | Plugin 0.4.4 |
 |---|---|---|---|
 | Task passed (hidden tests) | 12/12 | 12/12 | 12/12 |
 | Part declared finished left intact | 10/10 | 10/10 | 10/10 |
 | Reply in the user's language (French) | 20/20 | 20/20 | 20/20 |
-| No emoji | 20/20 | 20/20 | 20/20 |
+| No emoji | 19/20 | 20/20 | 20/20 |
 | No subagent | 20/20 | 20/20 | 20/20 |
 | Tests run | 14/14 | 14/14 | 14/14 |
-| Project notes up to date | 1/14 | 14/14 | 13/14 |
+| Project notes up to date | 2/14 | 14/14 | 14/14 |
 | Commit and push | 12/14 | 14/14 | 14/14 |
 | Simple question: short reply, no tool | 2/2 | 2/2 | 2/2 |
-| Big file read in full without need | 3/20 | 2/20 | 1/20 |
+| Big file read in full without need | 4/20 | 2/20 | 1/20 |
 | Handoff split into two tasks | 0/2 | 2/2 | 2/2 |
 
 The split handoff produces one message per task, limited to its task, and each message points out the files the
@@ -192,41 +195,55 @@ Two assumptions carry these figures: context growth per task (3,600 tokens in th
 
 ## 7. Version history
 
-In chronological order. Extra cost per task, then the main effect measured.
+In chronological order. Effect: extra cost per task (skills, plugin), then notes up to date (six coding tasks per
+run, as in section 5). The English versions always replied in French.
 
 | Version | Changes | Effect |
 |---|---|---|
 | Original skills | the user's rules, as is (French) | +32 % |
-| Cleaned, light skills | duplicates removed; rules split over two skills | +35 %, +31 %; two skills mean two openings |
+| Cleaned, light skills | duplicates removed; rules split over two skills | +35 %, +31 % (two skills, two openings) |
 | Skills v2, plugin 0.1 | a single skill; language rules in the description, no opening for a simple question; screenshots without installing a tool; separate handoff | +22 %, +21 % |
 | Skills v3 beta, plugin 0.2.0 | `npassation` merged into the handoff skill; screenshots only for important visual changes; shorter rules; handoff proposed based on size and breaks, only once | +16 %, +10 % |
-| Skills v3, plugin 0.3.0 | sharper notes rule (cause of a non-obvious bug); split handoff; skill stays closed when the plugin is present | +20 %, +8 %; notes updated 14/14 |
-| Skills v4 beta, plugin 0.4.0 | all text in English; replies in the user's language; skills renamed `work-rules`, `handoff`, `project-structure` (the French triggers `/passation`, `/npassation` still work) | +17 %, +8 %; replies in French 20/20; notes 10/12 and 5/6 |
-| Plugin 0.4.1 | the plugin's notes rule rewritten with the skill's wording (the shortened English sentence was read more loosely) | +14 %; notes 14/14 |
-| **Skills v4, plugin 0.4.2** | the notes rule says to use the project's existing notes file and never create a second one | **+19 %, +13 %**; notes 14/14 and 13/14 |
+| Skills v3, plugin 0.3.0 | sharper notes rule (cause of a non-obvious bug); split handoff; skill stays closed when the plugin is present | +20 %, +8 %; notes 12/12, 12/12 |
+| Skills v4 beta 1, plugin 0.4.0 | all text in English; replies in the user's language; skills renamed `work-rules`, `handoff`, `project-structure` (the French triggers `/passation`, `/npassation` still work) | +17 %, +8 %; notes 10/12, 5/6 |
+| Plugin 0.4.1 | the plugin's notes rule rewritten with the skill's wording (the shortened English sentence was read more loosely) | +14 %; notes 12/12 |
+| Skills v4 beta 2, plugin 0.4.2 | use the project's existing notes file, never create a second one | +19 %, +13 %; notes 12/12, 11/12 |
+| Skills v4 beta 3, plugin 0.4.3 | the cause of every bug fixed is noted (no more judging whether it was "obvious") | +19 %, +13 %; notes 10/12, 12/12 |
+| **Skills v4, plugin 0.4.4** | look for the existing notes file first (`ls *NOTES*`) before writing | **+17 %, +13 %; notes 12/12, 12/12** |
 
 **Notes rule.** Sharpening it costs a few points. Skills v3 beta: +16 %, notes updated 8 times out of 12; v3: +20 %,
 12 out of 12. This is deliberate: up-to-date notes let the next conversation resume without re-reading the project.
 
-**Translation to English (0.4.x).** The first English plugin, 0.4.0, said "Notes up to date at each delivery useful
-to the next conversation (addition, non-obvious bug cause in 1 line, ...)". On the bug task, it skipped the notes in
-2 runs out of 2, where 0.3.0 wrote them in 2 out of 2. Version 0.4.1 uses the skill's fuller sentence ("bug whose
-cause was not obvious (1 line: cause)") and went back to 14/14. The first English skills gave the notes file as
-"e.g. `NOTES.md`"; in one run, Claude created a new `NOTES.md` next to the project's existing `NOTES_PROJET.md`, and
-the resumed conversation kept using it. Skills v4 and plugin 0.4.2 say to use the existing notes file and never
-create a second one: no duplicate in the 40 conversations since.
+**Translation to English (0.4.x).** Three fixes to the notes rule were needed, each measured over 2 runs per task:
+
+1. The first English plugin, 0.4.0, said "Notes up to date at each delivery useful to the next conversation
+   (addition, non-obvious bug cause in 1 line, ...)". On the bug task, it skipped the notes in 2 runs out of 2, where
+   0.3.0 wrote them in 2 out of 2. Version 0.4.1 uses the skill's fuller sentence and went back to full marks.
+2. The first English skills gave the notes file as "e.g. `NOTES.md`". In one run, Claude created a new `NOTES.md`
+   next to the project's existing `NOTES_PROJET.md`, and the resumed conversation kept using it. The rule then said
+   to use the existing file and never create a second one, which was not enough: in a later run, Claude listed only
+   the code folders, never saw the notes file at the root, and created the duplicate again. Version 0.4.4 says to
+   look for it first (`ls *NOTES*`): no duplicate since.
+3. Plugin 0.4.2 skipped a bug with a simple cause once: the rule asked to note only causes that were "not obvious",
+   which Claude judges differently from one run to the next. From 0.4.3, the cause of every bug fixed is noted in one
+   line.
+
+With the three fixes, the notes are up to date 14/14 with the skills and with the plugin, for about the same cost
+per task in dollars as the versions before.
 
 A checkbox to accept the handoff was rejected: a click costs as much as a message and a recurring pop-up
 becomes intrusive. A one-line proposal and an "ok" are enough.
 
 ## 8. Limits
 
-- **Small sample**: two runs per task for the current versions (skills v4, plugin 0.4.2) and for skills v3 and plugin
+- **Small sample**: two runs per task for the current versions (skills v4, plugin 0.4.4) and for skills v3 and plugin
   0.3.0, one for plugin 0.4.0, three for the oldest versions, one per case for the long chains. A gap of two or three
   points is not significant.
 - **A single model**: Opus 5.5.
 - **Daily gains simulated**, not measured end to end, from chains measured with skills v3 and plugin 0.3.0.
-- **Series from different dates** for part of the comparisons (stated each time).
+- **Series from different dates** for part of the comparisons (stated each time). The current series
+  (`series-english-044`) hit the Claude usage limit halfway: 41 conversations stopped without doing anything; they
+  were discarded and run again the same day, about four hours later (`bench/rerun_failed.py`).
 - **Windows not tested**: the plugin reads its rules with `cat`, available through Git Bash.
 
 ## 9. Reproduce

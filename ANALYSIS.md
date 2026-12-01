@@ -144,7 +144,7 @@ Full report: docs/REPORT.md (English) and docs/REPORT.fr.md (French), with PDFs.
 The plugin rules header became "Règles de travail Seshat (plugin)", quoted in the rules skill's description.
 Rechecked (series-mixed-seshat, 3 conversations): rules loaded, skill closed with the plugin, tasks passed.
 
-## English version (skills v4, plugin 0.4.0)
+## English version (skills v4 beta 1, plugin 0.4.0)
 
 All rule texts translated to English, with the same content; the language rule becomes "reply in the user's
 language". Header: "Seshat work rules (plugin)", quoted in the `work-rules` skill description. Skills renamed
@@ -156,4 +156,29 @@ passed; replies in French 10/10 for v4 and for the plugin (no rules: 9/10, one r
 v3: +20 %) and +8 % (plugin 0.4.0; 0.3.0: +8 %); steps 4.2 and 4.0; commit + push 7/7; split 1/1. Notes up to date
 6/7 each (no rules: 0/7): the plugin did not note a bug with a simple cause (t6_muet; the rule asks for non-obvious
 causes), the skills did not note the new `--csv` option (t3_csv; a real miss). With a single run, not a significant
-gap with v3 (14/14); no rule was changed after the series.
+gap with v3 (14/14); no rule was changed right after this series (later fixes: next section).
+
+## English version fixes (plugin 0.4.1 to 0.4.4, skills v4)
+
+Each step below has its own series with a same-day "no rules" reference, 2 runs per task (`bench/results/`).
+
+- **Plugin 0.4.0, second run on the bug task** (`series-english`, t6_muet rep 2): notes skipped again (0/2, against
+  2/2 for 0.3.0). The English sentence ("useful to the next conversation (addition, non-obvious bug cause in 1
+  line, ...)") was shorter than the skill's. Plugin 0.4.1 takes the skill's wording.
+- **Plugin 0.4.1** (`series-english-041`, sans and plugB, 40 conv., plus the unchanged skills v4, 20 conv.): plugin
+  notes 14/14, extra cost +14 % ($0.176, reference $0.154). Skills v4 (beta 1): notes 12/14, +17 %; the two misses
+  are one event: Claude created `NOTES.md` next to the existing `NOTES_PROJET.md` (the English text gave `NOTES.md` as
+  the example name), and the resumed conversation kept using it.
+- **Plugin 0.4.2, skills v4 beta 2** (`series-english-final`, 60 conv.): "the existing file, never a second one".
+  Skills 14/14, +19 %; plugin 13/14, +13 %: one bug with a simple cause not noted (the rule asked for non-obvious
+  causes only; judged differently from one run to the next).
+- **Plugin 0.4.3, skills v4 beta 3** (`series-english-043`, 60 conv.): the cause of every bug fixed is noted. Plugin
+  14/14, +13 %; skills 12/14, +19 %: the duplicate `NOTES.md` again. Real cause: Claude listed only `jeu/` and
+  `tests/`, never saw the notes file at the root, so "never a second one" could not apply.
+- **Plugin 0.4.4, skills v4** (`series-english-044`, 60 conv.): look for the notes file first (`ls *NOTES*`).
+  Skills 14/14, +17 % ($0.183); plugin 14/14, +13 % ($0.178); no rules 2/14 ($0.157). Commit + push 14/14, split 2/2,
+  replies in French 20/20, no duplicate. The series hit the Claude usage limit halfway: 41 conversations stopped
+  without doing anything; `bench/rerun_failed.py` discarded and reran them about four hours later, same day.
+
+Compared with plugin 0.3.0 ($0.171, +8 %), the English plugin costs about $0.007 more per task (+4 %); the two were
+not measured on the same day. Skills v4 cost less than v3 ($0.183 against $0.190).
