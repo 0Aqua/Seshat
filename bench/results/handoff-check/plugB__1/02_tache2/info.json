@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 20.6,
+ "session": "7255bd4b-3c1b-47ef-afe8-93c871458ecb",
+ "final": "C'est corrigé et poussé sur `main`. C'était l'erreur que je t'avais signalée : dans `mangePomme` (`jeu/logique.js`), le jeu comparait `tete.y` avec `pomme.x` au lieu de `pomme.y`. Il ne voyait donc presque jamais que la tête était sur la pomme, et le score comme la taille ne bougeaient pas.\n\n- **Avant :** j'ai reproduit le bug. Le serpent passait sur la pomme, mais le score restait à 0 et la longueur à 3.\n- **Après :** j'ai ajouté un test qui vérifie que manger une pomme fait passer le score à 1 et la longueur à 4. `node tests/run.js` affiche OK, et les anciens tests passent toujours.\n\nJe n'ai pas essayé dans le navigateur. J'ai noté la cause du bug dans les notes du projet.",
+ "prompt": "Bug : quand le serpent mange une pomme, le score ne monte plus et le serpent ne grandit plus. Corrige-le."
+}

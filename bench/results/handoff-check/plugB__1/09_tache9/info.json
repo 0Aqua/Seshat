@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 18.6,
+ "session": "7255bd4b-3c1b-47ef-afe8-93c871458ecb",
+ "final": "Le compteur de pommes est en place, et c'est poussé sur `main`.\n\n- **Logique :** `etat.pommes` vaut 0 au départ et augmente de 1 à chaque pomme mangée. La touche R le remet à 0, comme le score.\n- **Affichage :** « Pommes : 3 » apparaît sur une deuxième ligne, juste sous « Score : … Meilleur : … ». Pour ça, j'ai modifié `dessinerScore` dans `jeu/dessin.js` sans toucher aux décors.\n- **Tests :** ils vérifient que le compteur part de 0, qu'il augmente de 1 quand le serpent mange une pomme et que R le remet à 0. `node tests/run.js` affiche OK, et les anciens tests passent toujours.\n- **Notes :** je les ai mises à jour.\n\nPour l'instant, le compteur de pommes vaut toujours la même chose que le score, puisque chaque pomme rapporte 1 point. Je n'ai pas regardé l'affichage dans le navigateur.",
+ "prompt": "Compte les pommes mangées : etat.pommes (0 au départ) augmente de 1 à chaque pomme. Affiche-le sous le score."
+}

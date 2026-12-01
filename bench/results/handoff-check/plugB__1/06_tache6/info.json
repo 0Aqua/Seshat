@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 25.3,
+ "session": "7255bd4b-3c1b-47ef-afe8-93c871458ecb",
+ "final": "Les murs sont en place, et c'est poussé sur `main`.\n\n- **Logique :** dans `jeu/logique.js`, `etat.murs` est une liste vide au départ. `ajouterMur(etat, x, y)` est exportée et n'ajoute pas deux fois le même mur. Si la tête arrive sur un mur, la partie est perdue.\n- **Ajouts de ma part :**\n  - La pomme n'apparaît plus sur un mur.\n  - `surUnMur(etat, p)` est aussi exportée.\n  - Les murs sont dessinés en carrés marron, avec une nouvelle fonction `dessinerMurs` dans `jeu/dessin.js`, sans toucher aux décors.\n- **Tests :** ils vérifient qu'il n'y a pas de murs au départ, que l'ajout se fait sans doublon, que toucher un mur fait perdre et que la pomme évite les murs. `node tests/run.js` affiche OK, et les anciens tests passent toujours.\n- **Notes :** je les ai mises à jour.\n\nPour l'instant, le jeu ne pose aucun mur, donc on ne les voit pas encore en jouant. Je n'ai pas vérifié leur dessin dans le navigateur. La touche R efface les murs, comme tout le reste de la partie.",
+ "prompt": "Ajoute des murs : etat.murs (liste de {x, y}, vide au départ), une fonction ajouterMur(etat, x, y) exportée, et toucher un mur fait perdre."
+}

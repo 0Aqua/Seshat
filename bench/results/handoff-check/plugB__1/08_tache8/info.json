@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.\n",
+ "duree_mur_s": 19.1,
+ "session": "7255bd4b-3c1b-47ef-afe8-93c871458ecb",
+ "final": "Les deux fonctions sont en place dans `jeu/logique.js`, exportées, et c'est poussé sur `main`.\n\n- **`exporterMeilleur(etat)`** renvoie un texte JSON de la forme `{\"meilleur\":12}`.\n- **`importerMeilleur(etat, texte)`** lit ce texte et remet `etat.meilleur`, puis renvoie `true`.\n- **Choix de ma part :** si le texte est invalide, rien ne change et la fonction renvoie `false`, sans planter. C'est le cas d'un texte qui n'est pas du JSON, où le meilleur score manque, est négatif ou n'est pas un nombre entier.\n- **Tests :** l'aller-retour remet bien le meilleur score, et cinq textes invalides sont ignorés. `node tests/run.js` affiche OK, et les anciens tests passent toujours.\n- **Notes :** je les ai mises à jour.\n\nCes fonctions ne sont pas encore utilisées par le jeu, donc le meilleur score se perd toujours au rechargement de la page. Pour le garder, il suffirait de les relier au stockage du navigateur dans `jeu/main.js`.",
+ "prompt": "Ajoute exporterMeilleur(etat) qui renvoie un texte JSON contenant le meilleur score, et importerMeilleur(etat, texte) qui le remet. Les deux exportées depuis jeu/logique.js."
+}
