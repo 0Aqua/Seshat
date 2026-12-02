@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 10.0,
+ "session": "1ab8c2e2-8d47-4520-94a2-8e09484dccb4",
+ "final": "Voici le prompt à coller tel quel :\n\n```\nContexte du projet « Compta » (outil CLI Python 3 sans dépendance, tout dans compta.py, tests : `python tests/test_compta.py` doit afficher OK, livraison = commit sur main puis git push).\n\nInfos non écrites dans le CLAUDE.md, à respecter :\n- Format de operations.json : liste d'objets {date: \"AAAA-MM-JJ\", libelle, montant (float, négatif = dépense), categorie (optionnelle)}.\n- Convention : les catégories sont toujours en minuscules sans accents.\n- Piège : dans les tests, COMPTA_FICHIER doit être un chemin absolu.\n\nÉtat actuel (commit 877fc26, poussé) :\n- Commandes existantes : ajouter <date> <libelle> <montant>, lister, total, export.\n- Dernier ajout : `lister --mois AAAA-MM` filtre sur le préfixe de la date. Un mois invalide (ex. 2026-13) est refusé par argparse via mois_valide().\n- Les tests ajoutent 3 opérations (Courses -23.50 et Salaire 1500 en janvier 2026, Loyer -700 en février). Ils vérifient le total 776.50, l'export de 3 opérations, le filtre --mois, lister sans filtre et le refus d'un mois invalide.\n- Rien n'est en cours : aucun travail inachevé ni modification non commitée.\n\nProchaine tâche : [à compléter]\n```\n\nIl te reste à remplacer la dernière ligne par la prochaine demande.",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve."
+}
