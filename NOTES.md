@@ -75,6 +75,8 @@
 - Résultats honnêtes dans le README, même défavorables (skills = +30 % de coût, notes 2x plus à jour).
 
 ## Pièges
+- Test ciblé des règles : `python3 bench/rules_check.py --scenarios A,B,C,D` ; comparer à une ancienne version avec `git archive <commit> plugins/seshat skills-claude-ai/v4 | tar x -C /tmp/ancien` puis `--ancien /tmp/ancien --variants plugOld,v4old`.
+- Pendant une série, le hook Stop de la session demande de commiter les résultats qui s'écrivent : attendre la fin (attente au premier plan) plutôt que commiter à chaque tour.
 - Relancer analyze.py sur series-final, series-v3, series-mixed* donne car_resultats -1 sur quelques lignes : l'ancien nom (7 lettres) a été remplacé par seshat (6) dans les flux.jsonl. Garder les measurements.csv d'origine (colonne non publiée).
 - Données brutes (info.json, flux.jsonl) : ne jamais les modifier par un remplacement global (chemins et texte de passation sont mesurés).
 - Script de démarrage cloud (environnement Default) : installe Seshat à chaque session, vérifié dans une session neuve (règles chargées, seshat@seshat activé). Il installe Seshat pour l'utilisateur : run.py retire enabledPlugins de la config copiée (sinon « sans » aurait le plugin). Vérifier dans flux.jsonl (init, plugins) après avoir recréé CFG_BASE.
