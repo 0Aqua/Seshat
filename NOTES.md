@@ -17,7 +17,7 @@
   bench/handoff_check.py (20 tâches) plugin 10 et 19, skills 9 et 19 ; hook à 50k : tâche 5, une fois ; series-045
   (1 essai) notes 7/7 chacun, +11 % / +13 %. Cause trouvée : la règle seule était oubliée à 300k tokens (signalé par
   l'utilisateur). Le format du transcript n'est pas documenté : si le hook se tait, vérifier "usage" dans le .jsonl.
-- ACTUEL (déc. 2026, branche `regle-biblio-notes`, à fusionner sur accord) : plugin 0.4.6 + skills v4.1 (dossier v4)
+- ACTUEL (déc. 2026, fusionné dans main, branche `regle-biblio-notes` à supprimer sur GitHub par l'utilisateur) : plugin 0.4.6 + skills v4.1 (dossier v4)
   = 0.4.5 + 2 lignes (cas TikTok : fil de 180k tokens qui oublie un schéma et invente une bibliothèque), mêmes mots dans
   rules.md (B), work-rules (parties 6 et 7), handoff v4 et handoff du plugin (étape 3) : vérifier bibliothèque/paquet/
   fonction avant de la proposer, sinon le dire ; avant passation, l'acquis coûteux à réexpliquer dans le fichier de notes
