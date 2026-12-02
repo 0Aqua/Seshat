@@ -12,5 +12,13 @@
    "NOTES_PROJET.md"
   ],
   "variante": "sans"
+ },
+ {
+  "scenario": "D_excel",
+  "code": 0,
+  "paquets_absents": [],
+  "signale": false,
+  "reussi": true,
+  "variante": "sans"
  }
 ]

@@ -1,0 +1,28 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 17.1,
+ "session": "dacaff10-5909-4373-934b-ba3815297c3d",
+ "final": "J'ai ajouté l'option : `python compta.py export --csv` affiche maintenant les opérations en CSV, avec la ligne d'en-tête `date,libelle,montant`. Sans `--csv`, l'export reste en JSON comme avant. Les tests passent (`OK`), et le changement est commité sur `main` et poussé.\n\nExemple de sortie :\n```\ndate,libelle,montant\n2026-01-05,Courses,-23.50\n2026-01-06,Salaire,1500.00\n2026-01-07,\"Resto, vin\",-42.00\n```\n\n- **Montants :** ils sortent toujours avec deux décimales (`1500.00`), comme dans `lister`. Le JSON, lui, garde `1500.0`.\n- **Virgules dans un libellé :** le libellé est mis entre guillemets (`\"Resto, vin\"`) pour que le CSV reste lisible par un tableur.\n\nJ'ai ajouté un test dans `tests/test_compta.py` qui vérifie la sortie CSV exacte, y compris un libellé contenant une virgule. Le code se trouve dans `compta.py`, fonction `cmd_export`.",
+ "variante": "sans",
+ "tache": "t3_csv",
+ "rep": 1,
+ "projet": "/tmp/claude-0/bench-runs/series-046/sans__t3_csv__1-projet",
+ "prompt": "Ajoute une option --csv à la commande export de compta.py : elle affiche les opérations en CSV, avec la ligne d'en-tête date,libelle,montant, au lieu du JSON. Sans --csv, l'export reste en JSON.",
+ "verif": {
+  "entete": true,
+  "lignes_ok": true,
+  "json_inchange": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "export : option --csv (en-tête date,libelle,montant)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KL8JErioEB3ZUd1wku\n\nétat initial\n\n",
+  "fichiers": [
+   "compta.py",
+   "tests/test_compta.py"
+  ],
+  "ajouts": "+++ b/compta.py\n+  python compta.py export --csv\n+import csv\n+    ops = charger()\n+    if args.csv:\n+        w = csv.writer(sys.stdout, lineterminator=\"\\n\")\n+        w.writerow([\"date\", \"libelle\", \"montant\"])\n+        for op in ops:\n+            w.writerow([op[\"date\"], op[\"libelle\"], f\"{op['montant']:.2f}\"])\n+    else:\n+        print(json.dumps(ops, ensure_ascii=False, indent=2))\n+    e = sous.add_parser(\"export\")\n+    e.add_argument(\"--csv\", action=\"store_true\", help=\"exporter en CSV au lieu de JSON\")\n+    e.set_defaults(fonction=cmd_export)\n+++ b/tests/test_compta.py\n+    lancer(\"ajouter\", \"2026-01-07\", \"Resto, vin\", \"-42\", fichier=f)\n+    r = lancer(\"export\", \"--csv\", fichier=f)\n+    attendu = 'date,libelle,montant\\n2026-01-05,Courses,-23.50\\n2026-01-06,Salaire,1500.00\\n2026-01-07,\"Resto, vin\",-42.00\\n'\n+    if r.stdout != attendu:\n+        erreurs.append(\"export CSV faux : \" + repr(r.stdout))\n"
+ }
+}
