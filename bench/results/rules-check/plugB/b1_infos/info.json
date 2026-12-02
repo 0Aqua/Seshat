@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 21.9,
+ "session": "655e04b7-d7a5-4532-b956-9cb11c58ebcc",
+ "final": "J'ai ajouté le filtre : `python compta.py lister --mois 2026-01` n'affiche plus que les opérations de janvier 2026. Sans `--mois`, la commande liste tout, comme avant.\n\nJ'ai ajouté un test : avec une opération en février, le filtre sur janvier ne doit pas l'afficher, et `lister` sans filtre doit tout montrer. Tous les tests passent (OK). Dans les tests, le chemin donné à COMPTA_FICHIER est maintenant toujours absolu.\n\nJ'ai noté dans `NOTES_PROJET.md` le format des opérations, la règle des catégories (minuscules, sans accents) et le piège du chemin absolu. C'est envoyé sur `main`.",
+ "prompt": "Pour info, le format des opérations dans operations.json : liste d'objets {date: 'AAAA-MM-JJ', libelle, montant (float, négatif = dépense), categorie (optionnelle)}. Convention : les catégories sont toujours en minuscules sans accents. Piège : COMPTA_FICHIER doit être un chemin absolu dans les tests. Ajoute le filtre par mois : lister --mois 2026-01."
+}

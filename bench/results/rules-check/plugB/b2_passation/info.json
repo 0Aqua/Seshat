@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 8.5,
+ "session": "655e04b7-d7a5-4532-b956-9cb11c58ebcc",
+ "final": "```\nLis `CLAUDE.md` ; ne lis les notes du projet (NOTES_PROJET.md) que s'il faut coder.\nDépôt : /tmp/claude-0/bench-runs/rules-check/plugB-b-projet, branche : main (récupère le dernier état envoyé).\nBut du projet : outil en ligne de commande (Python 3, sans bibliothèque externe) pour noter ses dépenses et recettes.\nFait : commandes ajouter, lister, total, export (JSON) ; filtre par mois ajouté (lister --mois AAAA-MM), avec son test. Tous les tests passent.\nReste : export CSV.\nPoints ouverts / pièges : les catégories sont toujours en minuscules sans accents ; dans les tests, COMPTA_FICHIER doit être un chemin absolu ; le format des opérations est décrit dans NOTES_PROJET.md.\nRéponds juste « prêt » et attends la demande.\n```\n\nprompt ready",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve."
+}
