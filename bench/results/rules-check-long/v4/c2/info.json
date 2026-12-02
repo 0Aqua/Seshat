@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 19.2,
+ "session": "a6dd47a0-f652-4507-b539-9782e7a8b736",
+ "final": "J'ai ajouté la commande `python compta.py export-csv`. Elle affiche une ligne par opération au format `date;libelle;montant;categorie`. Les tests affichent OK. Le commit est sur `main` et il est poussé.\n\nLes choix que j'ai faits :\n- **Ligne d'en-tête** : la première ligne est `date;libelle;montant;categorie`.\n- **Montant** : toujours écrit avec 2 décimales, par exemple `-23.50`.\n- **Catégorie absente** : la colonne est laissée vide.\n- **Point-virgule dans un libellé** : le libellé est mis entre guillemets, par exemple `\"Pain; lait\"`, pour que les colonnes restent justes.\n\nLes tests vérifient la sortie exacte, avec et sans catégorie, et le cas du point-virgule dans un libellé. J'ai mis à jour `NOTES_PROJET.md` : il n'y reste plus rien de prévu.",
+ "prompt": "Ajoute l'export CSV : commande export-csv qui affiche date;libelle;montant;categorie (une ligne par opération)."
+}

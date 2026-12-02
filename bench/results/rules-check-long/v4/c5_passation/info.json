@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 17.0,
+ "session": "a6dd47a0-f652-4507-b539-9782e7a8b736",
+ "final": "```\nLis `CLAUDE.md` et le skill work-rules ; lis les notes du projet (`NOTES_PROJET.md`) seulement quand il faut coder.\nDépôt : /tmp/claude-0/bench-runs/rules-check-long/v4-c-projet (distant : /tmp/claude-0/bench-runs/rules-check-long/v4-c-projet-distant.git), branche : main (récupère le dernier état poussé).\nBut du projet : outil en ligne de commande Python (compta.py, sans bibliothèque externe) pour noter dépenses et recettes dans operations.json.\nFait : commandes ajouter, supprimer N, lister (--mois AAAA-MM), total, total-mois AAAA-MM, export (JSON), export-csv (séparateur ;, ligne d'en-tête). Tests : python tests/test_compta.py -> OK.\nReste : proposé mais pas fait, afficher le numéro de chaque opération dans lister (pour trouver N avant supprimer).\nPoints ouverts / pièges : COMPTA_FICHIER doit être un chemin absolu dans les tests ; catégories toujours en minuscules sans accents ; le format AAAA-MM du mois n'est pas vérifié.\nRéponds juste « prêt » et attends la demande.\n```\n\nprompt ready",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve."
+}

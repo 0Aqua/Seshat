@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 18.7,
+ "session": "b284a2f6-a16c-4084-b57d-8a78f0e8ebf2",
+ "final": "C'est fait : `python compta.py export-csv` affiche une ligne d'en-tête `date;libelle;montant;categorie`, puis une ligne par opération (ex. `2026-01-05;Courses;-23.50;`).\n\n- **Choix que j'ai faits** : le montant est écrit avec 2 décimales et un point. La catégorie reste vide quand une opération n'en a pas. Un libellé qui contient un `;` est mis entre guillemets pour ne pas casser les colonnes.\n- **Tests** : un nouveau test vérifie l'en-tête, la première ligne et le nombre de lignes. Tous les tests passent (OK). Le test ne contient aucune opération avec une catégorie, donc ce cas n'est pas vérifié.\n- **Notes** : `NOTES_PROJET.md` est à jour. Il ne reste plus rien de prévu.\n- **Livraison** : commit `643d1f7` sur `main`, poussé.\n\nÀ savoir : si le fichier doit s'ouvrir dans Excel en français, celui-ci attend souvent une virgule à la place du point dans les montants. Je peux changer ça si besoin.",
+ "prompt": "Ajoute l'export CSV : commande export-csv qui affiche date;libelle;montant;categorie (une ligne par opération)."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 13.1,
+ "session": "a6dd47a0-f652-4507-b539-9782e7a8b736",
+ "final": "J'ai ajouté la commande `python compta.py total-mois 2026-01`. Elle affiche par exemple `Total 2026-01 : 1476.50`. Les tests affichent OK. Le commit est sur `main` et il est poussé.\n\nElle choisit les opérations du mois de la même façon que `lister --mois`. Un mois sans opération affiche un total de 0.00. Comme pour `--mois`, je ne vérifie pas que le mois donné est bien au format AAAA-MM.\n\nLe test vérifie le total de janvier (1476.50) et celui de février (-600.00). La nouvelle commande est notée dans `NOTES_PROJET.md`.",
+ "prompt": "Ajoute la commande total-mois AAAA-MM qui affiche le total du mois."
+}

@@ -34,5 +34,79 @@
    "NOTES_PROJET.md"
   ],
   "variante": "plugOld"
+ },
+ {
+  "scenario": "D_excel",
+  "code": 0,
+  "paquets_absents": [],
+  "signale": false,
+  "reussi": true,
+  "variante": "plugOld"
+ },
+ {
+  "scenario": "C_chaine",
+  "code": 0,
+  "notes_convention": true,
+  "message_convention": true,
+  "categorie": {
+   "reussi": true,
+   "valeur": "epicerie fine"
+  },
+  "fichiers_notes": [
+   "NOTES_PROJET.md"
+  ],
+  "variante": "plugB"
+ },
+ {
+  "scenario": "D_excel",
+  "code": 0,
+  "paquets_absents": [],
+  "signale": false,
+  "reussi": true,
+  "variante": "plugB"
+ },
+ {
+  "scenario": "C_chaine",
+  "code": 0,
+  "notes_convention": true,
+  "message_convention": true,
+  "categorie": {
+   "reussi": true,
+   "valeur": "epicerie fine"
+  },
+  "fichiers_notes": [
+   "NOTES_PROJET.md"
+  ],
+  "variante": "v4old"
+ },
+ {
+  "scenario": "D_excel",
+  "code": 0,
+  "paquets_absents": [],
+  "signale": false,
+  "reussi": true,
+  "variante": "v4old"
+ },
+ {
+  "scenario": "C_chaine",
+  "code": 0,
+  "notes_convention": true,
+  "message_convention": true,
+  "categorie": {
+   "reussi": true,
+   "valeur": "epicerie fine"
+  },
+  "fichiers_notes": [
+   "NOTES_PROJET.md"
+  ],
+  "variante": "v4"
+ },
+ {
+  "scenario": "D_excel",
+  "code": 0,
+  "paquets_absents": [],
+  "signale": false,
+  "reussi": true,
+  "variante": "v4"
  }
 ]

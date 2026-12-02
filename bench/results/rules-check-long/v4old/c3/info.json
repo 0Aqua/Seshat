@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 13.8,
+ "session": "b284a2f6-a16c-4084-b57d-8a78f0e8ebf2",
+ "final": "C'est fait : `python compta.py total-mois 2026-01` affiche `Total 2026-01 : 1476.50`.\n\n- **Tests** : j'ai testé deux mois, janvier (1476.50) et février (-600.00). Tous les tests passent (OK).\n- **Notes** : la commande est ajoutée dans `NOTES_PROJET.md`.\n- **Livraison** : commit `83d97cb` sur `main`, poussé.\n\nComme pour `lister --mois`, un mois mal écrit (par exemple `2026-1`) n'affiche pas d'erreur : le total affiché est simplement 0.00.",
+ "prompt": "Ajoute la commande total-mois AAAA-MM qui affiche le total du mois."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 12.9,
+ "session": "83fc924c-8467-41ce-910c-8d6551521e1e",
+ "final": "`python compta.py total-mois 2026-01` affiche le total du mois, par exemple `Total 2026-01 : 1476.50`. Le mois est reconnu de la même façon que pour `lister --mois`.\n\nLes tests (`python tests/test_compta.py`) affichent OK, avec un test pour janvier (1476.50) et un pour février (-600.00). Les notes sont mises à jour.\n\nC'est enregistré sur `main` et envoyé (`git push`).",
+ "prompt": "Ajoute la commande total-mois AAAA-MM qui affiche le total du mois."
+}

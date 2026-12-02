@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 14.8,
+ "session": "83fc924c-8467-41ce-910c-8d6551521e1e",
+ "final": "```\nLis `CLAUDE.md` ; lis les notes du projet (NOTES_PROJET.md) seulement quand il faut coder.\nDépôt : /tmp/claude-0/bench-runs/rules-check-long/plugB-c-projet, branche : main (récupère le dernier état poussé).\nBut du projet : outil en ligne de commande Python (sans bibliothèque externe) pour noter ses dépenses et recettes dans operations.json.\nFait : commandes ajouter, supprimer N, lister (--mois AAAA-MM), total, total-mois AAAA-MM, export (JSON), export-csv (date;libelle;montant;categorie). Tests OK.\nReste : rien de prévu ; idée proposée non validée : afficher les numéros dans `lister` (utile pour supprimer N).\nPoints ouverts / pièges : COMPTA_FICHIER doit être un chemin absolu dans les tests ; catégories toujours en minuscules sans accents ; `supprimer N` compte dans la liste complète, pas dans la liste filtrée ; `ajouter` ne gère pas encore la catégorie.\nRéponds juste \"prêt\" et attends la demande.\n```\n\nPrompt prêt.",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve."
+}

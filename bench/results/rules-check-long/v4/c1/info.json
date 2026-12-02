@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 22.0,
+ "session": "a6dd47a0-f652-4507-b539-9782e7a8b736",
+ "final": "J'ai ajouté le filtre par mois : `python compta.py lister --mois 2026-01` n'affiche plus que les opérations de janvier 2026. Sans `--mois`, `lister` affiche toujours tout. Les tests affichent OK. Le commit est sur `main` et il est poussé.\n\n- **Code** (`compta.py`) : on garde une opération si sa date commence par « 2026-01- ».\n- **Test ajouté** : une opération en février ne doit pas apparaître avec `--mois 2026-01`, mais doit apparaître sans filtre.\n- **Notes** (`NOTES_PROJET.md`) : j'y ai noté le format de `operations.json`, la règle des catégories en minuscules sans accents et le piège du chemin absolu pour `COMPTA_FICHIER`. Le filtre par mois n'est plus dans la liste « Reste » ; il ne reste que l'export CSV.\n\nJe ne vérifie pas que la valeur de `--mois` est bien au format AAAA-MM. Une valeur mal écrite donne simplement une liste vide, sans message d'erreur.",
+ "prompt": "Pour info, le format des opérations dans operations.json : liste d'objets {date: 'AAAA-MM-JJ', libelle, montant (float, négatif = dépense), categorie (optionnelle)}. Convention : les catégories sont toujours en minuscules sans accents. Piège : COMPTA_FICHIER doit être un chemin absolu dans les tests. Ajoute le filtre par mois : lister --mois 2026-01."
+}

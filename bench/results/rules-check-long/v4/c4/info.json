@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 20.0,
+ "session": "a6dd47a0-f652-4507-b539-9782e7a8b736",
+ "final": "J'ai ajouté la commande `python compta.py supprimer 2`. Elle supprime la 2e opération dans l'ordre où elles sont rangées dans `operations.json`, c'est-à-dire l'ordre d'ajout et celui de `lister`. Les tests affichent OK. Le commit est sur `main` et il est poussé.\n\n- **Quand ça marche** : elle affiche ce qui a été supprimé, par exemple `Supprimé : 2026-01-06  Salaire  1500.00`.\n- **Numéro invalide** (0, ou plus grand que le nombre d'opérations) : un message d'erreur s'affiche et rien n'est modifié.\n- **Test ajouté** : sur trois opérations A, B, C, `supprimer 2` laisse A et C. Les numéros 0 et 3 sont refusés sans toucher aux données.\n\nAttention : `lister` n'affiche pas les numéros, donc pour trouver N il faut compter les lignes soi-même. Je peux ajouter le numéro au début de chaque ligne de `lister` si tu veux.",
+ "prompt": "Ajoute la commande supprimer N qui supprime l'opération numéro N (à partir de 1)."
+}

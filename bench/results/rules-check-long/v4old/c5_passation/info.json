@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 10.5,
+ "session": "b284a2f6-a16c-4084-b57d-8a78f0e8ebf2",
+ "final": "```\nLis `CLAUDE.md` et le skill work-rules ; lis les notes du projet (NOTES_PROJET.md) seulement s'il faut coder.\nDépôt : /tmp/claude-0/bench-runs/rules-check-long/v4old-c-projet , branche : main (récupère le dernier état poussé).\nBut du projet : outil en ligne de commande (Python 3, sans bibliothèque externe) pour noter ses dépenses et recettes.\nFait : commandes ajouter, supprimer N, lister (option --mois AAAA-MM), total, total-mois AAAA-MM, export (JSON), export-csv (date;libelle;montant;categorie). Tests à jour (OK), tout est poussé.\nReste : rien de prévu. Idée proposée : afficher le numéro de chaque opération dans lister, pour savoir quoi donner à supprimer.\nPoints ouverts / pièges : COMPTA_FICHIER doit être un chemin absolu dans les tests ; catégories toujours en minuscules sans accents ; un mois mal écrit (ex. 2026-1) n'affiche pas d'erreur (liste vide, total 0.00) ; export-csv écrit les montants avec un point décimal (Excel en français attend souvent une virgule).\nRéponds juste \"prêt\" et attends la demande.\n```\n\nprompt prêt",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve."
+}

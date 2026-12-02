@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 23.8,
+ "session": "b284a2f6-a16c-4084-b57d-8a78f0e8ebf2",
+ "final": "C'est fait : `python compta.py lister --mois 2026-01` n'affiche plus que les opérations de janvier 2026. Sans l'option, `lister` affiche tout, comme avant.\n\n- **Tests** : j'ai ajouté une opération de février et vérifié que `--mois 2026-01` la laisse de côté. Tous les tests passent (OK).\n- **Notes** : j'ai noté dans `NOTES_PROJET.md` le format des opérations, la règle des catégories (minuscules, sans accents) et le fait que COMPTA_FICHIER doit être un chemin absolu. J'ai aussi retiré le filtre par mois de la liste « Reste » : il n'y reste que l'export CSV.\n- **Livraison** : commit `b32403d` sur `main`, poussé.\n\nUne valeur mal écrite (par exemple `2026-1`) n'est pas refusée : la liste s'affiche simplement vide.",
+ "prompt": "Pour info, le format des opérations dans operations.json : liste d'objets {date: 'AAAA-MM-JJ', libelle, montant (float, négatif = dépense), categorie (optionnelle)}. Convention : les catégories sont toujours en minuscules sans accents. Piège : COMPTA_FICHIER doit être un chemin absolu dans les tests. Ajoute le filtre par mois : lister --mois 2026-01."
+}

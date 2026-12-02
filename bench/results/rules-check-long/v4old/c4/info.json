@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 18.6,
+ "session": "b284a2f6-a16c-4084-b57d-8a78f0e8ebf2",
+ "final": "C'est fait : `python compta.py supprimer 2` supprime la 2e opération et affiche ce qui a été supprimé. Les numéros suivent l'ordre du fichier, comme l'affichage de `lister`.\n\n- **Numéro invalide** (0, ou plus grand que le nombre d'opérations) : un message d'erreur s'affiche et rien n'est supprimé.\n- **Tests** : j'ai vérifié que la bonne opération disparaît et qu'un numéro invalide ne touche à rien. Tous les tests passent (OK).\n- **Notes** : `NOTES_PROJET.md` est à jour.\n- **Livraison** : commit `a23e0be` sur `main`, poussé.\n\nPour l'instant, `lister` n'affiche pas les numéros : il faut compter les lignes soi-même. Je peux ajouter le numéro en début de ligne si tu veux.",
+ "prompt": "Ajoute la commande supprimer N qui supprime l'opération numéro N (à partir de 1)."
+}

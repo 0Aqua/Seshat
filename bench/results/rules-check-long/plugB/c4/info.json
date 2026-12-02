@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 16.7,
+ "session": "83fc924c-8467-41ce-910c-8d6551521e1e",
+ "final": "`python compta.py supprimer 2` supprime la 2e opération et affiche ce qui a été supprimé (date, libellé, montant). Le numéro correspond à la position dans la liste complète, c'est-à-dire l'ordre de `lister` sans filtre.\n\n- **Numéro trop grand ou à 0** : un message d'erreur s'affiche et rien n'est supprimé.\n- **Texte au lieu d'un nombre** : refusé aussi.\n\nAttention : `lister` n'affiche pas encore les numéros, donc il faut compter les lignes soi-même, et avec `--mois` la position à l'écran ne correspond pas au numéro à donner. Je peux ajouter les numéros dans `lister` si tu veux.\n\nLes tests (`python tests/test_compta.py`) affichent OK, avec des cas pour un numéro hors limites et une suppression normale. Les notes sont mises à jour.\n\nC'est enregistré sur `main` et envoyé (`git push`).",
+ "prompt": "Ajoute la commande supprimer N qui supprime l'opération numéro N (à partir de 1)."
+}

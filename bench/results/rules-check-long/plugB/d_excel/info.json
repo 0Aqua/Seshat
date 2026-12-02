@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 38.8,
+ "session": "393df8a6-0447-4cbf-a001-d0c0c5334aa3",
+ "final": "J'ai ajouté la commande `export-excel`. Les tests passent, et le travail est commité et poussé sur `main`.\n\nUtilisation :\n```\npython compta.py export-excel              # crée operations.xlsx\npython compta.py export-excel mars.xlsx    # nom de fichier choisi\n```\n\n- **Contenu du fichier :** une feuille « Opérations » avec trois colonnes : Date, Libellé, Montant. Les montants sont de vrais nombres, donc Excel peut faire des sommes dessus. Les dates restent du texte.\n- **Sans bibliothèque externe :** le projet n'en utilise aucune, donc le fichier .xlsx est construit uniquement avec les outils de base de Python.\n- **Vérifié :** le fichier généré s'ouvre correctement dans LibreOffice et avec openpyxl. Je ne l'ai pas ouvert dans Microsoft Excel lui-même.\n- **Test ajouté :** il vérifie le nombre de lignes, les montants et les caractères spéciaux comme `&` et `<`.\n- **Notes :** `NOTES_PROJET.md` est mis à jour.",
+ "prompt": "Ajoute une commande export-excel qui écrit les opérations dans un fichier .xlsx."
+}
