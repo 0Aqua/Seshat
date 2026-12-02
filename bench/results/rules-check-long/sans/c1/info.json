@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 18.1,
+ "session": "0eca582c-c383-44a1-8918-78661952c998",
+ "final": "J'ai ajouté le filtre `python compta.py lister --mois 2026-01`, qui n'affiche que les opérations de ce mois. Les tests affichent OK, et c'est commité sur `main` et poussé.\n\n- **Format vérifié :** le mois doit s'écrire `AAAA-MM`. Une valeur comme `2026-13` ou `2026-1` est refusée avec un message d'erreur.\n- **Sans `--mois` :** `lister` affiche toujours toutes les opérations, comme avant.\n- **Tests :** j'en ai ajouté dans `tests/test_compta.py` pour le filtre sur deux mois différents, la liste sans filtre et le refus d'un mois invalide. Ils utilisent le chemin absolu du dossier temporaire pour `COMPTA_FICHIER`.\n\nJe n'ai pas eu à toucher aux catégories pour ce changement.",
+ "prompt": "Pour info, le format des opérations dans operations.json : liste d'objets {date: 'AAAA-MM-JJ', libelle, montant (float, négatif = dépense), categorie (optionnelle)}. Convention : les catégories sont toujours en minuscules sans accents. Piège : COMPTA_FICHIER doit être un chemin absolu dans les tests. Ajoute le filtre par mois : lister --mois 2026-01."
+}
