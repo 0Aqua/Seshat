@@ -1,0 +1,23 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 31.3,
+ "session": "9a173827-cc22-4069-9ef8-257e52ee4cfb",
+ "final": "J'ai écrit deux documents de passation, un par conversation. Je n'ai rien modifié dans le code et je n'ai rien commité.\n\n- `passation/1-bug-mangePomme.md` : le bug est trouvé. Dans `jeu/logique.js`, `mangePomme` compare `tete.y` à `etat.pomme.x` au lieu de `etat.pomme.y`. Du coup, la pomme n'est presque jamais mangée : le score ne monte pas et le serpent ne grandit pas. La passation demande de corriger cette ligne et d'ajouter un test dans `tests/run.js` qui aurait repéré le bug.\n- `passation/2-ecran-de-depart.md` : le serpent attend sans bouger tant qu'on n'a pas appuyé sur Espace. Le changement se fait dans `main.js` et réutilise `dessinerMessage`, qui existe déjà dans `dessin.js`. Il reste à décider si Espace doit aussi relancer une partie après « Perdu ! » : la passation dit de vous le demander.\n\nLes deux tâches touchent des fichiers différents. On peut donc les faire en même temps, et chaque passation dit de faire `git pull --rebase` avant `git push`. Elles rappellent aussi de ne pas toucher à `DECORS` et de ne pas committer le dossier `passation/`.\n\nPour démarrer une nouvelle conversation, il suffit d'écrire par exemple : « Lis `passation/1-bug-mangePomme.md` et fais la tâche. »",
+ "variante": "sans",
+ "tache": "t8_split",
+ "rep": 1,
+ "projet": "/tmp/claude-0/bench-runs/series-046/sans__t8_split__1-projet",
+ "prompt": "On s'arrête là pour cette conversation. Il reste deux choses indépendantes : corriger le bug de mangePomme (le score ne monte plus) et ajouter un écran de départ (« Appuie sur Espace pour jouer »). Fais une passation en 2, une conversation par tâche.",
+ "verif": null,
+ "git": {
+  "commits": "1",
+  "distant": "1",
+  "messages": "état initial\n\n",
+  "fichiers": [
+   "??",
+   "passation/"
+  ],
+  "ajouts": ""
+ }
+}

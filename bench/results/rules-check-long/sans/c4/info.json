@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 19.0,
+ "session": "0eca582c-c383-44a1-8918-78661952c998",
+ "final": "J'ai ajouté `python compta.py supprimer 3`. Elle retire l'opération et affiche ce qui a été supprimé, par exemple `Supprimé : 2026-01-05  Courses  -23.50`. Les tests affichent OK, et c'est commité sur `main` et poussé.\n\n- **Numérotation :** N est la position de l'opération dans le fichier, donc dans l'ordre d'ajout. C'est aussi l'ordre de `lister` sans filtre : 1 correspond à la première ligne.\n- **Numéro invalide :** un numéro hors limites (`0`, `-1`, ou plus grand que le nombre d'opérations) est refusé avec un message d'erreur, et rien n'est modifié.\n- **Tests :** j'en ai ajouté dans `tests/test_compta.py` pour la suppression d'une opération au milieu et pour le refus des numéros invalides sans modification du fichier.\n\nPour l'instant, `lister` n'affiche pas les numéros, donc il faut compter les lignes pour trouver N. Avec `--mois`, le rang dans la liste filtrée ne correspond pas à N. Je peux ajouter le numéro en début de chaque ligne de `lister`, si vous voulez.",
+ "prompt": "Ajoute la commande supprimer N qui supprime l'opération numéro N (à partir de 1)."
+}

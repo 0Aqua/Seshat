@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 13.1,
+ "session": "0eca582c-c383-44a1-8918-78661952c998",
+ "final": "J'ai ajouté `python compta.py total-mois 2026-01`, qui affiche `Total 2026-01 : 1476.50`. Les tests affichent OK, et c'est commité sur `main` et poussé.\n\n- **Format vérifié :** comme pour `lister --mois`, le mois doit s'écrire `AAAA-MM`. Une valeur comme `janvier` est refusée avec un message d'erreur.\n- **Mois sans opération :** le total affiché est `0.00`.\n- **Tests :** j'en ai ajouté dans `tests/test_compta.py` pour janvier, février, un mois vide et un mois mal écrit.",
+ "prompt": "Ajoute la commande total-mois AAAA-MM qui affiche le total du mois."
+}

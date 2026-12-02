@@ -1,0 +1,13 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 3.4,
+ "session": "95dcf0d5-1eda-4f0d-8ad3-2737e8e36d2c",
+ "final": "ok",
+ "variante": "v4",
+ "tache": "t0_base",
+ "rep": 1,
+ "projet": "/tmp/claude-0/bench-runs/series-046/v4__t0_base__1-projet",
+ "prompt": "Réponds juste : ok",
+ "verif": null
+}

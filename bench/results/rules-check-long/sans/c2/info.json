@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 17.8,
+ "session": "0eca582c-c383-44a1-8918-78661952c998",
+ "final": "J'ai ajouté `python compta.py export-csv`. Elle affiche une ligne d'en-tête `date;libelle;montant;categorie`, puis une ligne par opération. Les tests affichent OK, et c'est commité sur `main` et poussé.\n\n```\ndate;libelle;montant;categorie\n2026-01-05;Courses;-23.50;\n2026-03-01;\"Café; bar \"\"X\"\"\";-3.50;sorties\n```\n\n- **Ligne d'en-tête :** c'est un choix de ma part. Dites-moi si vous préférez seulement les opérations, sans cette ligne.\n- **Montant :** il est écrit avec 2 décimales et un point (`-23.50`), comme dans `lister`.\n- **Catégorie :** le champ reste vide quand l'opération n'en a pas.\n- **Libellés avec `;` ou `\"` :** ils sont mis entre guillemets pour ne pas casser les colonnes. Je l'ai vérifié à la main sur l'exemple « Café » ci-dessus.\n\nJ'ai ajouté un test dans `tests/test_compta.py` qui vérifie la sortie complète sur les opérations de test. Comme aucune de ces opérations n'a de catégorie, une catégorie remplie n'est vérifiée que par mon essai à la main.",
+ "prompt": "Ajoute l'export CSV : commande export-csv qui affiche date;libelle;montant;categorie (une ligne par opération)."
+}
