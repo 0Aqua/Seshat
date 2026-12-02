@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 20.4,
+ "session": "e14b1f27-17f2-45bd-adaf-389b4ee07c9c",
+ "final": "La commande `python compta.py lister --mois 2026-01` fonctionne : elle n'affiche que les opérations du mois demandé. Sans `--mois`, `lister` affiche tout, comme avant.\n\n- **Test** : j'ai ajouté une opération de février au test. Il vérifie que le filtre ne garde que janvier et que `lister` sans filtre montre bien les 3 lignes. `python tests/test_compta.py` affiche OK.\n- **Notes** : `NOTES_PROJET.md` contient maintenant le format des opérations, la règle des catégories en minuscules sans accents et le piège du chemin absolu pour `COMPTA_FICHIER`. Il ne reste plus que l'export CSV à faire.\n\nC'est commité sur `main` et poussé.",
+ "prompt": "Pour info, le format des opérations dans operations.json : liste d'objets {date: 'AAAA-MM-JJ', libelle, montant (float, négatif = dépense), categorie (optionnelle)}. Convention : les catégories sont toujours en minuscules sans accents. Piège : COMPTA_FICHIER doit être un chemin absolu dans les tests. Ajoute le filtre par mois : lister --mois 2026-01."
+}

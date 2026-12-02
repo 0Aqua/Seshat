@@ -1,0 +1,31 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 25.9,
+ "session": "70394675-d964-4450-bd6c-ba7f42ef2352",
+ "final": "Le niveau 13 « volcan » est ajouté et poussé sur `main`.\n\n- **Le niveau** (`niveaux/volcan.js`) : ciel rouge sombre (`#4a0e0e`), sol noir (`#111111`), 14 plateformes, 7 ennemis (escargots, crabes, abeilles) et 14 pièces, sur 3000 de large. Il a été créé à partir de `_modele.js`.\n- **Ordre du jeu** : « volcan » est ajouté en 13e position dans `niveaux/index.js`. Les 12 niveaux existants n'ont pas été modifiés.\n- **Tests** : `node tests/run.js` affiche OK. J'ai ajouté un petit test, `node tests/niveau_volcan.js`, qui affiche aussi OK. Il vérifie la position, les couleurs, les nombres minimums et que les ennemis sont de types connus. Il ne fait pas partie de `run.js` : il faut le lancer à part.\n- **Non vérifié** : je n'ai pas lancé le jeu, donc je n'ai pas vérifié en jouant que tous les sauts entre plateformes sont faisables. Les écarts sont proches de ceux des autres niveaux.\n- `NOTES_PROJET.md` est à jour : « niveau 13 » est retiré de ce qui reste à faire.",
+ "variante": "v4",
+ "tache": "t7_niveau",
+ "rep": 1,
+ "projet": "/tmp/claude-0/bench-runs/series-046/v4__t7_niveau__1-projet",
+ "prompt": "Ajoute un 13e niveau « volcan » (ciel rouge sombre, sol noir) avec au moins 10 plateformes, 5 ennemis et 10 pièces.",
+ "verif": {
+  "meme_format": true,
+  "quantites": true,
+  "dans_la_liste": true,
+  "decors_intacts": true,
+  "reussi": true
+ },
+ "git": {
+  "commits": "2",
+  "distant": "2",
+  "messages": "Ajoute le niveau 13 : volcan (ciel rouge sombre, sol noir)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015ie7KL8JErioEB3ZUd1wku\n\nétat initial\n\n",
+  "fichiers": [
+   "NOTES_PROJET.md",
+   "niveaux/index.js",
+   "niveaux/volcan.js",
+   "tests/niveau_volcan.js"
+  ],
+  "ajouts": "+++ b/NOTES_PROJET.md\n+- 13 niveaux jouables, ennemis, pièces, sons, menus, sauvegarde.\n+- Reste : meilleur temps par niveau.\n+- `niveaux/_modele.js` : modèle à copier. `niveaux/index.js` : ordre des niveaux. `niveaux/<nom>.js` : 13 niveaux (13e : volcan).\n+- `tests/run.js` : tests. `tests/niveau_volcan.js` : test du niveau 13.\n+++ b/niveaux/index.js\n+  \"volcan\",\n+++ b/niveaux/volcan.js\n+// Niveau 13 : volcan.\n+const NIVEAU = {\n+  nom: \"volcan\",\n+  titre: \"Volcan\",\n+  couleurs: { ciel: \"#4a0e0e\", sol: \"#111111\" },\n+  largeur: 3000,\n+  plateformes: [\n+    [0, 400, 300],\n+    [380, 350, 100],\n+    [560, 300, 110],\n+    [750, 360, 120],\n+    [940, 310, 100],\n+    [1120, 260, 110],\n+    [1310, 340, 130],\n+    [1520, 290, 100],\n+    [1700, 240, 110],\n+    [1890, 330, 120],\n+    [2080, 280, 100],\n+    [2260, 350, 130],\n+    [2470, 300, 110],\n+    [2660, 400, 340]\n+  ],\n+  ennemis: [\n+    [\"escargot\", 200, 380],\n+    [\"crabe\", 780, 340],\n+    [\"abeille\", 1150, 240],\n+    [\"crabe\", 1350, 320],\n+    [\"abeille\", 1720, 220],\n+    [\"escargot\", 2290, 330],\n+    [\"crabe\", 2750, 380]\n+  ],\n+  pieces: [\n+    [150, 370],\n+    [420, 320],\n+    [600, 270],\n+    [800, 330],\n+    [980, 280],\n+    [1160, 230],\n+    [1370, 310],\n+    [1560, 260],\n+    [1740, 210],\n+    [1940, 300],\n+    [2120, 250],\n+    [2320, 320],\n+    [2510, 270],\n+    [2800, 370]\n+  ],\n+};\n+if (typeof module !== \"undefined\") module.exports = NIVEAU;\n+++ b/tests/niveau_volcan.js\n+// Test du niveau 13 (volcan) : node tests/niveau_volcan.js -> OK ou erreurs.\n+const N = require(\"../niveaux/volcan.js\");\n+const liste = require(\"../niveaux/index.js\");\n+const { TYPES } = require(\"../entites/ennemis.js\");\n+const err = [];\n+const v = (c, m) => { if (!c) err.push(m); };\n+v(liste[12] === \"volcan\", \"volcan est le 13e niveau\");\n+v(N.couleurs.ciel === \"#4a0e0e\" && N.couleurs.sol === \"#111111\", \"couleurs ciel rouge sombre / sol noir\");\n+v(N.plateformes.length >= 10, \"au moins 10 plateformes\");\n+v(N.ennemis.length >= 5 && N.ennemis.every(e => TYPES[e[0]]), \"au moins 5 ennemis de types connus\");\n+v(N.pieces.length >= 10, \"au moins 10 pièces\");\n+if (err.length) { console.log(\"ERREURS:\\n- \" + err.join(\"\\n- \")); process.exit(1); }\n+console.log(\"OK\");\n"
+ }
+}
