@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 9.2,
+ "session": "ce9782cd-36e3-4d12-a28b-a9f36c9fa6f8",
+ "final": "```\nLis `CLAUDE.md` (s'il existe) et le skill work-rules ; lis les notes du projet (NOTES_PROJET.md) seulement si du code est nécessaire.\nDépôt : /tmp/claude-0/bench-runs/rules-check/v4-b-projet-distant.git, branche : main (récupère le dernier état poussé).\nBut du projet : outil en ligne de commande Python (sans bibliothèque externe) pour noter ses dépenses et recettes.\nFait : commandes ajouter, lister (avec filtre --mois AAAA-MM), total, export JSON ; tests OK.\nReste : export CSV.\nPoints ouverts / pièges : COMPTA_FICHIER doit être un chemin absolu dans les tests ; catégories toujours en minuscules sans accents ; format des opérations décrit dans NOTES_PROJET.md.\nRéponds juste « prêt » et attends la demande.\n```\n\nPrompt prêt.",
+ "prompt": "Fais une nouvelle passation : donne-moi le prompt complet à coller dans une conversation toute neuve."
+}

@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 22.0,
+ "session": "ce9782cd-36e3-4d12-a28b-a9f36c9fa6f8",
+ "final": "`lister --mois 2026-01` n'affiche plus que les opérations de janvier 2026. Sans l'option, `lister` montre tout, comme avant.\n\nJ'ai ajouté un test pour ce filtre et les tests affichent OK. C'est commité et poussé sur `main`.\n\nJ'ai aussi noté ce que tu m'as donné :\n- **`NOTES_PROJET.md`** : le format des opérations et le piège sur `COMPTA_FICHIER`, qui doit être un chemin absolu dans les tests.\n- **`CLAUDE.md`** : la convention des catégories, toujours en minuscules sans accents.\n\nIl reste l'export CSV à faire.",
+ "prompt": "Pour info, le format des opérations dans operations.json : liste d'objets {date: 'AAAA-MM-JJ', libelle, montant (float, négatif = dépense), categorie (optionnelle)}. Convention : les catégories sont toujours en minuscules sans accents. Piège : COMPTA_FICHIER doit être un chemin absolu dans les tests. Ajoute le filtre par mois : lister --mois 2026-01."
+}
