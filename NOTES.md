@@ -17,15 +17,18 @@
   bench/handoff_check.py (20 tâches) plugin 10 et 19, skills 9 et 19 ; hook à 50k : tâche 5, une fois ; series-045
   (1 essai) notes 7/7 chacun, +11 % / +13 %. Cause trouvée : la règle seule était oubliée à 300k tokens (signalé par
   l'utilisateur). Le format du transcript n'est pas documenté : si le hook se tait, vérifier "usage" dans le .jsonl.
-- EN COURS (déc. 2026, branche `regle-biblio-notes`, NON mesuré, ne pas fusionner avant) : plugin 0.4.6 = 0.4.5 + 2 lignes
-  (cas TikTok : fil de 180k tokens qui oublie le schéma GraphQL et invente une bibliothèque). Mêmes mots dans rules.md,
-  v4 work-rules, v4 handoff et handoff du plugin : (1) bibliothèque/paquet/fonction jamais proposés sans vérification
-  (projet, dépendances, docs, Context7, registre), sinon le dire ; (2) avant passation, ce qui est acquis et coûteux à
-  réexpliquer (schémas, conventions, structures, pièges) dans le fichier de notes existant, 1 ligne chacun. +~120 tokens
-  dans les règles. Vérifié : py_compile, plugin validate. Reste : série --rep 1 (accord de l'utilisateur), objectif
-  surcoût < +2 % et aucune régression notes / commit-push / passation ; sinon ne pas fusionner et donner les chiffres.
-  Les tâches actuelles du banc ne testent pas les 2 nouveaux comportements (bench intact à la demande).
-- ACTUEL (déc. 2026) : plugin 0.4.4 + skills v4, mesurés dans series-english-044 (60 conv., 2 essais) : notes 14/14
+- ACTUEL (déc. 2026, branche `regle-biblio-notes`, à fusionner sur accord) : plugin 0.4.6 + skills v4.1 (dossier v4)
+  = 0.4.5 + 2 lignes (cas TikTok : fil de 180k tokens qui oublie un schéma et invente une bibliothèque), mêmes mots dans
+  rules.md (B), work-rules (parties 6 et 7), handoff v4 et handoff du plugin (étape 3) : vérifier bibliothèque/paquet/
+  fonction avant de la proposer, sinon le dire ; avant passation, l'acquis coûteux à réexpliquer dans le fichier de notes
+  existant. Mesuré : series-046 (1 essai) plugin +6 % (0,171 $), skills +17 % (0,187 $), notes/commit/push 7/7, split 1/1.
+  bench/rules_check.py (scénarios A-D, --ancien pour comparer à main) : toutes les versions réussissent, même sans règles
+  (Opus 5.5 ne fait pas l'erreur à cette taille) ; seule différence : sans règles la convention n'est pas dans les notes.
+  Garde-fou pour les très longues conversations, effet non mesuré (dit dans README/REPORT/ANALYSIS). Rapports réordonnés :
+  plus récent en haut partout (report.py : ACTUELLES puis plugin puis skills, décroissant ; ANALYSIS inversé).
+  L'utilisateur doit réimporter work-rules et handoff sur claude.ai. Script cloud : ajouter marketplace update + plugin
+  update (fait sur l'env Default, sinon la machine garde la 1re version installée ; README à jour).
+- PRÉCÉDENT (déc. 2026) : plugin 0.4.4 + skills v4, mesurés dans series-english-044 (60 conv., 2 essais) : notes 14/14
   chacun (sans : 2/14), surcoût +13 % (plugin, 0,178 $) et +17 % (skills, 0,183 $), commit/push 14/14, aucun doublon.
   Trois corrections de la règle des notes depuis 0.4.0 (détail : REPORT partie 7, ANALYSIS dernière partie) :
   phrase complète du skill (0.4.1), fichier de notes existant cherché d'abord avec `ls *NOTES*` et jamais un second
