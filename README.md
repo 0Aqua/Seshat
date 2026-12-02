@@ -53,9 +53,14 @@ Each session starts on a fresh machine. For one project, add a `.claude/settings
 For every session of an environment, put these two lines in its setup script instead:
 
 ```
-claude plugin marketplace add 0Aqua/seshat
-claude plugin install seshat@seshat
+claude plugin marketplace add 0Aqua/seshat || true
+claude plugin marketplace update seshat || true
+claude plugin install seshat@seshat || true
+claude plugin update seshat@seshat --scope user || true
 ```
+
+The two `update` lines matter when the environment keeps its machine between sessions: without them, it stays on the
+version first installed.
 
 </details>
 
@@ -73,18 +78,20 @@ given (checked: never opened over 8 conversations with the plugin, always opened
 
 ## How it works
 
-At the start of every conversation, the plugin gives Claude a short rules text (about 3,700 characters), without any
+At the start of every conversation, the plugin gives Claude a short rules text (about 4,200 characters), without any
 extra reading step.
 
 | Area | Rules |
 |---|---|
 | Communication | the user's language, plain and short, no emoji, a question only when truly blocked |
 | Saving | targeted search in big files, no subagents, screenshots only for a visual change |
-| Before coding | read `CLAUDE.md`, finished parts untouchable, references followed exactly |
+| Before coding | read `CLAUDE.md`, finished parts untouchable, references followed exactly, a library or function used only once checked to exist |
 | Verification | tests run, real cause of a bug, exact account of what is tested or not |
 | Delivery | commit and push, project notes up to date, never force-push |
 
-The **handoff** closes a conversation cleanly (tests, notes, commit, push) and prepares the next one:
+The **handoff** closes a conversation cleanly (tests, notes, commit, push) and prepares the next one. Before it,
+Claude writes in the existing notes file what the conversation learned and would be costly to explain again (data
+schemas, conventions, pitfalls), one line each, and the resume message points to these notes:
 
 | Command | Effect |
 |---|---|
