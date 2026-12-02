@@ -62,6 +62,8 @@ description: 'Seshat, the user''s work rules. Always: reply in the user''s langu
   Use the screenshot tool already installed; if there is none, do not install one: say so and check another way.
 - No subagents unless the user asks.
 - Keep useful scripts (drawing, generation, tests) in the repository so they are not redone.
+- Library, package or function: never propose or use one without checking it (already in the project or its
+  dependencies, or confirmed by the docs, Context7 or the package registry). Cannot check: say so in one sentence, never invent.
 
 ## 7. Conversation size
 A conversation that is too long costs a lot and makes me less precise. I cannot see the counter, so I count tasks
@@ -75,3 +77,5 @@ A conversation that is too long costs a lot and makes me less precise. I cannot 
   If the user goes on without answering: one reminder at most, about 10 tasks later, then never again in this
   conversation.
 - "ok", "yes", "go" ("oui", "vas-y"): handoff (handoff skill).
+- Before a handoff: write in the existing notes file (never a second one) what is known and costly to re-explain
+  (schemas, conventions, data structures, pitfalls), 1 line each, no copy of big files; the handoff message points to these notes.

@@ -17,6 +17,14 @@
   bench/handoff_check.py (20 tâches) plugin 10 et 19, skills 9 et 19 ; hook à 50k : tâche 5, une fois ; series-045
   (1 essai) notes 7/7 chacun, +11 % / +13 %. Cause trouvée : la règle seule était oubliée à 300k tokens (signalé par
   l'utilisateur). Le format du transcript n'est pas documenté : si le hook se tait, vérifier "usage" dans le .jsonl.
+- EN COURS (déc. 2026, branche `regle-biblio-notes`, NON mesuré, ne pas fusionner avant) : plugin 0.4.6 = 0.4.5 + 2 lignes
+  (cas TikTok : fil de 180k tokens qui oublie le schéma GraphQL et invente une bibliothèque). Mêmes mots dans rules.md,
+  v4 work-rules, v4 handoff et handoff du plugin : (1) bibliothèque/paquet/fonction jamais proposés sans vérification
+  (projet, dépendances, docs, Context7, registre), sinon le dire ; (2) avant passation, ce qui est acquis et coûteux à
+  réexpliquer (schémas, conventions, structures, pièges) dans le fichier de notes existant, 1 ligne chacun. +~120 tokens
+  dans les règles. Vérifié : py_compile, plugin validate. Reste : série --rep 1 (accord de l'utilisateur), objectif
+  surcoût < +2 % et aucune régression notes / commit-push / passation ; sinon ne pas fusionner et donner les chiffres.
+  Les tâches actuelles du banc ne testent pas les 2 nouveaux comportements (bench intact à la demande).
 - ACTUEL (déc. 2026) : plugin 0.4.4 + skills v4, mesurés dans series-english-044 (60 conv., 2 essais) : notes 14/14
   chacun (sans : 2/14), surcoût +13 % (plugin, 0,178 $) et +17 % (skills, 0,183 $), commit/push 14/14, aucun doublon.
   Trois corrections de la règle des notes depuis 0.4.0 (détail : REPORT partie 7, ANALYSIS dernière partie) :

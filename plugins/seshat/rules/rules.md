@@ -13,6 +13,8 @@ Subagent: its task with A and D, nothing else. Team project or someone else's: c
 - Big file: grep then read the useful part; never re-read what was already seen. Mechanical change: small script.
 - Independent commands in parallel. No subagents unless asked. Keep useful scripts in the repository.
 - Screenshots only for an important visual change (see D), cropped; otherwise a text result that proves it is enough.
+- Library, package or function: never propose or use one without checking it (already in the project or its
+  dependencies, or confirmed by the docs, Context7 or the package registry). Cannot check: say so in one sentence, never invent.
 - Handoff (I cannot see the token counter, so I count tasks; a task = one request from the user): recommend it when
   the conversation is BIG, about 10 tasks done in it (about 6 if they read big files, long test outputs or
   screenshots), AND at a good moment (task finished and delivered); or on return from a long break on an already big
@@ -20,6 +22,8 @@ Subagent: its task with A and D, nothing else. Team project or someone else's: c
   « Conversation longue : passation conseillée (réponds ok). »). If the user goes on without answering: one reminder
   at most, about 10 tasks later, then never again in this conversation. The plugin also measures the real size: when
   its message says the conversation is big, recommend it as it asks, even if already done. "ok": `handoff` skill.
+- Before a handoff: write in the existing notes file (never a second one) what is known and costly to re-explain
+  (schemas, conventions, data structures, pitfalls), 1 line each, no copy of big files; the handoff message points to these notes.
 
 ## C. Before coding (project)
 - Read `CLAUDE.md`; the project notes only when coding is needed. Notes file: the existing one (look first:

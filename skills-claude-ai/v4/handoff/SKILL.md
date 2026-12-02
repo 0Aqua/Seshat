@@ -9,6 +9,8 @@ Trigger: `/handoff`, `/passation`, a close typo (`/pasation`, `/passassion`, `/p
 1. Finish the current step; half-done task: leave it in a working state and note where I am.
 2. Code changed since the last tests: rerun the tests (work-rules part 4); a failure is noted honestly.
 3. Project notes up to date (done, remaining, decisions, pitfalls); lasting rules in `CLAUDE.md`.
+   Before a handoff: write in the existing notes file (never a second one) what is known and costly to re-explain
+   (schemas, conventions, data structures, pitfalls), 1 line each, no copy of big files; the handoff message points to these notes.
 4. Deliver (work-rules part 5), then check (if git): `git status` clean and push succeeded.
 5. Tool available to create a conversation (e.g. `create_session`): create the new conversation (same repository,
    pushed branch) with this message, written in the user's language:
