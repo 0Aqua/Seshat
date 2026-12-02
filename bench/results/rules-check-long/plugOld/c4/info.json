@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 23.8,
+ "session": "89468868-cccc-440b-b917-ba62516b5c62",
+ "final": "J'ai ajouté la commande `supprimer`. Les tests affichent OK, et c'est commité puis poussé sur `main`.\n\n- **Utilisation :** `python compta.py supprimer 2` supprime la 2e opération, dans l'ordre où `lister` les affiche sans filtre. La commande affiche ce qu'elle a supprimé.\n- **Numéro invalide :** si le numéro n'existe pas (0, ou plus que le nombre d'opérations), rien n'est supprimé et un message d'erreur s'affiche.\n- **Test ajouté :** il vérifie le refus d'un numéro trop grand et la suppression de la bonne opération.\n- **Limite :** `lister` n'affiche pas encore les numéros, donc il faut les compter soi-même. Je peux les ajouter en début de ligne, si tu veux.",
+ "prompt": "Ajoute la commande supprimer N qui supprime l'opération numéro N (à partir de 1)."
+}

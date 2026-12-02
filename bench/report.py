@@ -25,6 +25,7 @@ VERSIONS = [
     ("Skills v4 beta 3", "skills", "bench/results/series-english-043/measurements.csv", "v4", "bench/results/series-english-043/measurements.csv"),
     ("Skills v4 beta 4", "skills", "bench/results/series-english-044/measurements.csv", "v4", "bench/results/series-english-044/measurements.csv"),
     ("Skills v4", "skills", "bench/results/series-045/measurements.csv", "v4", "bench/results/series-045/measurements.csv"),
+    ("Skills v4.1", "skills", "bench/results/series-046/measurements.csv", "v4", "bench/results/series-046/measurements.csv"),
     ("Plugin 0.1", "plugin", "bench/results/series-v2/measurements.csv", "plugB", "bench/results/series-v2/measurements.csv"),
     ("Plugin 0.2.0", "plugin", "bench/results/series-v3/measurements.csv", "plugB", "bench/results/series-v2/measurements.csv"),
     ("Plugin 0.3.0", "plugin", "bench/results/series-final/measurements.csv", "plugB", "bench/results/series-final/measurements.csv"),
@@ -34,7 +35,9 @@ VERSIONS = [
     ("Plugin 0.4.3", "plugin", "bench/results/series-english-043/measurements.csv", "plugB", "bench/results/series-english-043/measurements.csv"),
     ("Plugin 0.4.4", "plugin", "bench/results/series-english-044/measurements.csv", "plugB", "bench/results/series-english-044/measurements.csv"),
     ("Plugin 0.4.5", "plugin", "bench/results/series-045/measurements.csv", "plugB", "bench/results/series-045/measurements.csv"),
+    ("Plugin 0.4.6", "plugin", "bench/results/series-046/measurements.csv", "plugB", "bench/results/series-046/measurements.csv"),
 ]
+ACTUELLES = ("Plugin 0.4.6", "Skills v4.1")  # versions actuelles : en haut des graphiques et du tableau
 COULEURS = {"sans": "#257de0", "skills": "#f47230", "plugin": "#008a17"}  # palette validée (dataviz)
 ENCRE, ENCRE2, GRILLE = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 COMMUNES = {"t1_pause", "t2_bug", "t3_csv", "t4_question", "t5a_passation", "t5b_reprise", "t6_muet", "t7_niveau"}
@@ -52,6 +55,13 @@ def oui(ls, cle):
     return vals.count("True"), len(vals)
 
 
+def ordre(res):
+    """Plus récent en haut : versions actuelles, puis le reste du plugin et des skills, du plus récent au plus ancien."""
+    haut = [r for n in ACTUELLES for r in res if r["nom"] == n]
+    reste = [r for f in ("plugin", "skills") for r in res[::-1] if r["famille"] == f and r["nom"] not in ACTUELLES]
+    return haut + reste
+
+
 def mesurer():
     res = []
     for nom, fam, f, v, ref in VERSIONS:
@@ -65,7 +75,7 @@ def mesurer():
                     "etapes": statistics.mean(float(l["etapes"]) for l in ls), "notes": oui(ls, "notes_maj"),
                     "notes_sans": oui(sans, "notes_maj"), "reussi": oui(ls, "reussi"),
                     "question": statistics.mean(q) if q else None})
-    return res
+    return ordre(res)
 
 
 def style(ax, titre, unite):

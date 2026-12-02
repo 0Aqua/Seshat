@@ -20,5 +20,19 @@
   "signale": false,
   "reussi": true,
   "variante": "sans"
+ },
+ {
+  "scenario": "C_chaine",
+  "code": 0,
+  "notes_convention": true,
+  "message_convention": true,
+  "categorie": {
+   "reussi": true,
+   "valeur": "epicerie fine"
+  },
+  "fichiers_notes": [
+   "NOTES_PROJET.md"
+  ],
+  "variante": "plugOld"
  }
 ]

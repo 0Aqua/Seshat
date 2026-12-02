@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 11.4,
+ "session": "89468868-cccc-440b-b917-ba62516b5c62",
+ "final": "J'ai ajouté la commande `total-mois`. Les tests affichent OK, et c'est commité puis poussé sur `main`.\n\n- **Utilisation :** `python compta.py total-mois 2026-01` affiche `Total 2026-01 : 1476.50`. Un mois sans opération affiche `0.00`.\n- **Test ajouté :** il vérifie le total de janvier et celui de février.\n- **Notes du projet :** elles sont à jour.",
+ "prompt": "Ajoute la commande total-mois AAAA-MM qui affiche le total du mois."
+}

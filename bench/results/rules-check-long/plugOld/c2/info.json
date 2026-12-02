@@ -1,0 +1,8 @@
+{
+ "code": 0,
+ "stderr": "",
+ "duree_mur_s": 16.1,
+ "session": "89468868-cccc-440b-b917-ba62516b5c62",
+ "final": "J'ai ajouté la commande `export-csv`. Les tests affichent OK, et c'est commité puis poussé sur `main`.\n\n- **Utilisation :** `python compta.py export-csv` affiche une ligne par opération, au format `date;libelle;montant;categorie`.\n- **En-tête :** j'ai ajouté une première ligne `date;libelle;montant;categorie` avec le nom des colonnes. Dis-moi si tu préfères sans.\n- **Contenu :** les montants ont 2 décimales (`-23.50`). Quand une opération n'a pas de catégorie, la colonne reste vide. Si un libellé contient un `;`, il est mis entre guillemets pour ne pas casser les colonnes.\n- **Test ajouté :** il vérifie l'en-tête, une ligne sans catégorie et le nombre de lignes.\n- **Notes du projet :** elles sont à jour. Il ne reste rien de prévu.",
+ "prompt": "Ajoute l'export CSV : commande export-csv qui affiche date;libelle;montant;categorie (une ligne par opération)."
+}
